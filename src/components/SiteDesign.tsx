@@ -17,7 +17,7 @@ import {
   Facebook,
   Youtube,
 } from "lucide-react";
-import { HOSPITAL_PROFILE, BOOKING_URL, HOSPITAL_PHONE_HREF } from "../data/config";
+import { HOSPITAL_PROFILE, BOOKING_URL, HOSPITAL_PHONE_HREF, getHospitalWhatsAppHref } from "../data/config";
 import { HOSPITAL_NAME } from "../data/identity";
 import { MimoGuide } from "./MimoGuide";
 import { CareNavigation } from "./CareNavigation";
@@ -133,9 +133,7 @@ export function Header() {
           <NavLink to="/contact">Visit us</NavLink>
         </nav>
         <div className="mm-header-actions">
-          <Link to="/doctors" className="mm-button mm-header-book">
-            Book appointment <ArrowUpRight size={17} />
-          </Link>
+          <BookLink href="/doctors" ctaLocation="header" className="mm-button mm-header-book" />
           <button
             id="site-menu-button"
             className="site-menu-button"
@@ -157,9 +155,7 @@ export function Header() {
                 <ArrowUpRight size={16} />
               </NavLink>
             ))}
-            <Link to="/doctors" className="mm-button">
-              Book appointment <ArrowUpRight size={17} />
-            </Link>
+            <BookLink href="/doctors" ctaLocation="menu" onClick={() => setMenu(false)} />
           </nav>
         )}
       </header>
@@ -217,7 +213,7 @@ export function Footer() {
             ))}
             {UPCOMING_CAMPS.length > 0 && <Link to="/health-camps">Health camps</Link>}
             {LOCATION_CONTENT.length > 0 && <Link to="/areas">Areas we serve</Link>}
-            <Link to="/doctors">Book appointment</Link>
+            <BookLink href="/doctors" ctaLocation="footer" className="">Book appointment</BookLink>
           </div>
           <div>
             <h2>Find us in Purnia</h2>
@@ -266,11 +262,12 @@ export function MobileActions() {
         <Phone size={17} />
         Call hospital
       </a>
-      {servicePage ? <a className="site-mobile-book" href={servicePage.actionHref}>
-        {servicePage.mobileActionLabel} <ArrowUpRight size={17} />
-      </a> : <Link className="site-mobile-book" to="/doctors">
-        Book appointment <ArrowUpRight size={17} />
-      </Link>}
+      <BookLink
+        href={servicePage?.actionHref ?? "/doctors"}
+        label={servicePage?.mobileActionLabel}
+        ctaLocation="mobile_bar"
+        className="site-mobile-book"
+      />
     </div>
   );
 }
@@ -397,17 +394,53 @@ export function SectionHeading({
     </div>
   );
 }
+type BookingCtaLocation =
+  | "header" | "menu" | "footer" | "mobile_bar"
+  | "homepage_hero" | "homepage_visit" | "doctor_directory" | "doctor_profile"
+  | "department" | "service_page" | "visit_cta";
+
 export function BookLink({
   label = "Book appointment",
   href = BOOKING_URL,
+  ctaLocation,
+  className = "mm-button",
+  children,
+  onClick,
 }: {
   label?: string;
   href?: string;
+  ctaLocation: BookingCtaLocation;
+  className?: string;
+  children?: React.ReactNode;
+  onClick?: () => void;
 }) {
+  const whatsAppHref = href.startsWith("tel:") ? undefined : getHospitalWhatsAppHref();
+  const destination = whatsAppHref ?? href;
+  const content = children ?? <>{label}<ArrowUpRight size={17} aria-hidden="true" /></>;
+
+  if (destination.startsWith("/")) {
+    return <Link className={className} to={destination} onClick={onClick}>{content}</Link>;
+  }
+
   return (
-    <a className="mm-button" href={href}>
-      {label}
-      <ArrowUpRight size={17} />
+    <a
+      className={className}
+      href={destination}
+      target={whatsAppHref ? "_blank" : undefined}
+      rel={whatsAppHref ? "noopener noreferrer" : undefined}
+      data-cta-location={whatsAppHref ? ctaLocation : undefined}
+      onClick={() => {
+        if (whatsAppHref) {
+          const browser = window as Window & { dataLayer?: unknown[] };
+          const dataLayer = browser.dataLayer ??= [];
+          dataLayer.push({ event: "whatsapp_click", cta_location: ctaLocation });
+          // Reset the shared variable after the click is queued.
+          dataLayer.push({ cta_location: null });
+        }
+        onClick?.();
+      }}
+    >
+      {content}
     </a>
   );
 }
@@ -424,9 +457,9 @@ export function VisitCTA() {
         <p>Book a consultation or call our team to plan your visit.</p>
       </div>
       <div>
-        <Link to="/doctors" className="mm-button">
+        <BookLink href="/doctors" ctaLocation="visit_cta">
           Plan your appointment <ArrowUpRight size={18} />
-        </Link>
+        </BookLink>
         <a href={hospitalPhone} className="mm-text-link">
           <Phone size={16} />
           {HOSPITAL_PROFILE.phone}

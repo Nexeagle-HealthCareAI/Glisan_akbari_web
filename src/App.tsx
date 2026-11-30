@@ -45,10 +45,6 @@ export default function App() {
     if (target) navigate(target + location.hash, { replace: true });
   }, [location.pathname, location.search, location.hash, navigate]);
 
-  const handleOpenBooking = () => {
-    navigate("/doctors");
-  };
-
   // Backward compatibility: seamlessly redirect legacy hash links (#about -> /doctors)
   useEffect(() => {
     if (typeof window !== "undefined" && location.pathname === "/" && window.location.hash) {
@@ -102,26 +98,26 @@ export default function App() {
         <Routes>
           <Route
             path="/"
-            element={<HomePage onOpenBooking={handleOpenBooking} />}
+            element={<HomePage />}
           />
           <Route path="/doctors" element={<DoctorsPage />} />
           <Route
             path="/doctors/dr-md-taquedis-noori"
-            element={<DoctorProfilePage onOpenBooking={handleOpenBooking} />}
+            element={<DoctorProfilePage />}
           />
           <Route
             path="/services/urologist-in-purnia"
-            element={<ConditionsPage onOpenBooking={handleOpenBooking} />}
+            element={<ConditionsPage />}
           />
           <Route
             path="/services/:slug"
-            element={<ServiceDetailPage onOpenBooking={handleOpenBooking} />}
+            element={<ServiceDetailPage />}
           />
           <Route path="/services/neurology/:slug" element={<NeurologyTopicPage />} />
           {['ent', 'general-medicine', 'anesthesiology'].map(department => <Route key={department} path={'/services/' + department + '/:slug'} element={<CareServiceRoute />} />)}
           {CARE_DEPARTMENTS.filter((department) => department.id !== 'urology').map((department) => (
             <Route key={department.id} path={careDepartmentPath(department.id)}
-              element={<ConditionsPage onOpenBooking={handleOpenBooking} />} />
+              element={<ConditionsPage />} />
           ))}
           <Route path="/explore-care" element={<ExploreCarePage />} />
           <Route path="/sitemap" element={<SitemapPage />} />

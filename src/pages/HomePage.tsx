@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Phone, MapPin, MessageCircle, Navigation } from 'lucide-react';
 import { DOCTOR_PROFILE, HOSPITAL_PROFILE } from '../data/config';
 import { MimoGuide } from '../components/MimoGuide';
-import { useSiteMotion, hospitalMap, hospitalPhone } from '../components/SiteDesign';
+import { BookLink, useSiteMotion, hospitalMap, hospitalPhone } from '../components/SiteDesign';
 import { HospitalFeedback } from '../components/HospitalFeedback';
 import { HomeCareSection } from '../components/HomeCareSection';
 import { HomeHeroBackground } from '../components/HomeHeroBackground';
@@ -12,8 +12,7 @@ import { TestimonialSection } from '../components/SiteContentBlocks';
 import { HOMEPAGE_LOCATION } from '../data/homepageSeo';
 import './HomePage.css';
 
-interface HomePageProps { onOpenBooking: () => void; }
-export const HomePage: React.FC<HomePageProps> = ({ onOpenBooking }) => {
+export function HomePage() {
   const { paused } = useSiteMotion();
   const phone = hospitalPhone;
   const map = hospitalMap;
@@ -38,7 +37,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenBooking }) => {
               <div className="mm-hero-doctor-links"><Link to="/doctors/dr-md-taquedis-noori" className="mm-text-link">Meet Dr. Noori <ArrowUpRight size={16} /></Link><Link to="/doctors" className="mm-text-link">All doctors <ArrowRight size={16} /></Link></div>
             </div>
             <HospitalFeedback />
-            <div className="mm-hero-ctas"><button className="mm-button" onClick={onOpenBooking}>Book appointment <ArrowUpRight size={18} /></button><a href={phone} className="mm-text-link"><Phone size={17} /> Talk to our team</a></div>
+            <div className="mm-hero-ctas"><BookLink href="/doctors" ctaLocation="homepage_hero">Book appointment <ArrowUpRight size={18} /></BookLink><a href={phone} className="mm-text-link"><Phone size={17} /> Talk to our team</a></div>
             <a className="mm-scroll-cue" href="#meet-mimo"><span>↓</span> A friend to guide you along the way</a>
           </div>
         </div>
@@ -53,8 +52,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenBooking }) => {
       <TestimonialSection />
 
 
-      <section id="visit" className="mm-visit mm-wrap mm-scene" aria-labelledby="visit-title"><div className="mm-visit-copy"><div className="mm-kicker">03 / SEE YOU IN PURNIA</div><h2 id="visit-title">Your next step<br />starts <em>here.</em></h2><p>Visit our hospital in Line Bazar Purnea, on Dharamshala Road.</p><p>{HOMEPAGE_LOCATION}</p><div className="mm-visit-actions"><button onClick={onOpenBooking} className="mm-button mm-peach-button">Book appointment <ArrowUpRight size={18} /></button><a href={map} target="_blank" rel="noreferrer" className="mm-text-link"><Navigation size={17} /> Get directions</a></div><a href={phone} className="mm-visit-phone"><Phone size={16} /> {HOSPITAL_PROFILE.phone}</a><small>Please confirm your appointment before visiting.</small></div><div className="mm-visit-scene"><svg className="mm-route" viewBox="0 0 460 350" aria-hidden="true"><path className="mm-route-base" d="M40 290C-10 150 270 320 230 160S430 180 405 45" /><path className="mm-route-trace" d="M40 290C-10 150 270 320 230 160S430 180 405 45" /></svg><a className="mm-map-pin" href={map} target="_blank" rel="noreferrer" aria-label={"Get Google Maps directions to " + HOMEPAGE_LOCATION}><MapPin size={33} strokeWidth={1.6} /><span>Glisan Akbari<br /><small>LINE BAZAR · PURNIA ↗</small></span></a><div className="mm-speech"><p>“Mulaaqaat hogi.<br />Khayaal rakhiye!”</p></div><MimoGuide paused={paused} action="visit" /><span className="mm-route-dot" /></div></section>
+      <section id="visit" className="mm-visit mm-wrap mm-scene" aria-labelledby="visit-title"><div className="mm-visit-copy"><div className="mm-kicker">03 / SEE YOU IN PURNIA</div><h2 id="visit-title">Your next step<br />starts <em>here.</em></h2><p>Visit our hospital in Line Bazar Purnea, on Dharamshala Road.</p><p>{HOMEPAGE_LOCATION}</p><div className="mm-visit-actions"><BookLink href="/doctors" ctaLocation="homepage_visit" className="mm-button mm-peach-button">Book appointment <ArrowUpRight size={18} /></BookLink><a href={map} target="_blank" rel="noreferrer" className="mm-text-link"><Navigation size={17} /> Get directions</a></div><a href={phone} className="mm-visit-phone"><Phone size={16} /> {HOSPITAL_PROFILE.phone}</a><small>Please confirm your appointment before visiting.</small></div><div className="mm-visit-scene"><svg className="mm-route" viewBox="0 0 460 350" aria-hidden="true"><path className="mm-route-base" d="M40 290C-10 150 270 320 230 160S430 180 405 45" /><path className="mm-route-trace" d="M40 290C-10 150 270 320 230 160S430 180 405 45" /></svg><a className="mm-map-pin" href={map} target="_blank" rel="noreferrer" aria-label={"Get Google Maps directions to " + HOMEPAGE_LOCATION}><MapPin size={33} strokeWidth={1.6} /><span>Glisan Akbari<br /><small>LINE BAZAR · PURNIA ↗</small></span></a><div className="mm-speech"><p>“Mulaaqaat hogi.<br />Khayaal rakhiye!”</p></div><MimoGuide paused={paused} action="visit" /><span className="mm-route-dot" /></div></section>
     </div>
 
   </div>;
-};
+}

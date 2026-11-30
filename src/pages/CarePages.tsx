@@ -21,13 +21,12 @@ import {
   hospitalPhone,
 } from "../components/SiteDesign";
 
-type Props = { onOpenBooking?: () => void };
-export function ServiceDetailPage(_: Props) {
+export function ServiceDetailPage() {
   const { slug } = useParams();
   const service = UROLOGY_SERVICES.find(item => item.slug === slug);
   return service ? <ServicePage content={urologyServiceContent(service)} key={service.id} /> : <NotFoundPage />;
 }
-export function ConditionsPage(_: Props) {
+export function ConditionsPage() {
   const { pathname } = useLocation();
   const department = getCareDepartment(pathname);
   if (department.id === 'neurology') return <NeurologyDepartmentPage />;
@@ -47,7 +46,7 @@ export function ConditionsPage(_: Props) {
         action="faq"
         message="You don’t need to have all the answers."
       >
-        {getCareDoctor(department) ? <BookLink href={getCareDoctor(department)!.bookingUrl} label={department.id === 'urology' ? 'Book a urology consultation' : 'Book a specialist consultation'} /> : <Link to="/doctors" className="mm-button">Find your doctor <ArrowUpRight size={17} /></Link>}
+        {getCareDoctor(department) ? <BookLink href={getCareDoctor(department)!.bookingUrl} ctaLocation="department" label={department.id === 'urology' ? 'Book a urology consultation' : 'Book a specialist consultation'} /> : <Link to="/doctors" className="mm-button">Find your doctor <ArrowUpRight size={17} /></Link>}
         <a className="mm-text-link" href={hospitalPhone}><Phone size={16} /> Ask about your visit</a>
       </PageHero>
       {department.id === 'urology' && <section className="site-section mm-wrap site-priority-care">
@@ -58,7 +57,7 @@ export function ConditionsPage(_: Props) {
           image={SERVICE_IMAGES[item.id]} heading="h3" linkLabel="Read about assessment and care" />)}</div>
         <p>Bring existing reports and your current medicine list. The hospital is on Dharamshala Road, Line Bazar, Purnea. Confirm consultation timing and procedure availability before travelling from Katihar, Araria or Kishanganj.</p>
         <p>If you cannot pass urine, or have fever with severe side or back pain, seek urgent care rather than waiting for a routine appointment.</p>
-        <BookLink href={DR_NOORI_BOOKING_URL} label="Book a urology consultation" />
+        <BookLink href={DR_NOORI_BOOKING_URL} label="Book a urology consultation" ctaLocation="department" />
       </section>}
       <DepartmentConcernTabs key={department.id} department={department} />
       {department.id === 'urology' && <section className="site-section mm-wrap" aria-labelledby="all-urology-services">

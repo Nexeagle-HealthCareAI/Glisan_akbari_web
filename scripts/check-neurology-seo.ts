@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { NEUROLOGY_PATH, NEUROLOGY_SEO, NEUROLOGY_TOPICS, neurologyTopicImage, neurologyTopicPath } from '../src/data/neurology';
 import { ROUTES_SEO, getFullUrl } from '../src/data/seo';
-import { DR_ASIF_IQBAL_BOOKING_URL } from '../src/data/config';
+import { DR_ASIF_IQBAL_BOOKING_URL, getHospitalWhatsAppHref } from '../src/data/config';
 
 const read = (route: string) => fs.readFileSync(`dist${route}/index.html`, 'utf8');
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const overview = read(NEUROLOGY_PATH);
+const whatsAppHref = getHospitalWhatsAppHref();
+const appointmentHref = escape(whatsAppHref ?? DR_ASIF_IQBAL_BOOKING_URL);
 const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
 const directory = read('/sitemap');
 const targets = [
@@ -29,7 +31,12 @@ for (const { route, keywords, heading, image } of targets) {
   assert.ok(html.includes(`alt="${escape(image.alt)}"`), `${route}: descriptive image alternative`);
   for (const imagePath of [image.src, image.social]) assert.ok(fs.existsSync('public' + imagePath), `${route}: image exists`);
   assert.ok(html.includes(`property="og:image" content="${getFullUrl(image.social)}"`), `${route}: page-specific social image`);
-  assert.ok(html.includes(`href="${DR_ASIF_IQBAL_BOOKING_URL}"`), `${route}: relevant appointment options`);
+  const placement = route === NEUROLOGY_PATH ? 'department' : 'service_page';
+  const appointmentLink = [...html.matchAll(/<a\b[^>]*>/g)].some(([anchor]) =>
+    anchor.includes(`href="${appointmentHref}"`) &&
+    (!whatsAppHref || anchor.includes(`data-cta-location="${placement}"`))
+  );
+  assert.ok(appointmentLink, `${route}: relevant appointment options`);
   assert.ok(sitemap.includes(`<loc>${getFullUrl(route)}</loc>`), `${route}: XML sitemap`);
   assert.ok(directory.includes(`href="${route}"`), `${route}: HTML sitemap`);
   const schema = JSON.parse(html.match(/<script[^>]*id="page-jsonld"[^>]*>([\s\S]*?)<\/script>/)![1]);

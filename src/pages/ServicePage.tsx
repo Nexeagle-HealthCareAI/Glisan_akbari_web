@@ -4,14 +4,20 @@ import { ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronRight, CircleAler
 import { HOSPITAL_PROFILE } from '../data/config';
 import { HOMEPAGE_LOCATION } from '../data/homepageSeo';
 import { type ServicePageContent, getServicePage } from '../data/servicePageContent';
-import { Accordion, hospitalMap, hospitalPhone } from '../components/SiteDesign';
+import { Accordion, BookLink, hospitalMap, hospitalPhone } from '../components/SiteDesign';
 import { ResponsiveCareImage } from '../components/ResponsiveCareImage';
 import { CareCard } from '../components/CareCard';
 import { NotFoundPage } from './NotFoundPage';
 import './KidneyStonePage.css';
 
 function ConsultationLink({ content, secondary = false, label }: { content: ServicePageContent; secondary?: boolean; label?: string }) {
-  return <a className={'kidney-button' + (secondary ? ' kidney-button-secondary' : '')} href={content.actionHref}>{label || content.actionLabel}<ArrowUpRight size={18} aria-hidden="true" /></a>;
+  return <BookLink
+    className={'kidney-button' + (secondary ? ' kidney-button-secondary' : '')}
+    href={content.actionHref}
+    ctaLocation="service_page"
+  >
+    {label || content.actionLabel}<ArrowUpRight size={18} aria-hidden="true" />
+  </BookLink>;
 }
 
 function DoctorAvatar({ content }: { content: ServicePageContent }) {
@@ -24,7 +30,7 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
   const doctor = content.doctor;
   const bookingNote = content.actionHref.startsWith('tel:')
     ? 'Call the hospital to arrange the right appointment and confirm timing before travelling.'
-    : 'Booking opens the specialist’s Doctor Dekho profile. Confirm your consultation time before travelling.';
+    : 'Confirm your consultation time with the hospital before travelling.';
   return <article className="kidney-page service-page" data-service-id={content.id} aria-labelledby="kidney-title">
     <div className="mm-wrap kidney-breadcrumbs"><nav className="site-breadcrumb" aria-label="Breadcrumb">
       <Link to="/">Home</Link><ChevronRight size={13} aria-hidden="true" /><Link to={content.departmentPath}>{content.departmentName}</Link><ChevronRight size={13} aria-hidden="true" /><span aria-current="page">{content.title}</span>
