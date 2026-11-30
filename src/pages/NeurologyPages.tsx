@@ -20,7 +20,7 @@ function AppointmentOptions() {
     <p>Listed as Consultant Neurosurgeon<br />{doctor.qualifications}</p>
     <p>Ask reception whether this specialist is appropriate for your concern, or whether another appointment or referral is needed.</p>
     <p>Line Bazar, Purnea · Confirm consultation timing, fees and service availability before travelling.</p>
-    <BookLink href={DR_ASIF_IQBAL_BOOKING_URL} label="Check appointment options" />
+    <BookLink href={DR_ASIF_IQBAL_BOOKING_URL} label="Check appointment options" ctaLocation="department" />
     <a href={hospitalPhone} className="mm-text-link"><Phone size={16} /> Call {HOSPITAL_PROFILE.phone}</a>
   </div>;
 }

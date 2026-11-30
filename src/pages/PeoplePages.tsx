@@ -80,7 +80,7 @@ export function DoctorsPage() {
                     Meet the doctor <ArrowUpRight size={17} />
                   </Link>
                 )}
-                <BookLink href={d.bookingUrl} label="Book this doctor" />
+                <BookLink href={d.bookingUrl} label="Book this doctor" ctaLocation="doctor_directory" />
               </div>
             </article>
           ))}
@@ -94,7 +94,7 @@ export function DoctorsPage() {
     </>
   );
 }
-export function DoctorProfilePage(_: { onOpenBooking?: () => void }) {
+export function DoctorProfilePage() {
   return (
     <>
       <PageHero
@@ -108,7 +108,7 @@ export function DoctorProfilePage(_: { onOpenBooking?: () => void }) {
         pose="thinking"
         message="Bring your questions. Your doctor will listen."
       >
-        <BookLink href={DR_NOORI_BOOKING_URL} label="Book with Dr. Noori" />
+        <BookLink href={DR_NOORI_BOOKING_URL} label="Book with Dr. Noori" ctaLocation="doctor_profile" />
         <Link to="/doctors" className="mm-text-link">
           All our doctors <ArrowUpRight size={17} />
         </Link>
@@ -131,7 +131,7 @@ export function DoctorProfilePage(_: { onOpenBooking?: () => void }) {
                 <a href={hospitalMap} target="_blank" rel="noreferrer">{HOSPITAL_PROFILE.address.fullFormatted}</a>
               </p>
             </div>
-            <BookLink href={DR_NOORI_BOOKING_URL} label="Book consultation" />
+            <BookLink href={DR_NOORI_BOOKING_URL} label="Book consultation" ctaLocation="doctor_profile" />
           </aside>
           <div className="site-reading">
             <section>

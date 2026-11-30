@@ -2,7 +2,7 @@ import './load-build-env';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import sharp from 'sharp';
-import { UROLOGY_SERVICES, DR_NOORI_BOOKING_URL, HOSPITAL_PHONE_HREF, DR_ANWAR_KABIR_BOOKING_URL, DR_AZIZ_AHMED_BOOKING_URL, DR_ASIF_IQBAL_BOOKING_URL } from '../src/data/config';
+import { UROLOGY_SERVICES, DR_NOORI_BOOKING_URL, HOSPITAL_PHONE_HREF, DR_ANWAR_KABIR_BOOKING_URL, DR_AZIZ_AHMED_BOOKING_URL, DR_ASIF_IQBAL_BOOKING_URL, getHospitalWhatsAppHref } from '../src/data/config';
 import { NEUROLOGY_TOPICS, neurologyTopicPath } from '../src/data/neurology';
 import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from '../src/data/additionalCareTopics';
 import { CARE_DEPARTMENTS, careDepartmentPath } from '../src/data/careDepartments';
@@ -16,13 +16,18 @@ const paths = [...UROLOGY_SERVICES.map(item => '/services/' + item.slug), ...NEU
 assert.equal(paths.length, 33);
 assert.equal(new Set(paths).size, 33);
 const booking: Record<string, string> = {urology: DR_NOORI_BOOKING_URL, neurology: DR_ASIF_IQBAL_BOOKING_URL, ent: DR_ANWAR_KABIR_BOOKING_URL, anesthesiology: DR_AZIZ_AHMED_BOOKING_URL, 'general-medicine': HOSPITAL_PHONE_HREF};
+const whatsAppHref = getHospitalWhatsAppHref();
 for (const path of paths) {
   const content = getServicePage(path)!;
   const html = read(path);
   assert.ok(html.includes(`data-service-id="${content.id}"`), `${path}: shared care layout`);
   assert.ok(html.includes(`<h1 id="kidney-title">${escape(content.title)}</h1>`), `${path}: service-specific main heading`);
   assert.equal(content.actionHref, booking[content.departmentId], `${path}: correct specialist`);
-  assert.ok(html.includes(`class="site-mobile-book" href="${content.actionHref}"`), `${path}: mobile appointment destination`);
+  const mobileWhatsAppHref = content.actionHref.startsWith('tel:') ? undefined : whatsAppHref;
+  const mobileAppointment = html.match(/<a class="site-mobile-book"[^>]*>/)?.[0];
+  assert.ok(mobileAppointment, `${path}: mobile appointment link`);
+  assert.ok(mobileAppointment.includes(`href="${escape(mobileWhatsAppHref ?? content.actionHref)}"`), `${path}: mobile appointment destination`);
+  if (mobileWhatsAppHref) assert.ok(mobileAppointment.includes('data-cta-location="mobile_bar"'), `${path}: mobile WhatsApp tracking placement`);
   assert.ok(html.includes(`href="${content.departmentPath}"`), `${path}: parent department`);
   for (const section of ['overview', 'symptoms', 'assessment', 'options', 'risks', 'prepare', 'questions', 'book', 'sources']) assert.ok(html.includes(`id="${section}"`), `${path}: missing ${section}`);
   for (const question of content.faqs) assert.ok(html.includes(escape(question.question)) && html.includes(escape(question.answer)), `${path}: complete FAQ content`);

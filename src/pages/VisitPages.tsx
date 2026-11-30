@@ -15,6 +15,7 @@ import { PATIENT_FAQS } from "../data/patientFaqs";
 import {
   PageHero,
   SectionHeading,
+  BookLink,
   VisitCTA,
   Accordion,
   BulletList,
@@ -81,9 +82,9 @@ export function ContactPage() {
               <h2>Plan before you travel</h2>
               <p>{HOSPITAL_PROFILE.consultationTimings}</p>
               <p>Please confirm your appointment before visiting.</p>
-              <Link className="mm-text-link" to="/doctors">
+              <BookLink href="/doctors" ctaLocation="visit_cta" className="mm-text-link">
                 Plan your appointment <ArrowUpRight size={17} />
-              </Link>
+              </BookLink>
             </article>
           </div>
           <div className="site-location-card">
