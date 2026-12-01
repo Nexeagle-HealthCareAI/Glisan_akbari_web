@@ -4,8 +4,10 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import './index.css';
 import { startClickCounting } from './lib/track';
+import { startSiteContactTracking } from './lib/siteAnalytics';
 
 startClickCounting();
+startSiteContactTracking();
 
 const rootElement = document.getElementById('root')!;
 
