@@ -43,6 +43,17 @@
 }
 .mm-home-hero-media video { opacity: 0; }
 .mm-home-hero-media video.is-ready { opacity: 1; }
+@media (max-width: 1000px) {
+  .mm-home-hero-media video[data-hallway] { object-position: 62% top; }
+}
+@media (min-width: 744px) and (max-width: 792px) {
+  .mm-home-hero-media:has(video.is-ready[data-hallway]) img { visibility: hidden; }
+  .mm-home-hero-media video[data-hallway] {
+    height: min(100%, 620px);
+    object-position: var(--hallway-tablet-position, 61%) top;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+  }
+}
 .mm-home-hero-media::after {
   content: '';
   position: absolute;
@@ -74,6 +85,7 @@
 .site-app .mm-hero-details .mm-hero-doctor{margin-top:0}
 .site-app .site-topline-mobile .site-header-address-short{display:none}
 @media(max-width:600px){
+  .mm-home-hero-media video[data-hallway] { object-position: right top; }
   .site-app .mm-hero {
     grid-template-areas: "intro" "video" "details";
     grid-template-rows: auto 285px auto;

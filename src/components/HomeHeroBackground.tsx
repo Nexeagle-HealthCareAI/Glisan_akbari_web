@@ -3,6 +3,8 @@ import { Pause, Play } from 'lucide-react';
 
 const mediaPath = '/media/home-hero';
 const poster = `${mediaPath}/doctor-hero-poster.webp`;
+const hallwayStart = 2.75;
+const hallwayEnd = 5.75;
 
 type Connection = EventTarget & { saveData?: boolean };
 
@@ -64,6 +66,55 @@ export function HomeHeroBackground() {
     };
   }, [showVideo]);
 
+  useEffect(() => {
+    const element = video.current;
+    if (!showVideo || !element) return;
+
+    const responsiveCrop = window.matchMedia('(max-width: 1000px)');
+    const tabletCrop = window.matchMedia('(min-width: 744px) and (max-width: 792px)');
+    let frame: number | undefined;
+
+    const updateCrop = (time: number) => {
+      const hallway = responsiveCrop.matches && time >= hallwayStart && time < hallwayEnd;
+      element.toggleAttribute('data-hallway', hallway);
+
+      if (hallway && tabletCrop.matches) {
+        const progress = (time - hallwayStart) / (hallwayEnd - hallwayStart);
+        const position = 61 + 12 * progress ** 1.25;
+        element.style.setProperty('--hallway-tablet-position', `${position.toFixed(2)}%`);
+      } else if (element.style.getPropertyValue('--hallway-tablet-position')) {
+        element.style.removeProperty('--hallway-tablet-position');
+      }
+    };
+
+    const queueFrame = () => {
+      if (frame !== undefined || element.paused || !responsiveCrop.matches) return;
+      frame = element.requestVideoFrameCallback?.((_now, { mediaTime }) => {
+        frame = undefined;
+        updateCrop(mediaTime);
+        queueFrame();
+      });
+    };
+
+    const syncCrop = () => {
+      updateCrop(element.currentTime);
+      queueFrame();
+    };
+
+    // Older browsers still update the crop on timeupdate when frame callbacks are unavailable.
+    const events = ['playing', 'seeked', 'timeupdate'] as const;
+    for (const event of events) element.addEventListener(event, syncCrop);
+    responsiveCrop.addEventListener('change', syncCrop);
+    tabletCrop.addEventListener('change', syncCrop);
+    syncCrop();
+    return () => {
+      if (frame !== undefined) element.cancelVideoFrameCallback(frame);
+      for (const event of events) element.removeEventListener(event, syncCrop);
+      responsiveCrop.removeEventListener('change', syncCrop);
+      tabletCrop.removeEventListener('change', syncCrop);
+    };
+  }, [showVideo]);
+
   const togglePlayback = () => {
     const element = video.current;
     if (!element) return;
@@ -89,7 +140,7 @@ export function HomeHeroBackground() {
           <video
             ref={video}
             className={started ? 'is-ready' : undefined}
-            src={`${mediaPath}/doctor-hero.mp4`}
+            src={`${mediaPath}/doctor-hero-v2.mp4`}
             muted
             loop
             playsInline
