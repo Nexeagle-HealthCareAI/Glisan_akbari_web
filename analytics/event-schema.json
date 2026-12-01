@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "client": "glisan-hospital",
+  "site": "https://glisanhospitalpurnia.in",
+  "site_type": "booking",
+  "status": "draft",
+  "approved_by": null,
+  "approved_on": null,
+  "notes": "Stage 1 draft 2026-12-02. All four events are already live. Proposed change: whatsapp_click and phone_click become key events labelled 'contact attempts' (approved exception needed: the site has no form, consultations happen on WhatsApp/phone).",
+  "events": [
+    {
+      "name": "page_view",
+      "priority": "core",
+      "producer": "gtm",
+      "trigger": "Google tag on gtm.js for full loads; GTM GA4 tag on dataLayer site_route_view for new public SPA routes (query strings stripped, preview/404/unknown routes excluded)",
+      "key_event": false,
+      "parameters": [],
+      "test_id": "T-02",
+      "status": "live"
+    },
+    {
+      "name": "whatsapp_click",
+      "priority": "core",
+      "producer": "code",
+      "trigger": "Tap on WhatsApp booking button (SiteDesign BookingButton) pushes whatsapp_click; GTM GA4 event tag forwards it",
+      "key_event": true,
+      "counting": "once_per_session",
+      "parameters": [
+        {"name": "cta_location", "allowed_values": ["header", "menu", "footer", "mobile_bar", "homepage_hero", "homepage_visit", "doctor_directory", "doctor_profile", "department", "service_page", "visit_cta"], "custom_dimension": true}
+      ],
+      "test_id": "T-04",
+      "status": "live"
+    },
+    {
+      "name": "phone_click",
+      "priority": "core",
+      "producer": "code",
+      "trigger": "Tap on a tel: link on a public route (siteAnalytics.recordContactClick); GTM GA4 event tag forwards it",
+      "key_event": true,
+      "counting": "once_per_session",
+      "parameters": [
+        {"name": "cta_location", "allowed_values": ["header", "footer", "mobile_bar", "homepage_hero", "homepage_visit", "page_content"], "custom_dimension": true}
+      ],
+      "test_id": "T-05",
+      "status": "live"
+    },
+    {
+      "name": "directions_click",
+      "priority": "core",
+      "producer": "code",
+      "trigger": "Tap on the hospital Google Maps link on a public route; GTM GA4 event tag forwards it",
+      "key_event": false,
+      "parameters": [
+        {"name": "cta_location", "allowed_values": ["header", "footer", "mobile_bar", "homepage_hero", "homepage_visit", "page_content"], "custom_dimension": true}
+      ],
+      "test_id": "T-06",
+      "status": "live"
+    }
+  ]
+}
