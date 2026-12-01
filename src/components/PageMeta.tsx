@@ -4,6 +4,7 @@ import { getSeoForPath, SITE_URL, ALLOW_INDEXING } from '../data/seo';
 import { generatePageSchema } from '../data/schema';
 import { HOSPITAL_NAME, DOCTOR_NAME } from '../data/identity';
 import { HOMEPAGE_SEO } from '../data/homepageSeo';
+import { recordSiteRouteView } from '../lib/siteAnalytics';
 import { SHARED_SOCIAL_IMAGE_ALT } from '../data/mediaDescriptions';
 
 export const PageMeta: React.FC = () => {
@@ -109,9 +110,11 @@ export const PageMeta: React.FC = () => {
     }
     schemaScript.text = JSON.stringify(generatePageSchema(location.pathname));
 
-    // Scroll to top on page change
     const pageChanged = previousPath.current !== location.pathname;
+    if (pageChanged) recordSiteRouteView(previousPath.current, location.pathname);
     previousPath.current = location.pathname;
+
+    // Scroll to top on page change
     const frame = requestAnimationFrame(() => {
       let target: HTMLElement | null = null;
       try {

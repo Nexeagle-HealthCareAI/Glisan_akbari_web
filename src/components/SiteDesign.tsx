@@ -110,7 +110,7 @@ export function Header() {
       <a href="#main-content" className="mm-skip">
         Skip to content
       </a>
-      <div className="mm-topline site-topline-mobile">
+      <div className="mm-topline site-topline-mobile" data-contact-location="header">
         <a className="site-header-address" href={hospitalMap} target="_blank" rel="noreferrer"
           aria-label={`Get directions to ${HOSPITAL_NAME}, ${HOMEPAGE_LOCATION}`}>
           <MapPin size={14} />
@@ -121,7 +121,7 @@ export function Header() {
           <Phone size={12} /> {HOSPITAL_PROFILE.phone}
         </a>
       </div>
-      <header ref={header} className="mm-header mm-wrap site-header" onBlur={(event) => {
+      <header ref={header} className="mm-header mm-wrap site-header" data-contact-location="header" onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setMenu(false);
       }}>
         <Brand />
@@ -170,7 +170,7 @@ export function Footer() {
     city: HOMEPAGE_ADDRESS.addressLocality,
   } : HOSPITAL_PROFILE.address;
   return (
-    <footer className="site-footer site-footer-mobile">
+    <footer className="site-footer site-footer-mobile" data-contact-location="footer">
       <div className="mm-wrap">
         <div className="site-footer-grid">
           <div>
@@ -257,7 +257,7 @@ export function MobileActions() {
   const { pathname } = useLocation();
   const servicePage = getServicePage(pathname);
   return (
-    <div className="mm-mobile-actions">
+    <div className="mm-mobile-actions" data-contact-location="mobile_bar">
       <a href={hospitalPhone}>
         <Phone size={17} />
         Call hospital
