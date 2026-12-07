@@ -17,7 +17,7 @@
 | 3 Website / CMS | done earlier (#13, #14 live); no new code proposed | live bundle | — |
 | 4 GTM | v5 live (user-provided data capabilities OFF); v4 backed up; trigger cleanup optional | live gtm.js v5, analytics/backups/GTM-W7X96NT4_v4.json | publish approved 2026-12-02 |
 | 5 GA4 | key events done (phone_click, whatsapp_click, once per session); settings checklist read (see below) | GA4 UI 2026-12-02 | approved 2026-12-02 |
-| 6 Clarity | not in scope (healthcare; consent first) | | |
+| 6 Clarity | live via GTM tag "Microsoft Clarity - Official" (project znmf58nu7e, added in v6). Strict masking (served config content:false). v7: fires only on ^(www\.)?glisanhospitalpurnia\.in$ and not /preview; GA client/session IDs no longer passed. No consent banner (owner decision 2026-12-07); privacy notice names Clarity | live gtm.js v7 checked 2026-12-07 | Talha 2026-12-07 (decision card) |
 | 7 QA / release | earlier QA 2026-12-01 below; Stage 1 runtime checks 2026-12-02 | tracking-audit.md | |
 | 8 Reporting | pending | | |
 | 9 Documentation / handover | pending | | |
@@ -33,6 +33,7 @@
 | 2026-12-02 | Claude makes the GA4 changes (not owner), using only the hospital Google account; never touch the DigitalTalha property | Talha (chat) |
 | 2026-12-02 | Back up GTM v4 and publish the workspace with the one user-provided-data change | Talha (chat: "Yes, backup and publish") |
 | 2026-12-02 | Event data retention 2→14 months; link Search Console to GA4 | Talha (chat: "Do both") |
+| 2026-12-07 | Clarity: limit to live hostname, skip /preview, drop GA IDs, publish GTM v7; disclose in privacy notice; no consent banner for now | Talha (decision card) |
 Never infer approval from silence.
 
 ## Tests and evidence (2026-12-02, Stage 1)
