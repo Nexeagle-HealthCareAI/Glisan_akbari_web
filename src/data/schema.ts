@@ -4,7 +4,7 @@ import { DOCTOR_PROFILE, HOSPITAL_PROFILE, UROLOGY_SERVICES, DR_NOORI_BOOKING_UR
 import { HOSPITAL_NAME, DOCTOR_NAME } from './identity';
 import { HOMEPAGE_ADDRESS, HOMEPAGE_SEO, HOMEPAGE_URL } from './homepageSeo';
 import { CARE_DEPARTMENTS, careDepartmentPath } from './careDepartments';
-import { PUBLISHED_BLOG_POSTS, blogPath } from './blogs';
+import { PUBLISHED_BLOG_POSTS, blogPath, blogPlainText } from './blogs';
 import { NEUROLOGY_PATH, NEUROLOGY_SEO, NEUROLOGY_TOPICS, neurologyTopicImage, neurologyTopicPath } from './neurology';
 import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from './additionalCareTopics';
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from './content';
@@ -189,6 +189,10 @@ export function generatePageSchema(path: string) {
           publisher: { '@type': 'Organization', name: HOSPITAL_NAME },
           mainEntityOfPage: pageUrl, isPartOf: { '@id': `${blogUrl}#blog` },
           ...(blogPost.image ? { image: getFullUrl(blogPost.image.src) } : {}),
+        }] : []),
+        ...(blogPost?.faqs?.length ? [{
+          '@type': 'FAQPage', '@id': `${pageUrl}#faqs`,
+          mainEntity: blogPost.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: blogPlainText(faq.answer) } })),
         }] : []),
         {
           '@type': 'BreadcrumbList',

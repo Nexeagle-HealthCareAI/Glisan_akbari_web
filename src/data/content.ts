@@ -50,7 +50,17 @@ export type BlogContent = {
   /** The address of the English article this translates. */
   translationOf?: string;
   image?: { src: string; alt: string };
-  sections: { heading: string; paragraphs: string[]; points?: string[] }[];
+  /** Opening paragraphs shown before the first section heading. */
+  intro?: string[];
+  /** Search result title, up to 65 characters. When absent: the title + " | Glisan Akbari". */
+  seoTitle?: string;
+  /**
+   * Text may link with [words](/page-on-this-site) or [words](https://…).
+   * `closing` paragraphs come after the `points` list.
+   */
+  sections: { heading: string; paragraphs: string[]; points?: string[]; closing?: string[] }[];
+  /** Shown as a "Frequently asked questions" section, with FAQPage schema. */
+  faqs?: { question: string; answer: string }[];
   references?: { label: string; url: string }[];
   related?: { label: string; href: string }[];
 };
@@ -179,6 +189,15 @@ function checkFaqs(raw: unknown): FaqContent[] {
   return raw as FaqContent[];
 }
 
+/** Links in article text: [words](/path-on-this-site) or [words](https://…). A stray "](" usually means a typo. */
+function checkBlogLinks(where: string, value: string) {
+  const links = [...value.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)];
+  links.forEach(([, , href]) => {
+    if (!/^\/[a-z0-9\-/#]*$/.test(href) && !/^https:\/\/\S+$/.test(href)) fail('blog.json', `${where}: the link "${href}" must be a page on this site, like "/services/kidney-stone-treatment-in-purnia", or an https address.`);
+  });
+  if (value.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '').includes('](')) fail('blog.json', `${where}: a link is not written as [words](/page): "${value.slice(0, 60)}…"`);
+}
+
 function checkBlog(raw: unknown): BlogContent[] {
   if (!list(raw)) return fail('blog.json', 'must be a list of articles.');
   const seen = new Set<string>();
@@ -207,8 +226,23 @@ function checkBlog(raw: unknown): BlogContent[] {
       if (!text(s.heading)) fail('blog.json', `${where}: section ${n + 1} has no heading.`);
       if (!list(s.paragraphs) || !s.paragraphs.every(text)) fail('blog.json', `${where}: section ${n + 1} ("${s.heading}") needs "paragraphs" as a list of text (it can be empty).`);
       if (s.points !== undefined && (!list(s.points) || !s.points.every(text))) fail('blog.json', `${where}: section ${n + 1} ("${s.heading}") has "points" that are not a list of text.`);
+      if (s.closing !== undefined && (!list(s.closing) || !s.closing.every(text))) fail('blog.json', `${where}: section ${n + 1} ("${s.heading}") has "closing" that is not a list of text.`);
       if ((s.paragraphs as unknown[]).length === 0 && !(list(s.points) && s.points.length > 0)) fail('blog.json', `${where}: section ${n + 1} ("${s.heading}") is empty.`);
+      [...(s.paragraphs as string[]), ...((s.points as string[]) ?? []), ...((s.closing as string[]) ?? [])].forEach((t) => checkBlogLinks(where, t));
     });
+    if (p.intro !== undefined) {
+      if (!list(p.intro) || !p.intro.every(text)) fail('blog.json', `${where}: "intro" must be a list of paragraphs.`);
+      (p.intro as string[]).forEach((t) => checkBlogLinks(where, t));
+    }
+    if (p.seoTitle !== undefined && !(text(p.seoTitle) && String(p.seoTitle).length <= 65)) fail('blog.json', `${where}: "seoTitle" must be text of up to 65 characters.`);
+    if (p.faqs !== undefined) {
+      if (!list(p.faqs) || p.faqs.length === 0) fail('blog.json', `${where}: "faqs" must be a list of questions (or left out).`);
+      (p.faqs as unknown[]).forEach((faq, n) => {
+        const f = (faq ?? {}) as Record<string, unknown>;
+        if (!text(f.question) || !text(f.answer)) fail('blog.json', `${where}: question ${n + 1} in "faqs" needs a "question" and an "answer".`);
+        checkBlogLinks(where, String(f.answer));
+      });
+    }
     if (p.references !== undefined) {
       if (!list(p.references)) fail('blog.json', `${where}: "references" must be a list.`);
       (p.references as unknown[]).forEach((ref, n) => {
