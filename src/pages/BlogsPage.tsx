@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react';
-import { BLOG_CATEGORIES, BLOG_TOPICS, PUBLISHED_BLOG_POSTS, blogCategoryLabel, blogDate, blogReadingMinutes, type BlogPost } from '../data/blogs';
+import { BLOG_CATEGORIES, BLOG_TOPICS, PUBLISHED_BLOG_POSTS, blogCategoryLabel, blogDate, blogReadingMinutes, blogSectionId, blogTextParts, type BlogPost } from '../data/blogs';
 import { careDepartmentPath } from '../data/careDepartments';
 import { BlogCard, BlogTopicCard } from '../components/BlogSection';
 import { NotFoundPage } from './NotFoundPage';
 import { MemoCharacter } from '../components/MemoCharacter';
+import { BookLink } from '../components/SiteDesign';
 import './Blogs.css';
 
 export function BlogsPage() {
@@ -42,8 +43,17 @@ export function BlogPostPage() {
   return <BlogArticle post={post} />;
 }
 
+/** Article text with its [words](/path) links: site pages open in the app, other sites in a new tab. */
+function BlogText({ value }: { value: string }) {
+  return <>{blogTextParts(value).map((part, i) => !('href' in part) ? <React.Fragment key={i}>{part.text}</React.Fragment>
+    : part.href.startsWith('/') ? <Link key={i} to={part.href}>{part.text}</Link>
+    : <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>)}</>;
+}
+
 /** One article, as the website shows it. Also used by the CRM's preview. */
 export function BlogArticle({ post }: { post: BlogPost }) {
+  const faqHeading = post.language === 'hi' ? 'अक्सर पूछे जाने वाले सवाल' : 'Frequently asked questions';
+  const contents = [...post.sections.map((section) => ({ id: blogSectionId(section.heading), heading: section.heading })), ...(post.faqs?.length ? [{ id: 'faqs', heading: faqHeading }] : [])];
   return (
     <article className="site-blog-article mm-wrap" lang={post.language ?? undefined}>
       <nav className="site-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/blogs">Blogs</Link><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
@@ -55,8 +65,12 @@ export function BlogArticle({ post }: { post: BlogPost }) {
         {post.translationOf && <p className="site-blog-reviewer" lang="en"><Link to={`/blogs/${post.translationOf}`}>Read this in English</Link></p>}
         {post.image && <img className="site-blog-article-cover" src={post.image.src} alt={post.image.alt} width="1080" height="720" />}
       </header>
+      {contents.length >= 3 && <nav className="site-blog-toc" aria-labelledby="blog-toc-title"><h2 id="blog-toc-title">{post.language === 'hi' ? 'इस लेख में' : 'In this article'}</h2><ol>{contents.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.heading}</a></li>)}</ol></nav>}
       <div className="site-blog-body">
-        {post.sections.map((section, index) => <section key={index}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}{section.points && <ul>{section.points.map((point, i) => <li key={i}>{point}</li>)}</ul>}</section>)}
+        {post.intro?.map((paragraph, i) => <p key={i} className="site-blog-intro-text"><BlogText value={paragraph} /></p>)}
+        {post.sections.map((section, index) => <section key={index} id={blogSectionId(section.heading)}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, i) => <p key={i}><BlogText value={paragraph} /></p>)}{section.points && <ul>{section.points.map((point, i) => <li key={i}><BlogText value={point} /></li>)}</ul>}{section.closing?.map((paragraph, i) => <p key={i}><BlogText value={paragraph} /></p>)}</section>)}
+        <aside className="site-blog-cta" aria-labelledby="blog-cta-title" lang="en"><h2 id="blog-cta-title">Questions about your own symptoms?</h2><p>Send your reports on WhatsApp or book a consultation with our {blogCategoryLabel(post.departmentId).toLowerCase()} team.</p><BookLink ctaLocation="blog_article" label="Book a consultation" /></aside>
+        {post.faqs && post.faqs.length > 0 && <section id="faqs" className="site-blog-faqs"><h2>{faqHeading}</h2>{post.faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p><BlogText value={faq.answer} /></p></div>)}</section>}
         {post.related && post.related.length > 0 && <section lang="en"><h2>Related reading</h2><ul>{post.related.map((r) => <li key={r.href}><Link to={r.href}>{r.label}</Link></li>)}</ul></section>}
         {post.references && post.references.length > 0 && <section><h2>Sources & further reading</h2><ul>{post.references.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></section>}
       </div>

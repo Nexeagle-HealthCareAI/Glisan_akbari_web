@@ -39,8 +39,45 @@ export function blogCategoryLabel(departmentId: string) {
   return BLOG_CATEGORIES.find((category) => category.id === departmentId)?.label || 'Health';
 }
 
+const BLOG_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+/** Article text split into plain text and links written as [words](/path) or [words](https://…). */
+export function blogTextParts(value: string): ({ text: string } | { text: string; href: string })[] {
+  const parts: ({ text: string } | { text: string; href: string })[] = [];
+  let last = 0;
+  for (const match of value.matchAll(BLOG_LINK)) {
+    if (match.index! > last) parts.push({ text: value.slice(last, match.index) });
+    parts.push({ text: match[1], href: match[2] });
+    last = match.index! + match[0].length;
+  }
+  if (last < value.length) parts.push({ text: value.slice(last) });
+  return parts;
+}
+
+/** Article text without link markup, for schema and word counts. */
+export function blogPlainText(value: string) {
+  return value.replace(BLOG_LINK, '$1');
+}
+
+/** The id a section heading gets, for the table of contents. */
+export function blogSectionId(heading: string) {
+  return heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+}
+
+/** Every site path an article links to, in its text and its related links. */
+export function blogLinkedPaths(post: BlogPost) {
+  const texts = [...(post.intro || []), ...post.sections.flatMap((s) => [...s.paragraphs, ...(s.points || []), ...(s.closing || [])]), ...(post.faqs || []).map((f) => f.answer)];
+  const inText = texts.flatMap((t) => [...t.matchAll(BLOG_LINK)].map((m) => m[2]));
+  return new Set([...inText, ...(post.related || []).map((r) => r.href)].filter((href) => href.startsWith('/')).map((href) => href.split('#')[0]));
+}
+
+/** Published articles that link to a page, so the page can link back to them. */
+export function blogPostsLinkingTo(path: string) {
+  return PUBLISHED_BLOG_POSTS.filter((post) => blogLinkedPaths(post).has(path));
+}
+
 export function blogReadingMinutes(post: BlogPost) {
-  const words = post.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.points || [])]).join(' ').split(/\s+/).length;
+  const words = [...(post.intro || []), ...post.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.points || []), ...(section.closing || [])]), ...(post.faqs || []).flatMap((f) => [f.question, f.answer])].map(blogPlainText).join(' ').split(/\s+/).length;
   return Math.max(1, Math.ceil(words / 180));
 }
 

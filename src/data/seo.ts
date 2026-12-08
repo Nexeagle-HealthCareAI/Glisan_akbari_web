@@ -187,7 +187,7 @@ ADDITIONAL_CARE_TOPICS.forEach(topic => {
 
 PUBLISHED_BLOG_POSTS.forEach((post) => {
   const path = blogPath(post.slug);
-  ROUTES_SEO[path] = { path, title: `${post.title} | Glisan Akbari`, description: post.excerpt,
+  ROUTES_SEO[path] = { path, title: post.seoTitle ?? `${post.title} | Glisan Akbari`, description: post.excerpt,
     canonical: getFullUrl(path), url: getFullUrl(path) };
 });
 

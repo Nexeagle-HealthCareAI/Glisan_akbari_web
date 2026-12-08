@@ -38,6 +38,9 @@ Every file is checked when the site builds (`src/data/content.ts`). A mistake st
 - At least one section; each section has a `heading` and `paragraphs` and/or `points`.
 - `references`, if present, need a `label` and an `https` `url`.
 - Optional: `reviewedOn` (`YYYY-MM-DD`, shown with the reviewer), `language` (`hi` or `bn` for a Hindi or Bengali version), `translationOf` (the English article's slug), `related` (a list of `{ "label", "href" }` links to pages on this site).
+- Optional for SEO: `intro` (paragraphs before the first heading), `seoTitle` (search result title, up to 65 characters; otherwise the title + " | Glisan Akbari"), `closing` in a section (paragraphs after its `points`), and `faqs` (`question`, `answer`), shown as a "Frequently asked questions" section with FAQPage schema.
+- Text in `intro`, `paragraphs`, `points`, `closing` and FAQ answers can link with `[words](/page-on-this-site)` or `[words](https://…)`. A service page that an article links to lists the article under "Sources & further reading" once it is published.
+- An article with three or more sections gets an "In this article" table of contents, and every article ends with a booking button.
 
 **`doctors.json`**: each doctor needs a unique `id`, `name`, `specialty`, `department`, `qualifications`, `medicalRegistration`, `yearsOfExperience`, `profileImagePlaceholder`, `consultationTimings`, `languages` and `isClickable`. A doctor with a profile page (`isClickable: true`) needs a `slug`. `profileImage` is a path on the site; `bookingUrl` starts with https; `biography` is optional.
 

@@ -397,7 +397,7 @@ export function SectionHeading({
 type BookingCtaLocation =
   | "header" | "menu" | "footer" | "mobile_bar"
   | "homepage_hero" | "homepage_visit" | "doctor_directory" | "doctor_profile"
-  | "department" | "service_page" | "visit_cta";
+  | "department" | "service_page" | "visit_cta" | "blog_article";
 
 export function BookLink({
   label = "Book appointment",
