@@ -2,10 +2,14 @@
   {
     "slug": "kidney-stone-symptoms",
     "title": "Kidney Stone Symptoms: Early Signs and When to See a Doctor",
+    "image": {
+      "src": "/media/blogs/kidney-stone-symptoms.webp",
+      "alt": "Kidney stone symptoms: pain starting in the side and back and spreading to the groin"
+    },
     "seoTitle": "Kidney Stone Symptoms: Signs and When to Act | Glisan Akbari",
     "excerpt": "Know the kidney stone symptoms to watch for, from side pain to blood in urine. Learn which stones pass on their own and when to see a urologist.",
     "departmentId": "urology",
-    "status": "draft",
+    "status": "published",
     "publishedAt": "2026-12-08",
     "author": "Glisan Akbari Hospital",
     "intro": [
