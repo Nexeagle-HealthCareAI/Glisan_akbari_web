@@ -33,6 +33,11 @@
 .site-blog-article h1 { font-size: clamp(34px, 4.5vw, 58px); line-height: 1.15; }
 .site-blog-article header > .site-blog-meta { margin: 24px 0 12px; }
 .site-blog-reviewer { font-size: 12px; color: var(--muted); }
+.site-blog-reviewer-doctor { display: flex; align-items: center; gap: 12px; }
+.site-blog-reviewer-doctor p { margin: 0; }
+.site-blog-reviewer-doctor a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.site-blog-reviewer-photo { width: 48px; height: 60px; flex-shrink: 0; border-radius: 24px 24px 10px 10px; background: #e2ebe1; overflow: hidden; }
+.site-blog-reviewer-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .site-blog-article-cover { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 18px; }
 .site-blog-body { margin-top: 35px; }
 .site-blog-body > section { margin-top: 34px; }

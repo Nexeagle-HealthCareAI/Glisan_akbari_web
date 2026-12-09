@@ -186,9 +186,23 @@ export function generatePageSchema(path: string) {
           '@type': 'BlogPosting', '@id': `${pageUrl}#article`, url: pageUrl,
           headline: blogPost.title, description: blogPost.excerpt,
           datePublished: blogPost.publishedAt,
-          author: { '@type': 'Person', name: blogPost.author },
+          author: blogPost.author === HOSPITAL_NAME || /hospital/i.test(blogPost.author)
+            ? { '@type': 'Organization', '@id': `${SITE_URL}/#hospital`, name: HOSPITAL_NAME, url: getFullUrl('/') }
+            : { '@type': 'Person', name: blogPost.author },
           publisher: { '@type': 'Organization', name: HOSPITAL_NAME },
-          mainEntityOfPage: pageUrl, isPartOf: { '@id': `${blogUrl}#blog` },
+          mainEntityOfPage: {
+            '@type': 'WebPage', '@id': pageUrl,
+            // Link the medical reviewer to the site-wide Physician entity and his photo.
+            ...(blogPost.reviewedBy?.startsWith(DOCTOR_PROFILE.name) ? {
+              reviewedBy: {
+                '@type': ['Physician', 'Person'], '@id': `${SITE_URL}/#physician`, name: DOCTOR_PROFILE.name,
+                url: getFullUrl('/doctors/dr-md-taquedis-noori'), jobTitle: DOCTOR_PROFILE.professionalTitle,
+                image: getFullUrl(DOCTOR_PORTRAIT_WHITE.src), sameAs: DR_NOORI_SAME_AS,
+              },
+              ...(blogPost.reviewedOn ? { lastReviewed: blogPost.reviewedOn } : {}),
+            } : {}),
+          },
+          isPartOf: { '@id': `${blogUrl}#blog` },
           ...(blogPost.image ? { image: getFullUrl(blogPost.image.src) } : {}),
         }] : []),
         ...(blogPost?.faqs?.length ? [{
