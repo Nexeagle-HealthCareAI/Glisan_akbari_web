@@ -1,9 +1,11 @@
 import React from 'react';
 import type { CareImage } from '../data/serviceImages';
 
-export function ResponsiveCareImage({ image, hero = false, sizes }: {
+export function ResponsiveCareImage({ image, hero = false, eager = false, sizes }: {
   image: CareImage;
   hero?: boolean;
+  /** In the first screen but not the main (LCP) image: load now, at normal priority. */
+  eager?: boolean;
   sizes?: string;
 }) {
   const embedded = image.src.startsWith('data:')
@@ -16,7 +18,7 @@ export function ResponsiveCareImage({ image, hero = false, sizes }: {
     alt={image.alt}
     width={image.width || 800}
     height={image.height || 600}
-    loading={hero ? 'eager' : 'lazy'}
+    loading={hero || eager ? 'eager' : 'lazy'}
     fetchPriority={hero ? 'high' : 'auto'}
     decoding="async"
   />;

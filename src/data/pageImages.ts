@@ -21,11 +21,23 @@ const careSpaceImage = (name: string, alt: string): CareImage => ({
 export const DOCTORS_HERO_IMAGE = careSpaceImage('doctors-consultation',
   '3D illustration of a patient discussing care with a team of medical professionals');
 
-/** Responsive delivery of the hospital-supplied portrait; the original is preserved. */
+/**
+ * Dr. Noori's master portrait (transparent cutout for the coloured doctor cards).
+ * One base file name, reused everywhere, with smaller size-suffixed copies.
+ */
+export const DOCTOR_PORTRAIT_BASE = '/media/dr-md-taquedis-noori-urologist-purnia';
+export const DOCTOR_PORTRAIT_ALT = 'Dr. Md Taquedis Noori, Urologist, Glisan Akbari Hospital, Purnia';
 export const DOCTOR_PORTRAIT_IMAGE: CareImage = {
-  src: '/media/care-spaces/dr-noori-800.webp',
-  srcSet: '/media/care-spaces/dr-noori-240.webp 240w, /media/care-spaces/dr-noori-480.webp 480w, /media/care-spaces/dr-noori-800.webp 800w',
-  width: 800, height: 1000, alt: 'Dr. Md Taquedis Noori, Consultant Urologist',
+  src: `${DOCTOR_PORTRAIT_BASE}.webp`,
+  srcSet: `${DOCTOR_PORTRAIT_BASE}-160w.webp 160w, ${DOCTOR_PORTRAIT_BASE}-400w.webp 400w, ${DOCTOR_PORTRAIT_BASE}.webp 800w`,
+  width: 800, height: 1000, alt: DOCTOR_PORTRAIT_ALT,
+};
+/** White-background version for schema, Google Business Profile and other places that cannot show transparency. */
+export const DOCTOR_PORTRAIT_WHITE = { src: `${DOCTOR_PORTRAIT_BASE}-white.jpg`, width: 800, height: 1000 };
+/** 1200x630 landscape crop of the white version, used as the doctor profile's share image. */
+export const DOCTOR_SHARE_IMAGE = {
+  src: `${DOCTOR_PORTRAIT_BASE}-share.jpg`, width: 1200, height: 630,
+  alt: 'Dr. Md Taquedis Noori, Urologist at Glisan Akbari Super Speciality Hospital, Purnia',
 };
 
 export const FACILITY_IMAGES: Record<string, CareImage> = {

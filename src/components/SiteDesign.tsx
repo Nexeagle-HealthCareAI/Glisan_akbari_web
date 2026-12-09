@@ -183,14 +183,14 @@ export function Footer() {
               <Phone size={15} />
               {HOSPITAL_PROFILE.phone}
             </a>
-            <nav className="site-social-links" aria-label="Dr. Taquedis Noori on social media">
-              <a href="https://www.instagram.com/drtaquedisnoori?dlrf=MWF2ZjVwdno4djc4YQ==" target="_blank" rel="noopener noreferrer" aria-label="Dr. Taquedis Noori on Instagram (opens in a new tab)" title="Instagram">
+            <nav className="site-social-links" aria-label="Dr. Md Taquedis Noori on social media">
+              <a href="https://www.instagram.com/drtaquedisnoori?dlrf=MWF2ZjVwdno4djc4YQ==" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on Instagram (opens in a new tab)" title="Instagram">
                 <Instagram size={20} aria-hidden="true" />
               </a>
-              <a href="https://www.facebook.com/share/1CFT1RJCwq/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Taquedis Noori on Facebook (opens in a new tab)" title="Facebook">
+              <a href="https://www.facebook.com/share/1CFT1RJCwq/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on Facebook (opens in a new tab)" title="Facebook">
                 <Facebook size={20} aria-hidden="true" />
               </a>
-              <a href="https://youtube.com/@drmdtaquedisnooriurology?si=MuSIyTSW64yfLc7a" target="_blank" rel="noopener noreferrer" aria-label="Dr. Taquedis Noori on YouTube (opens in a new tab)" title="YouTube">
+              <a href="https://youtube.com/@drmdtaquedisnooriurology?si=MuSIyTSW64yfLc7a" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on YouTube (opens in a new tab)" title="YouTube">
                 <Youtube size={20} aria-hidden="true" />
               </a>
             </nav>
@@ -367,7 +367,7 @@ export function PageHero({
           <ResponsiveCareImage image={image} hero sizes="100vw" />
         </div>
         <span className="site-background-hero-caption">{imageCaption}</span>
-      </> : image ? <figure className={'site-service-feature' + (image.src.includes('dr-noori') ? ' site-portrait-feature' : '')}>
+      </> : image ? <figure className={'site-service-feature' + (image.src.includes('dr-md-taquedis-noori') ? ' site-portrait-feature' : '')}>
         <ResponsiveCareImage image={image} hero />
         {pose && <MemoCharacter pose={pose} className="site-feature-memo" />}
         <figcaption>{imageCaption}</figcaption>

@@ -57,4 +57,22 @@ for (const [from, to] of Object.entries(ROUTE_REDIRECTS)) {
   } } });
   assert.equal(redirected, to + '?utm_source=seo#questions');
 }
+// Dr. Noori's photo: one master file, correct alt, share image, schema and image sitemap.
+{
+  const master = '/media/dr-md-taquedis-noori-urologist-purnia.webp';
+  for (const file of ['', '-400w', '-160w']) assert.ok(fs.statSync(`public${master.replace('.webp', file + '.webp')}`).size < 100 * 1024, `portrait${file}: under 100 KB`);
+  const profile = read('dist/doctors/dr-md-taquedis-noori/index.html');
+  assert.ok(profile.includes(`src="${master}"`) && profile.includes('alt="Dr. Md Taquedis Noori, Urologist, Glisan Akbari Hospital, Purnia"'));
+  assert.ok(profile.includes(`property="og:image" content="${getFullUrl('/media/dr-md-taquedis-noori-urologist-purnia-share.jpg')}"`));
+  const schema = JSON.parse(profile.match(/<script type="application\/ld\+json" id="page-jsonld">([\s\S]*?)<\/script>/)![1]);
+  const physician = schema['@graph'].find((node: any) => ([] as string[]).concat(node['@type']).includes('Physician'));
+  assert.equal(physician.image.url, getFullUrl('/media/dr-md-taquedis-noori-urologist-purnia-white.jpg'));
+  assert.ok(physician.jobTitle && physician.sameAs.length >= 1 && physician.worksFor && physician.address && physician.telephone);
+  for (const route of [overview, '/', '/doctors', ...Object.values(PRIORITY_UROLOGY).map((service) => '/services/' + service.slug)]) {
+    const html = read(`dist${route === '/' ? '' : route}/index.html`);
+    assert.ok(html.includes(`src="${master}"`), `${route}: Dr. Noori's master photo`);
+    assert.ok(sitemap.includes(`<loc>${getFullUrl(route)}</loc>\n    <image:image>\n      <image:loc>${getFullUrl(master)}</image:loc>`), `${route}: image sitemap`);
+  }
+  assert.ok(!/dr-noori-\d+\.webp|dr-md-taquedis-noori\.png/.test(profile), 'old portrait files are not referenced');
+}
 console.log(`Passed: six priority pages, metadata, keyword placement, illustrations, discovery, schema and ${legacyChecks} legacy URL variants.`);

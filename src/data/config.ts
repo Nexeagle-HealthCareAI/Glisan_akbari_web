@@ -34,7 +34,22 @@ export const DR_NOORI_GOOGLE_PROFILE = {
   url: 'https://www.google.com/maps/search/?api=1&query=Dr.%20Md%20Taquedis%20Noori%2C%20MCh%20Urologist%2C%20Purnia&query_place_id=ChIJj_f8bKv57zkRejFzO1fZXL0',
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Glisan%20Akbari%20Super%20Speciality%20Hospital%2C%20Purnia&destination_place_id=ChIJj_f8bKv57zkRejFzO1fZXL0',
   embedUrl: 'https://www.google.com/maps?cid=13645019939708547450&z=17&output=embed',
+  /** Stable Business Profile URL (cid form of the place ID). */
+  profileUrl: 'https://maps.google.com/?cid=13645019939708547450',
 };
+
+/**
+ * Dr. Noori's profiles for Physician schema `sameAs`. Only profiles that are live,
+ * that we control, and that show his correct name and the same portrait as this site
+ * (checked 9 Dec 2026). Add the others once they match:
+ * Instagram and YouTube (different photo), Facebook (different photo, old details),
+ * Quora and Substack (no answers/posts yet), DoctorDekho (no photo yet).
+ */
+export const DR_NOORI_SAME_AS = [
+  DR_NOORI_GOOGLE_PROFILE.profileUrl,
+  'https://x.com/drtaquedisnoori',
+  'https://www.linkedin.com/in/dr-md-taquedis-noori-2592b4454',
+];
 
 // Client reports the doctor confirmed on 21 October 2026 that this is the
 // hospital's business listing, registered under his name. Retain the dated
@@ -192,7 +207,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
   name: DOCTOR_NAME,
   professionalTitle: 'Consultant Urologist & Kidney Transplant Surgeon',
   primaryProfessionalIdentity: 'Consultant Urologist & Kidney Transplant Surgeon',
-  qualifications: 'MBBS, MS(Gen. Surgery), MCh Urology',
+  qualifications: 'MBBS, MS (Gen. Surgery), MCh (Urology)',
   medicalRegistration: 'Verified Profile',
   yearsOfExperience: DOCTOR_EXPERIENCE,
   memberships: 'Andrologist, Consultant Urologist, Laparoscopic & Kidney Transplant Surgeon',
@@ -200,14 +215,14 @@ export const DOCTOR_PROFILE: DoctorProfile = {
   hospitalRelationship: 'Consultant Urologist & Kidney Transplant Surgeon',
   languages: 'English, Bengali, Urdu, Hindi',
   biography:
-    'With 10+ years of experience, Dr. Md Taquedis Noori (MBBS, MS, MCh) is a dedicated Urologist and Kidney Transplant Surgeon. Whether providing care as an Andrologist, performing advanced laparoscopic procedures, or treating urological cancers, Dr. Noori brings top-tier surgical expertise to his patients.',
+    'With 10+ years of experience, Dr. Md Taquedis Noori, MBBS, MS (Gen. Surgery), MCh (Urology), is a dedicated Urologist and Kidney Transplant Surgeon. Whether providing care as an Andrologist, performing advanced laparoscopic procedures, or treating urological cancers, Dr. Noori brings top-tier surgical expertise to his patients.',
   specialtyLabel: 'Urology, Andrology & Kidney Transplant Surgery',
   heroValueProp:
     'Dedicated Urologist and Kidney Transplant Surgeon with 10+ years of experience in Line Bazar, Purnia.',
   doctorIntroduction:
-    'With 10+ years of experience, Dr. Md Taquedis Noori (MBBS, MS, MCh) is a dedicated Urologist and Kidney Transplant Surgeon. Whether providing care as an Andrologist, performing advanced laparoscopic procedures, or treating urological cancers, Dr. Noori brings top-tier surgical expertise to his patients.',
-  profileImagePlaceholder: 'Dr. Md Taquedis Noori (MBBS, MS, MCh)',
-  profileImage: '/media/dr-md-taquedis-noori.png',
+    'With 10+ years of experience, Dr. Md Taquedis Noori, MBBS, MS (Gen. Surgery), MCh (Urology), is a dedicated Urologist and Kidney Transplant Surgeon. Whether providing care as an Andrologist, performing advanced laparoscopic procedures, or treating urological cancers, Dr. Noori brings top-tier surgical expertise to his patients.',
+  profileImagePlaceholder: 'Dr. Md Taquedis Noori, MBBS, MS (Gen. Surgery), MCh (Urology)',
+  profileImage: '/media/dr-md-taquedis-noori-urologist-purnia.webp',
   logoPlaceholder: 'Glisan Akbari Super Speciality Hospital',
   bookingUrl: DR_NOORI_BOOKING_URL,
   rating: DR_NOORI_GOOGLE_PROFILE.rating,
@@ -216,7 +231,7 @@ export const DOCTOR_PROFILE: DoctorProfile = {
   focusAreas: [
     'Andrologist',
     'Consultant Urologist',
-    'Laproscopic and kidney Transplant Surgeon',
+    'Laparoscopic and Kidney Transplant Surgeon',
   ],
   practicesAtAddress: HOSPITAL_ADDRESS.fullFormatted,
 };
@@ -305,7 +320,7 @@ export const TRUST_STRIP_DATA: TrustStripData = {
   googleRatingPlaceholder: `${DR_NOORI_GOOGLE_PROFILE.rating} ★ Dr. Noori’s Google profile · ${DR_NOORI_GOOGLE_PROFILE.capturedOn}`,
   googleReviewCount: `${DR_NOORI_GOOGLE_PROFILE.reviewCount} Google reviews`,
   googleReviewCountPlaceholder: `Google profile snapshot · ${DR_NOORI_GOOGLE_PROFILE.capturedOn}`,
-  verifiedCredential: 'MBBS, MS(Gen. Surgery), MCh Urology',
+  verifiedCredential: DOCTOR_PROFILE.qualifications,
   verifiedExperience: DOCTOR_EXPERIENCE,
   verifiedMembership: 'Urologist & Kidney Transplant Surgeon',
 };

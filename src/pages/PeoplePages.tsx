@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Globe,
   MapPin,
+  Phone,
 } from "lucide-react";
 import {
   DOCTORS,
@@ -19,6 +20,7 @@ import {
   BookLink,
   BulletList,
   hospitalMap,
+  hospitalPhone,
 } from "../components/SiteDesign";
 
 import { DOCTORS_HERO_IMAGE, DOCTOR_PORTRAIT_IMAGE } from "../data/pageImages";
@@ -51,7 +53,7 @@ export function DoctorsPage() {
               <div className="site-doctor-card-top">
                 <span className="site-small-label">{d.department}</span>
                 {d.profileImage && d.profileImage === DOCTOR_PROFILE.profileImage ? (
-                  <span className="site-avatar site-doctor-photo"><ResponsiveCareImage image={{...DOCTOR_PORTRAIT_IMAGE, alt:`${d.name}, ${d.specialty}`}} sizes="80px" /></span>
+                  <span className="site-avatar site-doctor-photo"><ResponsiveCareImage image={DOCTOR_PORTRAIT_IMAGE} sizes="94px" /></span>
                 ) : d.profileImage ? (
                   <span className="site-avatar site-doctor-photo"><img className="site-doctor-photo-plain" src={d.profileImage} alt={`${d.name}, ${d.specialty}`} width="80" height="80" loading="lazy" /></span>
                 ) : (
@@ -116,10 +118,11 @@ export function DoctorProfilePage() {
       <section className="site-section mm-wrap">
         <div className="site-profile-grid">
           <aside className="site-profile-card">
-            <span className="site-profile-emblem site-profile-photo"><ResponsiveCareImage image={DOCTOR_PORTRAIT_IMAGE} sizes="(max-width:760px) 220px, 300px" /></span>
+            <span className="site-profile-emblem site-profile-photo"><ResponsiveCareImage image={{ ...DOCTOR_PORTRAIT_IMAGE, alt: `${DOCTOR_PROFILE.name}, ${DOCTOR_PROFILE.professionalTitle}, Purnia` }} sizes="(max-width:760px) 300px, 280px" /></span>
             <p className="mm-kicker">YOUR CONSULTATION</p>
             <h2>{DOCTOR_PROFILE.name}</h2>
-            <p>{DOCTOR_PROFILE.qualifications}</p>
+            <p>{DOCTOR_PROFILE.professionalTitle}</p>
+            <p>{DOCTOR_PROFILE.qualifications} · {DOCTOR_PROFILE.yearsOfExperience}</p>
             <DoctorGoogleRating />
             <div className="site-profile-meta">
               <p>
@@ -130,6 +133,10 @@ export function DoctorProfilePage() {
                 <MapPin size={17} />
                 <a href={hospitalMap} target="_blank" rel="noreferrer">{HOSPITAL_PROFILE.address.fullFormatted}</a>
               </p>
+              <p>
+                <Phone size={17} />
+                <a href={hospitalPhone}>{HOSPITAL_PROFILE.phone}</a>
+              </p>
             </div>
             <BookLink href={DR_NOORI_BOOKING_URL} label="Book consultation" ctaLocation="doctor_profile" />
           </aside>
@@ -138,7 +145,6 @@ export function DoctorProfilePage() {
               <p className="mm-kicker">01 / GET TO KNOW YOUR DOCTOR</p>
               <h2>Listen. Understand. Discuss.</h2>
               <p>{DOCTOR_PROFILE.biography}</p>
-              <p>{DOCTOR_PROFILE.doctorIntroduction}</p>
             </section>
             <section>
               <h2>Areas of care.</h2>

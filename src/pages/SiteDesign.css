@@ -2609,6 +2609,11 @@
 .mm-hero-doctor .mm-hero-credentials { color: #000; font-size: 12px; }
 .mm-hero-doctor .mm-hero-languages { font-size: 11px; color: #000; }
 .mm-hero-doctor-links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+.mm-hero-doctor-with-photo { display: flex; align-items: flex-start; gap: 16px; }
+.mm-hero-doctor-text { min-width: 0; }
+.mm-hero-doctor-photo { width: 84px; height: 105px; flex-shrink: 0; margin-top: 2px; border-radius: 42px 42px 14px 14px; background: #e2ebe1; overflow: hidden; }
+.mm-hero-doctor-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@media (max-width: 760px) { .mm-hero-doctor-with-photo { gap: 13px; } .mm-hero-doctor-photo { width: 68px; height: 85px; border-radius: 34px 34px 12px 12px; } }
 .site-app .mm-hero-ctas { margin-top: 20px; }
 .site-hospital-feedback {
   display: flex;
@@ -2884,3 +2889,14 @@
 .site-app :is(.mm-round-link, .mm-mobile-actions > a:not(.site-mobile-book)) { border-color: #527762; color: #000; }
 .site-app .mm-mobile-actions > a:not(.site-mobile-book) { background: #e6f1e8; }
 .site-app .site-nav > a::after { background: #173e35; }
+
+/* Urology department: compact doctor block with Dr. Noori's master portrait. */
+.site-dept-doctor { display: flex; align-items: center; gap: 20px; margin: 26px 0 30px; padding: 18px 22px; border: 1px solid #d5dfcd; border-radius: 18px; background: #f3f6ee; max-width: 620px; }
+.site-dept-doctor-photo { width: 96px; height: 120px; flex-shrink: 0; border-radius: 48px 48px 16px 16px; background: #e2ebe1; overflow: hidden; }
+.site-dept-doctor-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.site-dept-doctor .mm-kicker { font-size: 9px; margin-bottom: 6px; }
+.site-app .site-dept-doctor h3 { font-size: 21px; letter-spacing: -.03em; line-height: 1.25; margin: 0; }
+.site-app .site-dept-doctor p { margin: 3px 0 0; font-size: 13px; line-height: 1.6; }
+.site-app .site-dept-doctor .site-dept-doctor-meta { font-size: 12px; color: #000; }
+.site-dept-doctor .mm-text-link { margin-top: 6px; }
+@media (max-width: 760px) { .site-dept-doctor { gap: 14px; padding: 14px 16px; } .site-dept-doctor-photo { width: 76px; height: 95px; } .site-app .site-dept-doctor h3 { font-size: 18px; } }

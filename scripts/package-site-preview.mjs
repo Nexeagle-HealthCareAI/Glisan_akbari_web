@@ -1,11 +1,11 @@
 import fs from "node:fs";
 const assetFiles = [
-  ...fs.readdirSync("public/media/care-spaces").filter(file => file.endsWith(".webp") && (!/-(480|800)\.webp$/.test(file) || file === "dr-noori-800.webp")).map(file => "media/care-spaces/" + file),
+  ...fs.readdirSync("public/media/care-spaces").filter(file => file.endsWith(".webp") && !/-(480|800)\.webp$/.test(file)).map(file => "media/care-spaces/" + file),
   "media/mimo-original.png",
   "media/mimo-poses.png",
   "media/memo/memo-poses.webp",
   "media/hospital-logo.png",
-  "media/dr-md-taquedis-noori.png",
+  "media/dr-md-taquedis-noori-urologist-purnia.webp",
   "fonts/Inter.ttf",
   ...fs.readdirSync("public/media/urology").filter((file) => file.endsWith(".svg")).map((file) => "media/urology/" + file),
   ...fs.readdirSync("public/media/neurology").filter((file) => file.endsWith(".svg")).map((file) => "media/neurology/" + file),

@@ -5,14 +5,15 @@ import {
   ArrowRight,
   Phone,
 } from "lucide-react";
-import { UROLOGY_SERVICES, DR_NOORI_BOOKING_URL } from "../data/config";
+import { UROLOGY_SERVICES, DR_NOORI_BOOKING_URL, DOCTOR_PROFILE } from "../data/config";
 import { SERVICE_IMAGES } from '../data/serviceImages';
 import { CareCard } from '../components/CareCard';
 import { NeurologyDepartmentPage } from './NeurologyPages';
 import { ServicePage } from './ServicePage';
 import { urologyServiceContent } from '../data/servicePageContent';
 import { DepartmentConcernTabs } from '../components/DepartmentConcernTabs';
-import { DEPARTMENT_HERO_IMAGES } from '../data/pageImages';
+import { DEPARTMENT_HERO_IMAGES, DOCTOR_PORTRAIT_IMAGE } from '../data/pageImages';
+import { ResponsiveCareImage } from '../components/ResponsiveCareImage';
 import { getCareDepartment, getCareDoctor } from "../data/careDepartments";
 import {
   PageHero,
@@ -52,6 +53,16 @@ export function ConditionsPage() {
       {department.id === 'urology' && <section className="site-section mm-wrap site-priority-care">
         <h2>Choose a starting point for your care.</h2>
         <p>As a urology doctor in Purnia, Dr. Noori sees concerns affecting the kidneys, bladder, prostate and male reproductive health. You do not need to diagnose yourself before booking a urology consultation.</p>
+        <div className="site-dept-doctor">
+          <span className="site-dept-doctor-photo"><ResponsiveCareImage image={{ ...DOCTOR_PORTRAIT_IMAGE, alt: 'Dr. Md Taquedis Noori, Urologist in Purnia, Glisan Akbari Hospital' }} sizes="96px" /></span>
+          <div>
+            <p className="mm-kicker">YOUR UROLOGIST</p>
+            <h3>{DOCTOR_PROFILE.name}</h3>
+            <p>{DOCTOR_PROFILE.professionalTitle}</p>
+            <p className="site-dept-doctor-meta">{DOCTOR_PROFILE.qualifications} · {DOCTOR_PROFILE.yearsOfExperience}</p>
+            <Link to="/doctors/dr-md-taquedis-noori" className="mm-text-link">View doctor profile <ArrowUpRight size={16} /></Link>
+          </div>
+        </div>
         <div className="site-card-grid">{UROLOGY_SERVICES.filter((item) => item.keywords).map((item) => <CareCard
           key={item.id} to={'/services/' + item.slug} title={item.title} description={item.description}
           image={SERVICE_IMAGES[item.id]} heading="h3" linkLabel="Read about assessment and care" />)}</div>

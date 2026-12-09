@@ -9,6 +9,7 @@ import { HOMEPAGE_SEO } from '../src/data/homepageSeo';
 import { SHARED_SOCIAL_IMAGE_ALT } from '../src/data/mediaDescriptions';
 import { CARE_DEPARTMENTS, careDepartmentPath } from '../src/data/careDepartments';
 import { UROLOGY_SERVICES } from '../src/data/config';
+import { DOCTOR_PORTRAIT_IMAGE } from '../src/data/pageImages';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -266,16 +267,23 @@ window.location.replace(target + (params.size ? '?' + params.toString() : '') + 
 }
 
 function generateSitemap() {
+  // Image sitemap: list Dr. Noori's master portrait on every page that actually shows it.
+  const portraitUrl = getFullUrl(DOCTOR_PORTRAIT_IMAGE.src);
+  let pagesWithPortrait = 0;
   const sitemapUrls = SITEMAP_ROUTES.map((route) => {
     const loc = getFullUrl(route);
-    return `  <url>\n    <loc>${loc}</loc>\n  </url>`;
+    const htmlFile = route === '/' ? path.join(distDir, 'index.html') : path.join(distDir, route.replace(/^\//, ''), 'index.html');
+    const showsPortrait = fs.existsSync(htmlFile) && fs.readFileSync(htmlFile, 'utf-8').includes(`src="${DOCTOR_PORTRAIT_IMAGE.src}"`);
+    if (!showsPortrait) return `  <url>\n    <loc>${loc}</loc>\n  </url>`;
+    pagesWithPortrait++;
+    return `  <url>\n    <loc>${loc}</loc>\n    <image:image>\n      <image:loc>${escapeHtml(portraitUrl)}</image:loc>\n    </image:image>\n  </url>`;
   }).join('\n');
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapUrls}\n</urlset>\n`;
 
   const sitemapPath = path.join(distDir, 'sitemap.xml');
   fs.writeFileSync(sitemapPath, sitemapXml, 'utf-8');
-  console.log(`[SSG] Generated: dist/sitemap.xml (${SITEMAP_ROUTES.length} URLs, no 404, no query strings)`);
+  console.log(`[SSG] Generated: dist/sitemap.xml (${SITEMAP_ROUTES.length} URLs, ${pagesWithPortrait} with Dr. Noori's portrait, no 404, no query strings)`);
 }
 
 function generateRobotsTxt() {
