@@ -7,6 +7,9 @@ import { BlogCard, BlogTopicCard } from '../components/BlogSection';
 import { NotFoundPage } from './NotFoundPage';
 import { MemoCharacter } from '../components/MemoCharacter';
 import { BookLink } from '../components/SiteDesign';
+import { DOCTOR_PROFILE } from '../data/config';
+import { DOCTOR_PORTRAIT_IMAGE } from '../data/pageImages';
+import { ResponsiveCareImage } from '../components/ResponsiveCareImage';
 import './Blogs.css';
 
 export function BlogsPage() {
@@ -61,7 +64,12 @@ export function BlogArticle({ post }: { post: BlogPost }) {
         <p className="mm-kicker">{blogCategoryLabel(post.departmentId).toUpperCase()}</p>
         <h1>{post.title}</h1><p className="site-lead">{post.excerpt}</p>
         <div className="site-blog-meta"><span>By {post.author}</span><time dateTime={post.publishedAt}>{blogDate(post.publishedAt)}</time><span>{blogReadingMinutes(post)} min read</span></div>
-        {post.reviewedBy && <p className="site-blog-reviewer">Medically reviewed by {post.reviewedBy}{post.reviewedOn && <> on <time dateTime={post.reviewedOn}>{blogDate(post.reviewedOn)}</time></>}</p>}
+        {post.reviewedBy && (post.reviewedBy.startsWith(DOCTOR_PROFILE.name)
+          ? <div className="site-blog-reviewer site-blog-reviewer-doctor">
+              <span className="site-blog-reviewer-photo"><ResponsiveCareImage image={{ ...DOCTOR_PORTRAIT_IMAGE, alt: 'Dr. Md Taquedis Noori, Urologist, Glisan Akbari Hospital, Purnia, medical reviewer' }} eager sizes="48px" /></span>
+              <p>Medically reviewed by <Link to="/doctors/dr-md-taquedis-noori">{post.reviewedBy}</Link>{post.reviewedOn && <> on <time dateTime={post.reviewedOn}>{blogDate(post.reviewedOn)}</time></>}</p>
+            </div>
+          : <p className="site-blog-reviewer">Medically reviewed by {post.reviewedBy}{post.reviewedOn && <> on <time dateTime={post.reviewedOn}>{blogDate(post.reviewedOn)}</time></>}</p>)}
         {post.translationOf && <p className="site-blog-reviewer" lang="en"><Link to={`/blogs/${post.translationOf}`}>Read this in English</Link></p>}
         {post.image && <img className="site-blog-article-cover" src={post.image.src} alt={post.image.alt} width="1080" height="720" />}
       </header>
