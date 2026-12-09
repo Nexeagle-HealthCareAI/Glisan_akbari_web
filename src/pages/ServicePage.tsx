@@ -21,9 +21,17 @@ function ConsultationLink({ content, secondary = false, label }: { content: Serv
   </BookLink>;
 }
 
+/** Per-page variant of the master alt text, e.g. "…, Urologist for Kidney Stone Treatment, Glisan Akbari Hospital, Purnia". */
+function doctorPhotoAlt(content: ServicePageContent) {
+  const doctor = content.doctor!;
+  if (content.departmentId !== 'urology') return `${doctor.name}, ${doctor.title}`;
+  const topic = content.title.replace(/\s+in\s+Purni?e?a$/i, '');
+  return `${doctor.name}, Urologist for ${topic}, Glisan Akbari Hospital, Purnia`;
+}
+
 function DoctorAvatar({ content }: { content: ServicePageContent }) {
   return <span className="kidney-doctor-avatar">{content.doctor?.image
-    ? <ResponsiveCareImage image={{ ...content.doctor.portrait!, alt: content.doctor.name }} sizes="64px" />
+    ? <ResponsiveCareImage image={content.doctor.portrait!} eager sizes="60px" />
     : <Stethoscope size={24} aria-hidden="true" />}</span>;
 }
 
@@ -64,7 +72,7 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
       </div>
       <aside id="kidney-doctor" className="kidney-doctor-card" aria-labelledby="kidney-doctor-name">
         <div className={'kidney-doctor-portrait' + (!doctor?.image ? ' service-doctor-without-photo' : '')}><span className="kidney-eyebrow">{doctor ? 'YOUR LISTED SPECIALIST' : 'YOUR CARE TEAM'}</span>
-          {doctor?.image ? <ResponsiveCareImage image={{ ...doctor.portrait!, alt: `${doctor.name}, ${doctor.title}` }} sizes="(max-width: 760px) 230px, 300px" /> : <span className="service-doctor-initials" aria-hidden="true">{doctor?.initials || <Stethoscope size={46} />}</span>}
+          {doctor?.image ? <ResponsiveCareImage image={{ ...doctor.portrait!, alt: doctorPhotoAlt(content) }} sizes="(max-width: 760px) 180px, 190px" /> : <span className="service-doctor-initials" aria-hidden="true">{doctor?.initials || <Stethoscope size={46} />}</span>}
           {doctor && <span className="kidney-experience"><ShieldCheck size={16} aria-hidden="true" />{doctor.experience}</span>}
         </div>
         <div className="kidney-doctor-details"><h2 id="kidney-doctor-name">{doctor?.name || 'Talk to our care team'}</h2><p className="kidney-doctor-title">{doctor?.title || 'Find the right starting point for your care.'}</p>{doctor && <p className="kidney-qualifications">{doctor.qualifications}</p>}

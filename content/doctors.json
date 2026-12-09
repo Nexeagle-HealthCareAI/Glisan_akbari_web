@@ -6,11 +6,11 @@
     "label": "Google rating · 4.8 ★",
     "specialty": "Urology",
     "department": "Urology",
-    "qualifications": "MBBS, MS(Gen. Surgery), MCh Urology",
+    "qualifications": "MBBS, MS (Gen. Surgery), MCh (Urology)",
     "medicalRegistration": "Verified Profile",
     "yearsOfExperience": "10+ years of experience",
-    "profileImagePlaceholder": "Dr. Md Taquedis Noori, MBBS, MS, MCh",
-    "profileImage": "/media/dr-md-taquedis-noori.png",
+    "profileImagePlaceholder": "Dr. Md Taquedis Noori, MBBS, MS (Gen. Surgery), MCh (Urology)",
+    "profileImage": "/media/dr-md-taquedis-noori-urologist-purnia.webp",
     "consultationTimings": "Mon - Sat: Prior Appointment via DoctorDekho",
     "languages": "English, Bengali, Urdu, Hindi",
     "isClickable": true,
@@ -21,7 +21,7 @@
     "focusAreas": [
       "Andrologist",
       "Consultant Urologist",
-      "Laproscopic and kidney Transplant Surgeon"
+      "Laparoscopic and Kidney Transplant Surgeon"
     ],
     "practicesAtAddress": "Glisan Akbari Super Speciality Hospital, Dharamshala Road, Line Bazar, Purnia, Bihar 854301",
     "initials": "MT",

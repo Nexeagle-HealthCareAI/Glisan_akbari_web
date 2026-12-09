@@ -2,6 +2,7 @@ import { HOSPITAL_NAME, DOCTOR_NAME, HOSPITAL_CITY, HOSPITAL_SHORT_ADDRESS, SITE
 import { UROLOGY_SERVICES } from './config';
 import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from './additionalCareTopics';
 import { SERVICE_IMAGES } from './serviceImages';
+import { DOCTOR_SHARE_IMAGE } from './pageImages';
 import { HOMEPAGE_SEO, HOMEPAGE_URL } from './homepageSeo';
 import { CARE_DEPARTMENTS, careDepartmentPath } from './careDepartments';
 import { PUBLISHED_BLOG_POSTS, blogPath } from './blogs';
@@ -59,6 +60,8 @@ export const ROUTES_SEO: Record<string, RouteSeo> = {
       `${DOCTOR_NAME}, urologist at ${HOSPITAL_NAME}, ${HOSPITAL_SHORT_ADDRESS}. Request an appointment.`,
     canonical: getFullUrl('/doctors/dr-md-taquedis-noori'),
     url: getFullUrl('/doctors/dr-md-taquedis-noori'),
+    imagePath: DOCTOR_SHARE_IMAGE.src,
+    imageAlt: DOCTOR_SHARE_IMAGE.alt,
   },
   '/services/urologist-in-purnia': {
     path: '/services/urologist-in-purnia',

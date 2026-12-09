@@ -1,6 +1,7 @@
 import { PATIENT_FAQS } from './patientFaqs';
 import { SITE_URL, getFullUrl } from './seo';
-import { DOCTOR_PROFILE, HOSPITAL_PROFILE, UROLOGY_SERVICES, DR_NOORI_BOOKING_URL, DR_NOORI_GOOGLE_PROFILE } from './config';
+import { DOCTOR_PROFILE, HOSPITAL_PROFILE, UROLOGY_SERVICES, DR_NOORI_BOOKING_URL, DR_NOORI_GOOGLE_PROFILE, DR_NOORI_SAME_AS } from './config';
+import { DOCTOR_PORTRAIT_ALT, DOCTOR_PORTRAIT_IMAGE, DOCTOR_PORTRAIT_WHITE } from './pageImages';
 import { HOSPITAL_NAME, DOCTOR_NAME } from './identity';
 import { HOMEPAGE_ADDRESS, HOMEPAGE_SEO, HOMEPAGE_URL } from './homepageSeo';
 import { CARE_DEPARTMENTS, careDepartmentPath } from './careDepartments';
@@ -249,15 +250,31 @@ export function generatePageSchema(path: string) {
     address: sharedAddress,
   });
 
-  // 2. Physician Entity (Urology) linked to Hospital
+  // 2. Physician Entity (Urology) linked to Hospital. Also typed as Person so that
+  // jobTitle, knowsLanguage and hasCredential are valid. One @id, reused on every page.
   const physicianEntity = cleanSchemaValue({
-    '@type': 'Physician',
+    '@type': ['Physician', 'Person'],
     '@id': physicianId,
     name: DOCTOR_PROFILE.name,
+    alternateName: ['Dr. Taquedis Noori', 'Dr. Noori', DR_NOORI_GOOGLE_PROFILE.name],
     url: `${SITE_URL}/doctors/dr-md-taquedis-noori`,
-    medicalSpecialty: 'Urology',
-    image: DOCTOR_PROFILE.profileImage ? `${SITE_URL}${DOCTOR_PROFILE.profileImage}` : undefined,
-    sameAs: DR_NOORI_GOOGLE_PROFILE.url,
+    image: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_URL}/#physician-photo`,
+      url: getFullUrl(DOCTOR_PORTRAIT_WHITE.src),
+      contentUrl: getFullUrl(DOCTOR_PORTRAIT_WHITE.src),
+      width: DOCTOR_PORTRAIT_WHITE.width,
+      height: DOCTOR_PORTRAIT_WHITE.height,
+      caption: DOCTOR_PORTRAIT_ALT,
+    },
+    jobTitle: DOCTOR_PROFILE.professionalTitle,
+    medicalSpecialty: 'https://schema.org/Urologic',
+    description: `${DOCTOR_PROFILE.name}, ${DOCTOR_PROFILE.qualifications}, is a ${DOCTOR_PROFILE.professionalTitle} with ${DOCTOR_PROFILE.yearsOfExperience} at ${HOSPITAL_PROFILE.name}, Purnia.`,
+    hasCredential: ['MBBS', 'MS (General Surgery)', 'MCh (Urology)'].map((name) => ({
+      '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name,
+    })),
+    knowsLanguage: DOCTOR_PROFILE.languages.split(',').map((language) => language.trim()),
+    sameAs: DR_NOORI_SAME_AS,
     telephone: cleanPhone,
     worksFor: {
       '@type': 'Hospital',
@@ -399,8 +416,27 @@ export function generatePageSchema(path: string) {
     }
   }
 
+  // Doctor profile: tell search engines the page is about this Physician and his photo.
+  const profilePageEntity = normalizedPath === '/doctors/dr-md-taquedis-noori'
+    ? cleanSchemaValue({
+      '@type': 'ProfilePage',
+      '@id': `${getFullUrl(normalizedPath)}#webpage`,
+      url: getFullUrl(normalizedPath),
+      name: `${DOCTOR_PROFILE.name}, Urologist in Purnia`,
+      mainEntity: { '@id': physicianId },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: getFullUrl(DOCTOR_PORTRAIT_IMAGE.src),
+        width: DOCTOR_PORTRAIT_IMAGE.width,
+        height: DOCTOR_PORTRAIT_IMAGE.height,
+        caption: DOCTOR_PORTRAIT_ALT,
+      },
+    })
+    : undefined;
+
   const graph = [
     physicianEntity,
+    ...(profilePageEntity ? [profilePageEntity] : []),
     hospitalEntity,
     ...(procedureEntity ? [procedureEntity] : []),
     ...(faqEntity ? [faqEntity] : []),

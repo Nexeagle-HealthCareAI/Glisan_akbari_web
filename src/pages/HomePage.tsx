@@ -10,6 +10,8 @@ import { HomeHeroBackground } from '../components/HomeHeroBackground';
 import { BlogSection } from '../components/BlogSection';
 import { TestimonialSection } from '../components/SiteContentBlocks';
 import { HOMEPAGE_LOCATION } from '../data/homepageSeo';
+import { DOCTOR_PORTRAIT_IMAGE } from '../data/pageImages';
+import { ResponsiveCareImage } from '../components/ResponsiveCareImage';
 import './HomePage.css';
 
 export function HomePage() {
@@ -27,7 +29,9 @@ export function HomePage() {
           </div>
           <HomeHeroBackground />
           <div className="mm-hero-details">
-            <div className="mm-hero-doctor">
+            <div className="mm-hero-doctor mm-hero-doctor-with-photo">
+              <span className="mm-hero-doctor-photo"><ResponsiveCareImage image={DOCTOR_PORTRAIT_IMAGE} eager sizes="84px" /></span>
+              <div className="mm-hero-doctor-text">
               <span className="mm-kicker">YOUR CONSULTATION</span>
               <h2>{DOCTOR_PROFILE.name}</h2>
               <p>{DOCTOR_PROFILE.professionalTitle}</p>
@@ -35,6 +39,7 @@ export function HomePage() {
               <p className="mm-hero-experience">{DOCTOR_PROFILE.yearsOfExperience}</p>
               <p className="mm-hero-languages">Hindi · English · Bengali · Urdu</p>
               <div className="mm-hero-doctor-links"><Link to="/doctors/dr-md-taquedis-noori" className="mm-text-link">Meet Dr. Noori <ArrowUpRight size={16} /></Link><Link to="/doctors" className="mm-text-link">All doctors <ArrowRight size={16} /></Link></div>
+              </div>
             </div>
             <HospitalFeedback />
             <div className="mm-hero-ctas" data-contact-location="homepage_hero"><BookLink href="/doctors" ctaLocation="homepage_hero">Book appointment <ArrowUpRight size={18} /></BookLink><a href={phone} className="mm-text-link"><Phone size={17} /> Talk to our team</a></div>
