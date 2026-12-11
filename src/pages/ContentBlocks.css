@@ -42,3 +42,14 @@
 .site-area-distance { width: 100%; font-size: 14px; opacity: .75; }
 .site-area-faq { border: 1px solid var(--line, #dce4dc); border-radius: 14px; padding: 12px 16px; margin: 10px 0; }
 .site-area-faq summary { font-weight: 700; cursor: pointer; }
+
+/* Cookie and statistics notice (TrackingNotice) */
+.site-tracking-notice { position: fixed; left: 16px; bottom: 16px; z-index: 45; max-width: 520px; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 16px; background: #fffdf7; color: #173e35; border: 1px solid #c9dccd; border-radius: 12px; box-shadow: 0 10px 30px #173e3522; font-size: 13px; }
+.site-tracking-notice p { margin: 0; flex: 1; line-height: 1.5; }
+.site-tracking-notice a { font-weight: 700; text-decoration: underline; color: inherit; }
+.site-tracking-notice button { flex: none; min-height: 40px; min-width: 56px; padding: 8px 14px; border: 0; border-radius: 8px; background: var(--ink, #173e35); color: #fff !important; font: inherit; font-weight: 600; cursor: pointer; }
+.site-tracking-notice button:focus-visible { outline: 3px solid #b2623f; outline-offset: 3px; }
+@media (max-width: 600px) {
+  /* Sits above the fixed Call / Book bar. */
+  .site-tracking-notice { left: 12px; right: 12px; max-width: none; bottom: calc(78px + env(safe-area-inset-bottom)); font-size: 12px; }
+}

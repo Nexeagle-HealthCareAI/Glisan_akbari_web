@@ -31,6 +31,7 @@ import { CampsPage } from "./pages/CampsPage";
 import { AreasPage, AreaPage } from "./pages/AreasPage";
 import { PreviewPage } from "./pages/PreviewPage";
 import { NoticeBar } from "./components/SiteContentBlocks";
+import { TrackingNotice } from "./components/TrackingNotice";
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from "./data/content";
 import { ROUTE_REDIRECTS, getRouteRedirect } from "./data/routes";
 import { CARE_DEPARTMENTS, careDepartmentPath } from "./data/careDepartments";
@@ -143,6 +144,9 @@ export default function App() {
       <Footer />
 
       <MobileActions />
+
+      {/* Cookie and statistics notice (see the privacy notice) */}
+      <TrackingNotice />
     </SiteMotionProvider>
   );
 }
