@@ -28,6 +28,34 @@
     ]
   },
   {
+    "slug": "urologist-for-katihar",
+    "town": "Katihar",
+    "district": "Katihar",
+    "intro": "Dr. Md Taquedis Noori, MBBS, MS (Gen. Surgery), MCh (Urology), is the urologist many families in Katihar district turn to for kidney stones, prostate problems, urine infections and other urinary conditions. Rated 4.8 on Google by more than 300 patients, he sees people from Katihar town and from blocks such as Kadwa, Barsoi and Korha at his clinic in Line Bazar, Purnia, about an hour away.\n\nDr. Noori and his team also hold free health camps in Katihar district, including camps at Kurum Hat and at Baliya Belon in Kadwa block, so many families first meet him in their own area before coming to Purnia for tests or treatment.",
+    "howToReach": "From Katihar town, take the road towards Purnia (NH-131A). On reaching Purnia, head to Line Bazar, the city's medical area; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road. Trains also run from Katihar Junction to Purnia Junction, and an auto or e-rickshaw from the station to Line Bazar takes a short time. Please call or WhatsApp 9234606330 to confirm your time with Dr. Noori before you travel.",
+    "distance": "About 30 km, roughly 1 hour by road",
+    "services": [
+      "Kidney stone treatment",
+      "Prostate treatment",
+      "Urine infection treatment",
+      "Laparoscopic urology surgery"
+    ],
+    "faqs": [
+      {
+        "question": "Who is the urologist for patients from Katihar?",
+        "answer": "Dr. Md Taquedis Noori, MCh Urologist, sees patients from Katihar at Line Bazar, Purnia, about 30 km away, roughly an hour by road."
+      },
+      {
+        "question": "Do I need an appointment before coming from Katihar?",
+        "answer": "Yes, please book first by calling or messaging 9234606330 on WhatsApp, so your time with Dr. Noori is confirmed before you travel."
+      },
+      {
+        "question": "Does Dr. Noori hold camps in Katihar district?",
+        "answer": "Yes, Dr. Noori's team holds free health camps in Katihar district from time to time. Message 9234606330 on WhatsApp to hear about the next one near you."
+      }
+    ]
+  },
+  {
     "slug": "urologist-for-kishanganj",
     "town": "Kishanganj",
     "district": "Kishanganj",
