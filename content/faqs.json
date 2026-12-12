@@ -1,9 +1,9 @@
 [
   {
     "id": "faq-1",
-    "category": "appointment",
     "question": "How can I book an appointment with Dr. Md Taquedis Noori?",
-    "answer": "You can request an appointment through the online form on this website, call the hospital desk at 9234606330, or message via WhatsApp [PLACEHOLDER: INSERT WHATSAPP NUMBER]. Our team will connect with you to confirm your consultation slot."
+    "answer": "You can request an appointment through the online form on this website, call the hospital desk at 9234606330, or message us on WhatsApp at 9234606330. Our team will call you back to confirm your consultation slot with Dr. Md Taquedis Noori, MCh Urologist, at Glisan Akbari Super Speciality Hospital, Line Bazar, Purnia.",
+    "category": "appointment"
   },
   {
     "id": "faq-2",
