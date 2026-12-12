@@ -1,5 +1,33 @@
 [
   {
+    "slug": "urologist-for-araria",
+    "town": "Araria",
+    "district": "Araria",
+    "intro": "For people in Araria, Forbesganj, Jokihat and nearby blocks, Dr. Md Taquedis Noori is the nearest MCh urologist many families know by name. With more than 10 years of experience and a 4.8 Google rating from over 300 patients, he treats kidney stones, enlarged prostate, repeated urine infections, urinary leakage and male infertility, and offers laparoscopic (keyhole) surgery where it suits the patient.\n\nBecause the journey from Araria takes time, Dr. Noori asks patients to bring all earlier scans and urine reports, so that tests are not repeated and the visit can be completed in one day where possible.",
+    "howToReach": "From Araria, travel to Purnia on NH-27 (the East–West corridor). In Purnia, go to Line Bazar; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road. Buses and shared vehicles run regularly between Araria and Purnia. Please call or WhatsApp 9234606330 before you set out, so your time with Dr. Noori is confirmed.",
+    "distance": "About 45 km, roughly 1 hour by road",
+    "services": [
+      "Kidney stone treatment",
+      "Prostate treatment",
+      "Urinary incontinence and overactive bladder",
+      "Male infertility treatment"
+    ],
+    "faqs": [
+      {
+        "question": "Which urologist do people from Araria see?",
+        "answer": "Many families from Araria see Dr. Md Taquedis Noori, MCh Urologist, at Line Bazar, Purnia, about 45 km away on NH-27."
+      },
+      {
+        "question": "What should I bring from Araria?",
+        "answer": "Bring your earlier ultrasound or CT scans, urine and blood reports, and a list of the medicines you take. This often saves repeating tests."
+      },
+      {
+        "question": "Can I send my reports to Dr. Noori before travelling?",
+        "answer": "Yes. Send them on WhatsApp to 9234606330 and Dr. Noori's team will help you plan the visit."
+      }
+    ]
+  },
+  {
     "slug": "urologist-for-kishanganj",
     "town": "Kishanganj",
     "district": "Kishanganj",
