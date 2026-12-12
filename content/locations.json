@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "slug": "urologist-for-kishanganj",
+    "town": "Kishanganj",
+    "district": "Kishanganj",
+    "intro": "Families in Kishanganj, Bahadurganj, Thakurganj and Kochadhaman often travel to Purnia to see Dr. Md Taquedis Noori, MCh Urologist, for kidney stones, prostate enlargement, urine infections, urological cancers and other kidney and bladder problems. He speaks Hindi, Urdu, Bengali and English, which many patients from the district find helpful, and is rated 4.8 on Google by more than 300 patients.\n\nPeople coming from Kishanganj usually plan a full day for the visit, so sending reports to Dr. Noori's team in advance and booking a time makes the trip much easier.",
+    "howToReach": "From Kishanganj, travel south to Purnia on NH-27. In Purnia, go to Line Bazar; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road. Trains also run from Kishanganj to Purnia Junction, and from the station an auto or e-rickshaw reaches Line Bazar. Please call or WhatsApp 9234606330 to book your time with Dr. Noori before travelling.",
+    "distance": "About 70 km, roughly 1.5 hours by road",
+    "services": [
+      "Kidney stone treatment",
+      "Prostate treatment",
+      "Urine infection treatment",
+      "Kidney and bladder cancer treatment"
+    ],
+    "faqs": [
+      {
+        "question": "Is there a urologist for patients from Kishanganj?",
+        "answer": "Dr. Md Taquedis Noori, MCh Urology, sees patients from Kishanganj at Line Bazar, Purnia, about 70 km away on NH-27."
+      },
+      {
+        "question": "Which languages does Dr. Noori speak?",
+        "answer": "Dr. Noori consults in Hindi, Urdu, Bengali and English."
+      },
+      {
+        "question": "How do I book with Dr. Noori from Kishanganj?",
+        "answer": "Call or message 9234606330 on WhatsApp. You can send your reports first and his team will give you a time."
+      }
+    ]
+  }
+]
