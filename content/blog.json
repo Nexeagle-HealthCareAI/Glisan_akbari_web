@@ -1,5 +1,98 @@
 [
   {
+    "slug": "burning-urine-uti-symptoms",
+    "title": "Burning Urine (Peshab Mein Jalan): UTI Symptoms, Causes and When to See a Doctor",
+    "excerpt": "Burning while passing urine is often a urine infection (UTI). Learn the signs, the danger symptoms that need care the same day, and how to prevent infections coming back.",
+    "departmentId": "urology",
+    "status": "published",
+    "publishedAt": "2026-12-12",
+    "author": "Glisan Akbari Hospital",
+    "reviewedBy": "System Administrator",
+    "reviewedOn": "2026-12-12",
+    "sections": [
+      {
+        "heading": "What are the symptoms of a urine infection?",
+        "paragraphs": [
+          "A urine infection usually starts in the bladder. Watch for:"
+        ],
+        "points": [
+          "Burning or pain while passing urine",
+          "Needing to pass urine often, even when little comes out",
+          "A sudden urge that is hard to hold",
+          "Cloudy, dark or bad-smelling urine",
+          "Pain or heaviness in the lower belly",
+          "Blood in the urine"
+        ]
+      },
+      {
+        "heading": "Which symptoms mean the infection may have reached the kidneys?",
+        "paragraphs": [
+          "Get medical help the same day if burning urine comes with any of these, because they can mean a kidney infection:"
+        ],
+        "points": [
+          "Fever, chills or shivering",
+          "Pain in the side or back, below the ribs",
+          "Nausea or vomiting",
+          "Feeling very weak or confused, especially in older people"
+        ]
+      },
+      {
+        "heading": "Why do urine infections happen?",
+        "paragraphs": [
+          "Most infections happen when bacteria from the skin around the urine opening travel up into the bladder.",
+          "Women get urine infections more often than men because the urine tube is shorter. In men, an infection can point to another problem, such as an enlarged prostate or a stone, which is why men should be checked by a doctor.",
+          "Drinking too little water, holding urine for long hours, diabetes and kidney stones all make infections more likely."
+        ]
+      },
+      {
+        "heading": "How is a urine infection diagnosed?",
+        "paragraphs": [
+          "A doctor confirms an infection with a urine test. A urine culture shows which bacteria are present and which antibiotic will work.",
+          "If infections keep coming back, or if you are a man, the doctor may ask for an ultrasound to look for a stone, a blockage or urine left in the bladder."
+        ]
+      },
+      {
+        "heading": "How is it treated?",
+        "paragraphs": [
+          "Bacterial urine infections are treated with antibiotics chosen by a doctor. Take the full course even if you feel better after a day or two.",
+          "Do not take leftover antibiotics or buy them without a prescription. The wrong medicine, or a short course, can leave the infection half-treated and make the bacteria harder to kill next time.",
+          "Drink enough water while you recover. Read more about [urine infection treatment in Purnia](/services/urine-infection-treatment-in-purnia)."
+        ]
+      },
+      {
+        "heading": "How can you prevent urine infections?",
+        "paragraphs": [
+          "A few simple habits lower the chance of another infection:"
+        ],
+        "points": [
+          "Drink enough water through the day, unless a doctor has told you to limit fluids",
+          "Do not hold urine for long; pass urine when you need to",
+          "Pass urine after sexual intercourse",
+          "Women should wipe from front to back after using the toilet",
+          "Keep blood sugar under control if you have diabetes"
+        ]
+      },
+      {
+        "heading": "When should you see a urologist?",
+        "paragraphs": [
+          "See a urologist if you have had two or more urine infections in six months, if infections come with fever, if you are a man with a urine infection, or if there is blood in the urine.",
+          "[Dr. Md Taquedis Noori](/doctors/dr-md-taquedis-noori), MBBS, MS (Gen. Surgery), MCh (Urology), sees patients at Glisan Akbari Super Speciality Hospital in Line Bazar, Purnia. Bring your earlier urine reports and the names of any antibiotics you have taken.",
+          "Use the button below to send your reports on WhatsApp or book a consultation."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "NHS: Urinary tract infections (UTIs)",
+        "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+      },
+      {
+        "label": "NIDDK: Bladder infection (urinary tract infection) in adults",
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults"
+      }
+    ]
+  },
+  {
     "slug": "kidney-stone-symptoms",
     "title": "Kidney Stone Symptoms: Early Signs and When to See a Doctor",
     "image": {
