@@ -123,13 +123,19 @@
   {
     "slug": "enlarged-prostate-symptoms",
     "title": "Enlarged Prostate (BPH): Symptoms, Tests and When to See a Urologist",
-    "excerpt": "Weak stream, waking at night to pass urine, or a feeling the bladder is not empty? Learn the signs of an enlarged prostate, the tests, and when to see a urologist in Purnia.",
+    "excerpt": "Weak stream, waking at night to pass urine, or a bladder that never feels empty? The signs of an enlarged prostate, the tests, and when to see a urologist.",
     "departmentId": "urology",
     "status": "published",
     "publishedAt": "2026-12-12",
-    "author": "Glisan Akbari Hospital",
+    "author": "Dr Md Taquedis Noori, MCh Urologist",
     "reviewedBy": "System Administrator",
-    "reviewedOn": "2026-12-12",
+    "reviewedOn": "2026-12-13",
+    "seoTitle": "Enlarged Prostate Symptoms & Treatment | Urologist in Purnia",
+    "seoDescription": "Weak stream or waking at night to pass urine? Signs of an enlarged prostate (BPH), tests and treatment, from Dr Md Taquedis Noori, MCh Urologist, Purnia.",
+    "intro": [
+      "Many men over 50 in Purnia and across Seemanchal wake up at night to pass urine and put it down to age. Often the cause is an enlarged prostate, also called BPH, which is common and can be treated.",
+      "Dr Md Taquedis Noori, MCh Urologist in Purnia, explains the signs to watch for, the tests a urologist does, and when to get checked."
+    ],
     "sections": [
       {
         "heading": "What is the prostate and why does it get bigger?",
@@ -172,7 +178,7 @@
         "heading": "How does a urologist check the prostate?",
         "paragraphs": [
           "A urologist first asks about your symptoms and how much they bother you. A short questionnaire, the prostate symptom score, helps measure this.",
-          "The usual tests are a urine test, a blood test for kidney function, and an ultrasound that shows the size of the prostate and how much urine stays in the bladder after you pass urine.",
+          "The usual tests are a urine test, a blood test for kidney function, and an ultrasound. The ultrasound shows the size of the prostate and how much urine stays in the bladder after you pass urine.",
           "The doctor may also suggest a PSA blood test after discussing it with you, and a urine flow test that measures how strong the stream is.",
           "Bring any earlier reports and the list of medicines you take."
         ]
@@ -197,9 +203,31 @@
         "heading": "When should you see a urologist?",
         "paragraphs": [
           "See a urologist if urine problems wake you at night, if your stream has become weak, or if you have ever needed a catheter.",
-          "[Dr. Md Taquedis Noori](/doctors/dr-md-taquedis-noori), MBBS, MS (Gen. Surgery), MCh (Urology), sees patients at Glisan Akbari Super Speciality Hospital in Line Bazar, Purnia. If you are coming from Katihar, Araria or Kishanganj, confirm the consultation time before you travel.",
+          "[Dr Md Taquedis Noori](/doctors/dr-md-taquedis-noori), MBBS, MS (Gen. Surgery), MCh (Urology), sees patients at Glisan Akbari Super Speciality Hospital in Line Bazar, Purnia. If you are coming from Katihar, Araria or Kishanganj, confirm the consultation time before you travel.",
           "Use the button below to send your reports on WhatsApp or book a consultation."
         ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can an enlarged prostate be treated without surgery?",
+        "answer": "Yes, in most men. Changes in drinking habits and medicines control the symptoms for many years. An operation is advised only when medicines do not help or complications appear."
+      },
+      {
+        "question": "Does an enlarged prostate turn into cancer?",
+        "answer": "No. BPH does not turn into cancer, but both can happen in the same man, so a urologist checks for both."
+      },
+      {
+        "question": "At what age should men get their prostate checked?",
+        "answer": "Men over 50 with any trouble passing urine should see a urologist. Men whose father or brother had prostate cancer may need checks earlier, so discuss it with your doctor."
+      },
+      {
+        "question": "Is TURP done without a cut?",
+        "answer": "Yes. TURP is done through the urine passage, with no cut on the skin. The urologist explains its benefits and risks for your case before you decide."
+      },
+      {
+        "question": "Where can I see a urologist in Purnia?",
+        "answer": "Dr Md Taquedis Noori, MCh Urologist, sees patients at Glisan Akbari Super Speciality Hospital, Dharamshala Road, Line Bazar, Purnia. You can book on WhatsApp or through DoctorDekho."
       }
     ],
     "references": [
