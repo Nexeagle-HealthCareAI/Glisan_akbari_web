@@ -13,9 +13,9 @@
   },
   {
     "id": "faq-3",
-    "category": "appointment",
     "question": "What are the consultation timings?",
-    "answer": "[PLACEHOLDER: INSERT VERIFIED CONSULTATION DAYS AND TIMES]. Please call 9234606330 to confirm today’s available OPD schedule."
+    "answer": "The urology OPD runs Monday to Saturday by prior appointment. Please call or WhatsApp 9234606330 to book a slot and to confirm the day's OPD schedule before you travel.",
+    "category": "appointment"
   },
   {
     "id": "faq-4",
@@ -37,9 +37,9 @@
   },
   {
     "id": "faq-7",
-    "category": "medical",
     "question": "What conditions does a urologist treat?",
-    "answer": "A urologist specializes in the medical and surgical management of conditions affecting the male and female urinary tract (kidneys, ureters, bladder, urethra) and the male reproductive system. [PLACEHOLDER: INSERT VERIFIED ANSWER for doctor-specific sub-specialties]."
+    "answer": "A urologist specialises in the medical and surgical care of the urinary tract in men and women (kidneys, ureters, bladder and urethra) and of the male reproductive system. At Glisan Akbari Super Speciality Hospital in Purnia, Dr. Md Taquedis Noori (MCh Urology) treats kidney and ureteric stones, prostate enlargement, urine infections, urinary incontinence and overactive bladder, male infertility and erectile problems, and urological cancers of the kidney, bladder, prostate and testis, including laparoscopic (keyhole) surgery.",
+    "category": "medical"
   },
   {
     "id": "faq-8",
