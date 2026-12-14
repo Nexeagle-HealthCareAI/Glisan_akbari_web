@@ -7,6 +7,7 @@ import { UROLOGY_SERVICES } from '../data/config';
 import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from '../data/additionalCareTopics';
 import { PUBLISHED_BLOG_POSTS, blogPath } from '../data/blogs';
 import { NEUROLOGY_TOPICS, neurologyTopicPath } from '../data/neurology';
+import { LOCATION_CONTENT } from '../data/content';
 
 const groups = [
   { title: 'Plan your visit', links: [
@@ -20,6 +21,10 @@ const groups = [
     ...(department.id === 'neurology' ? NEUROLOGY_TOPICS.map((topic) => ({ to: neurologyTopicPath(topic), label: topic.title })) : []),
     ...ADDITIONAL_CARE_TOPICS.filter(topic => topic.departmentId === department.id).map(topic => ({to: additionalTopicPath(topic), label: topic.title})),
   ] })),
+  ...(LOCATION_CONTENT.length > 0 ? [{ title: 'Areas we serve', links: [
+    { to: '/areas', label: 'All areas we serve' },
+    ...LOCATION_CONTENT.map((area) => ({ to: '/areas/' + area.slug, label: 'Urologist for patients from ' + area.town })),
+  ] }] : []),
   { title: 'Health journal', links: [{ to: '/blogs', label: 'Health blog' }, ...PUBLISHED_BLOG_POSTS.map((post) => ({ to: blogPath(post.slug), label: post.title }))] },
   { title: 'Website information', links: [
     { to: '/privacy-policy', label: 'Privacy policy' }, { to: '/terms', label: 'Terms & conditions' }, { to: '/sitemap', label: 'HTML sitemap' },

@@ -15,6 +15,7 @@ import { DepartmentConcernTabs } from '../components/DepartmentConcernTabs';
 import { DEPARTMENT_HERO_IMAGES, DOCTOR_PORTRAIT_IMAGE } from '../data/pageImages';
 import { ResponsiveCareImage } from '../components/ResponsiveCareImage';
 import { getCareDepartment, getCareDoctor } from "../data/careDepartments";
+import { LOCATION_CONTENT } from "../data/content";
 import {
   PageHero,
   VisitCTA,
@@ -77,6 +78,14 @@ export function ConditionsPage() {
         <p className="site-directory-intro">Read about each concern, how it may be assessed and the questions to bring to your consultation.</p>
         <div className="site-service-directory">{UROLOGY_SERVICES.map((item) => <Link key={item.id} to={'/services/' + item.slug}>
           <span>{item.title}</span><ArrowUpRight size={18} aria-hidden="true" />
+        </Link>)}</div>
+      </section>}
+      {department.id === 'urology' && LOCATION_CONTENT.length > 0 && <section className="site-section mm-wrap" aria-labelledby="urology-nearby-districts">
+        <p className="mm-kicker">PATIENTS FROM NEARBY DISTRICTS</p>
+        <h2 id="urology-nearby-districts">Coming to Purnia from another district?</h2>
+        <p className="site-directory-intro">How to reach Dr. Noori at Line Bazar from each district, what to bring and the questions patients from there often ask.</p>
+        <div className="site-service-directory">{LOCATION_CONTENT.map((area) => <Link key={area.slug} to={'/areas/' + area.slug}>
+          <span>Urologist for patients from {area.town}</span><ArrowUpRight size={18} aria-hidden="true" />
         </Link>)}</div>
       </section>}
       {department.id !== 'urology' && <section className="site-section mm-wrap">
