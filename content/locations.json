@@ -88,7 +88,7 @@
     "town": "Madhepura",
     "district": "Madhepura",
     "intro": "Families from Madhepura, Murliganj, Singheshwar and nearby blocks come to Purnia to see Dr. Md Taquedis Noori, MCh Urologist at Glisan Akbari Super Speciality Hospital. People from here most often come for kidney stones (pathri), enlarged prostate, burning or frequent urine (peshab mein jalan), blood in the urine and repeated urine infections.\n\nThe journey from Madhepura takes a good part of the day, so it helps to come prepared: bring every earlier scan, urine and blood report and the list of medicines you take. Then tests are not repeated without need, and in many cases the visit can be finished in one day.\n\nमधेपुरा से आने वाले मरीज़ पथरी, प्रोस्टेट, पेशाब में जलन या पेशाब में खून जैसी परेशानी के लिए पूर्णिया में डॉ. मोहम्मद तक़दीस नूरी (MCh यूरोलॉजिस्ट) से मिलते हैं। पुरानी रिपोर्ट साथ लाएं।",
-    "howToReach": "From Madhepura, travel to Purnia by road through Murliganj and Banmankhi; buses and shared vehicles run between Madhepura and Purnia through the day. In Purnia, go to Line Bazar; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road. OPD runs from 10 am to 4 pm. Please call or WhatsApp 9234606330 before you set out, so your time with Dr. Noori is confirmed and you don't arrive after the OPD closes.",
+    "howToReach": "From Madhepura, travel to Purnia by road through Murliganj and Banmankhi; buses and shared vehicles run between Madhepura and Purnia through the day. In Purnia, go to Line Bazar; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road. OPD runs every day from 10 am to 4 pm. Please call or WhatsApp 9234606330 before you set out, so your time with Dr. Noori is confirmed and you don't arrive after the OPD closes.",
     "distance": "About 75 to 80 km by road",
     "services": [
       "Kidney stone treatment",
@@ -103,13 +103,16 @@
       },
       {
         "question": "मधेपुरा से पथरी का इलाज कराने पूर्णिया कब आएं?",
-        "answer": "डॉ. नूरी की OPD सुबह 10 से शाम 4 बजे तक है। निकलने से पहले 9234606330 पर कॉल या WhatsApp करके समय पक्का कर लें, और पुरानी अल्ट्रासाउंड या CT रिपोर्ट साथ लाएं।"
+        "answer": "डॉ. नूरी की OPD हर दिन सुबह 10 से शाम 4 बजे तक है। निकलने से पहले 9234606330 पर कॉल या WhatsApp करके समय पक्का कर लें, और पुरानी अल्ट्रासाउंड या CT रिपोर्ट साथ लाएं।"
       },
       {
         "question": "Can I send my reports before travelling from Madhepura?",
         "answer": "Yes. Send them on WhatsApp to 9234606330 and Dr. Noori's team will help you plan the visit, so the long journey is used well."
       }
-    ]
+    ],
+    "heading": "Urologist for patients from Madhepura",
+    "seoTitle": "Urologist for Madhepura | Dr Md Taquedis Noori, Purnia",
+    "seoDescription": "Dr Md Taquedis Noori, MCh urologist in Purnia, about 75 to 80 km from Madhepura: how to reach Line Bazar, OPD every day 10 am to 4 pm, what to bring."
   },
   {
     "slug": "urologist-for-uttar-dinajpur",
