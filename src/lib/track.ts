@@ -12,6 +12,37 @@ export const leadsOn = LEADS_URL.length > 0;
 
 const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'gclid'] as const;
 const VISIT_KEY = 'crm-visit';
+const FROM_KEY = 'crm-from';
+
+/**
+ * Whether this visit came from Google: an ad click (gclid), a link tagged utm_source=google (the Business Profile's website
+ * button), or a Google page as the referrer (search or Maps). Kept for this visit only, so later pages still know.
+ */
+function rememberGoogle() {
+  if (typeof window === 'undefined') return;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    let from: string | null = null;
+    if (params.get('gclid')) from = 'google_ad';
+    else if ((params.get('utm_source') || '').toLowerCase() === 'google') from = /^(cpc|ppc|paid)$/i.test(params.get('utm_medium') || '') ? 'google_ad' : 'google';
+    else if (document.referrer) {
+      const host = new URL(document.referrer).hostname;
+      if (host !== window.location.hostname && /(^|\.)google\.[a-z.]+$/.test(host)) from = 'google';
+    }
+    if (from) sessionStorage.setItem(FROM_KEY, from);
+  } catch { /* storage blocked or an odd referrer: nothing is credited */ }
+}
+
+/** 'google' (search or Maps), 'google_ad', or null. */
+export function visitFrom(): string | null {
+  try { return sessionStorage.getItem(FROM_KEY); } catch { return null; }
+}
+
+/** The code NexMarket reads in a WhatsApp message to credit Google: GGL-WEB, or GGL-AD after an ad click. */
+function googleRef(): string | null {
+  const from = visitFrom();
+  return from === 'google_ad' ? 'GGL-AD' : from === 'google' ? 'GGL-WEB' : null;
+}
 
 /**
  * Keeps the ad or campaign tags from the address the visitor landed on, for this visit only (the tab's session storage),
@@ -52,17 +83,33 @@ function kindOf(href: string): 'call' | 'whatsapp' | 'booking' | null {
 
 export function startClickCounting() {
   rememberCampaign();
-  if (!EVENTS_URL || typeof document === 'undefined') return;
+  rememberGoogle();
+  if (typeof document === 'undefined') return;
   document.addEventListener('click', (e) => {
     const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
     const kind = a ? kindOf(a.href) : null;
-    if (kind) countClick(kind);
+    if (kind === 'whatsapp' && a) tagWhatsApp(a);
+    if (kind && EVENTS_URL) countClick(kind);
   }, { capture: true });
+}
+
+/** Adds "Ref: GGL-WEB" to the WhatsApp message when the visit came from Google, so the enquiry is credited to Google. */
+function tagWhatsApp(a: HTMLAnchorElement) {
+  const ref = googleRef();
+  if (!ref) return;
+  try {
+    const url = new URL(a.href);
+    const text = url.searchParams.get('text') || '';
+    if (/\bref\s*:/i.test(text)) return;
+    url.searchParams.set('text', `${text}${text ? ' ' : ''}(Ref: ${ref})`);
+    a.href = url.toString();
+  } catch { /* leave the link as it is */ }
 }
 
 /** Sends an enquiry to the CRM's Leads inbox with its page. Never blocks the form: failures are ignored. */
 export function sendLead(fields: { name: string; phone: string; department?: string; message?: string }) {
   if (!LEADS_URL) return;
-  const body: Record<string, string> = { ...fields, ...campaignTags(), page: window.location.pathname } as Record<string, string>;
+  const from = visitFrom();
+  const body: Record<string, string> = { ...fields, ...campaignTags(), page: window.location.pathname, ...(from === 'google' ? { from: 'google' } : {}) } as Record<string, string>;
   fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => { /* the hospital still has the request in its own system */ });
 }

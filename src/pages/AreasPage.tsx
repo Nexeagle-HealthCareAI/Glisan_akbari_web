@@ -38,7 +38,7 @@ export function AreaArticle({ area }: { area: LocationContent }) {
       <nav className="site-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/areas">Areas we serve</Link><span aria-hidden="true">/</span><span aria-current="page">{area.town}</span></nav>
       <header>
         <p className="mm-kicker">{(area.district ? `${area.town}, ${area.district}` : area.town).toUpperCase()}</p>
-        <h1>{HOSPITAL_NAME} for patients from {area.town}</h1>
+        <h1>{area.heading || `${HOSPITAL_NAME} for patients from ${area.town}`}</h1>
         {area.distance && <p className="site-lead">{area.distance}</p>}
       </header>
       <div className="site-blog-body">
