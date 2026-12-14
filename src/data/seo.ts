@@ -55,9 +55,10 @@ export const ROUTES_SEO: Record<string, RouteSeo> = {
   },
   '/doctors/dr-md-taquedis-noori': {
     path: '/doctors/dr-md-taquedis-noori',
-    title: `${DOCTOR_NAME} | Urologist in ${HOSPITAL_CITY}`,
+    // The profile answers searches for Dr Noori by name; "urologist in Purnia" searches belong to /services/urologist-in-purnia.
+    title: `${DOCTOR_NAME}, MCh Urology | Doctor Profile`,
     description:
-      `${DOCTOR_NAME}, urologist at ${HOSPITAL_NAME}, ${HOSPITAL_SHORT_ADDRESS}. Request an appointment.`,
+      `Profile of ${DOCTOR_NAME}, MBBS, MS, MCh (Urology), at ${HOSPITAL_NAME}, ${HOSPITAL_SHORT_ADDRESS}: qualifications, languages and how to book.`,
     canonical: getFullUrl('/doctors/dr-md-taquedis-noori'),
     url: getFullUrl('/doctors/dr-md-taquedis-noori'),
     imagePath: DOCTOR_SHARE_IMAGE.src,
@@ -65,8 +66,8 @@ export const ROUTES_SEO: Record<string, RouteSeo> = {
   },
   '/services/urologist-in-purnia': {
     path: '/services/urologist-in-purnia',
-    title: 'Urologist in Purnia | Dr. Md Taquedis Noori',
-    description: 'Looking for a urologist in Purnia? Meet Dr. Md Taquedis Noori in Line Bazar to discuss kidney stones, prostate concerns, urine problems and men’s health.',
+    title: 'Urologist in Purnia | Urology Doctor, Dr. Md Taquedis Noori',
+    description: 'Urologist and urology doctor in Purnia: Dr. Md Taquedis Noori, MCh, at Line Bazar for kidney stones, prostate and urine problems. OPD daily, 10 am to 4 pm.',
     canonical: getFullUrl('/services/urologist-in-purnia'), url: getFullUrl('/services/urologist-in-purnia'),
   },
   '/explore-care': {
