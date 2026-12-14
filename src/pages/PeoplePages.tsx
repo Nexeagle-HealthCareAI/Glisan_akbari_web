@@ -102,13 +102,16 @@ export function DoctorProfilePage() {
         image={DOCTOR_PORTRAIT_IMAGE}
         imageCaption={DOCTOR_PROFILE.name}
         title={DOCTOR_PROFILE.name}
-        accent="Urologist in Purnia"
+        accent="MCh Urologist"
         description={DOCTOR_PROFILE.professionalTitle}
         action="doctor"
         pose="thinking"
         message="Bring your questions. Your doctor will listen."
       >
         <BookLink href={DR_NOORI_BOOKING_URL} label="Book with Dr. Noori" ctaLocation="doctor_profile" />
+        <Link to="/services/urologist-in-purnia" className="mm-text-link">
+          Urologist in Purnia: conditions and care <ArrowUpRight size={17} />
+        </Link>
         <Link to="/doctors" className="mm-text-link">
           All our doctors <ArrowUpRight size={17} />
         </Link>
