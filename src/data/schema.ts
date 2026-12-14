@@ -77,6 +77,8 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   '/terms': 'Terms',
   '/404': 'Page Not Found',
   '/sitemap': 'Sitemap',
+  '/areas': 'Areas we serve',
+  '/health-camps': 'Health camps',
 };
 
 /**
@@ -95,11 +97,39 @@ function campEvents() {
   })) };
 }
 
+/** Districts patients travel from, named as places the urology service covers (where people actually come from). */
+export const AREAS_SERVED = ['Purnia', 'Kishanganj', 'Araria', 'Katihar', 'Madhepura', 'Saharsa', 'Uttar Dinajpur', 'Malda'];
+
+function areasServed() {
+  const towns = [...AREAS_SERVED, ...LOCATION_CONTENT.map((l) => l.town)];
+  return Array.from(new Set(towns)).map((name) => ({ '@type': AREAS_SERVED.includes(name) && name !== 'Purnia' ? 'AdministrativeArea' : 'Place', name }));
+}
+
 export function generatePageSchema(path: string) {
   const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
   if (normalizedPath === '/health-camps') return campEvents();
   const area = normalizedPath.startsWith('/areas/') ? LOCATION_CONTENT.find((l) => `/areas/${l.slug}` === normalizedPath) : undefined;
-  if (area?.faqs?.length) return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: area.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) };
+  if (area) {
+    // A town's page: the doctor and the hospital, the page itself as care for people from that town, its questions and where it sits.
+    const pageUrl = getFullUrl(normalizedPath);
+    const hospitalId = `${SITE_URL}/#hospital`;
+    const physicianId = `${SITE_URL}/#physician`;
+    const town = area.district && area.district !== area.town ? `${area.town}, ${area.district}` : area.town;
+    return { '@context': 'https://schema.org', '@graph': [
+      cleanSchemaValue({ '@type': 'Physician', '@id': physicianId, name: DOCTOR_PROFILE.name, url: `${SITE_URL}/doctors/dr-md-taquedis-noori`, medicalSpecialty: 'Urology',
+        worksFor: { '@id': hospitalId }, telephone: formatInternationalPhone(HOSPITAL_PROFILE.phone), sameAs: DR_NOORI_GOOGLE_PROFILE.url }),
+      cleanSchemaValue({ '@type': 'Hospital', '@id': hospitalId, name: HOSPITAL_PROFILE.name || HOSPITAL_NAME, url: `${SITE_URL}/`,
+        telephone: formatInternationalPhone(HOSPITAL_PROFILE.phone), hasMap: HOSPITAL_PROFILE.googleMapsUrl }),
+      cleanSchemaValue({ '@type': 'MedicalWebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: area.heading || `${HOSPITAL_NAME} for patients from ${area.town}`,
+        about: { '@type': 'Service', name: `Care for patients from ${area.town}`, provider: [{ '@id': physicianId }, { '@id': hospitalId }],
+          areaServed: { '@type': 'Place', name: town } } }),
+      ...(area.faqs?.length ? [{ '@type': 'FAQPage', mainEntity: area.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }] : []),
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: getFullUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Areas we serve', item: getFullUrl('/areas') },
+        { '@type': 'ListItem', position: 3, name: area.town, item: pageUrl } ] },
+    ] };
+  }
   const additional = ADDITIONAL_CARE_TOPICS.find(topic => additionalTopicPath(topic) === normalizedPath);
   const additionalDepartment = CARE_DEPARTMENTS.find(department => ['ent', 'general-medicine', 'anesthesiology'].includes(department.id)
     && (additional?.departmentId === department.id || careDepartmentPath(department.id) === normalizedPath));
@@ -252,6 +282,7 @@ export function generatePageSchema(path: string) {
     name: DOCTOR_PROFILE.name,
     url: `${SITE_URL}/doctors/dr-md-taquedis-noori`,
     medicalSpecialty: 'Urology',
+    areaServed: areasServed(),
     image: DOCTOR_PROFILE.profileImage ? `${SITE_URL}${DOCTOR_PROFILE.profileImage}` : undefined,
     sameAs: DR_NOORI_GOOGLE_PROFILE.url,
     telephone: cleanPhone,
@@ -303,7 +334,7 @@ export function generatePageSchema(path: string) {
       description: currentService.description,
       ...(currentService.featuredImage ? { image: getFullUrl(currentService.featuredImage.social) } : {}),
       about: { '@type': 'Service', name: currentService.title,
-        provider: { '@id': physicianId }, areaServed: { '@type': 'City', name: 'Purnia' } },
+        provider: { '@id': physicianId }, areaServed: areasServed() },
     });
 
     if (currentService.faqs && currentService.faqs.length > 0) {
@@ -319,6 +350,16 @@ export function generatePageSchema(path: string) {
         })),
       });
     }
+  }
+
+  // 4b. Dr Noori's main urology page (the urology department overview): the page as his urology service.
+  if (!procedureEntity && normalizedPath === careDepartmentPath('urology')) {
+    procedureEntity = cleanSchemaValue({
+      '@type': 'MedicalWebPage', '@id': `${getFullUrl(normalizedPath)}#webpage`, url: getFullUrl(normalizedPath),
+      name: `Urologist in Purnia: ${DOCTOR_NAME}`, specialty: 'https://schema.org/Urologic',
+      about: { '@type': 'Service', name: 'Urology consultation and treatment', provider: [{ '@id': physicianId }, { '@id': hospitalId }], areaServed: areasServed() },
+      mainEntity: { '@id': physicianId },
+    });
   }
 
   // 5. BreadcrumbList for every page except home ('/')

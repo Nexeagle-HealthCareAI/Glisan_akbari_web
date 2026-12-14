@@ -202,8 +202,8 @@ if (LOCATION_CONTENT.length > 0) {
     description: `Towns and villages whose families come to ${HOSPITAL_NAME}, with how to reach the hospital from each.`, canonical: getFullUrl('/areas'), url: getFullUrl('/areas') };
   for (const l of LOCATION_CONTENT) {
     const path = `/areas/${l.slug}`;
-    ROUTES_SEO[path] = { path, title: `Hospital near ${l.town}${l.district ? `, ${l.district}` : ''} | Glisan Akbari`,
-      description: `${HOSPITAL_NAME} for patients from ${l.town}: ${l.distance ? l.distance + '. ' : ''}How to reach us and the care families from here come for.`.slice(0, 160),
+    ROUTES_SEO[path] = { path, title: l.seoTitle || `Hospital near ${l.town}${l.district ? `, ${l.district}` : ''} | Glisan Akbari`,
+      description: (l.seoDescription || `${HOSPITAL_NAME} for patients from ${l.town}: ${l.distance ? l.distance + '. ' : ''}How to reach us and the care families from here come for.`).slice(0, 160),
       canonical: getFullUrl(path), url: getFullUrl(path) };
   }
 }

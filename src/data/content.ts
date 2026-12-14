@@ -65,6 +65,10 @@ export type LocationContent = {
   distance?: string;
   services?: string[];
   faqs?: { question: string; answer: string }[];
+  /** Optional, set in the CRM: the page's main heading, its title in Google and its description in Google. */
+  heading?: string;
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 export type DoctorContent = {
@@ -346,6 +350,7 @@ function checkLocations(raw: unknown): LocationContent[] {
     seen.add(String(l.slug));
     (['town', 'intro', 'howToReach'] as const).forEach((k) => { if (!text(l[k])) fail('locations.json', `${where} has no "${k}".`); });
     if (l.services !== undefined && !texts(l.services)) fail('locations.json', `${where}: "services" must be a list of text.`);
+    (['heading', 'seoTitle', 'seoDescription'] as const).forEach((k) => { if (l[k] !== undefined && !text(l[k])) fail('locations.json', `${where}: "${k}" is empty.`); });
     if (l.faqs !== undefined && !(list(l.faqs) && l.faqs.every((f) => text((f as Record<string, unknown>)?.question) && text((f as Record<string, unknown>)?.answer)))) fail('locations.json', `${where}: each question needs a "question" and an "answer".`);
   });
   return raw as LocationContent[];
