@@ -24,7 +24,7 @@ function rememberGoogle() {
     const params = new URLSearchParams(window.location.search);
     let from: string | null = null;
     if (params.get('gclid')) from = 'google_ad';
-    else if ((params.get('utm_source') || '').toLowerCase() === 'google') from = /^(cpc|ppc|paid)$/i.test(params.get('utm_medium') || '') ? 'google_ad' : 'google';
+    else if (['google', 'gbp'].includes((params.get('utm_source') || '').toLowerCase())) from = /^(cpc|ppc|paid)$/i.test(params.get('utm_medium') || '') ? 'google_ad' : 'google';
     else if (document.referrer) {
       const host = new URL(document.referrer).hostname;
       if (host !== window.location.hostname && /(^|\.)google\.[a-z.]+$/.test(host)) from = 'google';
