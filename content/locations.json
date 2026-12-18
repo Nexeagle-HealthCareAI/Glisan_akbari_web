@@ -34,8 +34,8 @@
     "slug": "urologist-for-katihar",
     "town": "Katihar",
     "district": "Katihar",
-    "intro": "Dr. Md Taquedis Noori, MBBS, MS (Gen. Surgery), MCh (Urology), is the urologist many families in Katihar district turn to for kidney stones, prostate problems, urine infections and other urinary conditions. He sees people from Katihar town and from blocks such as Kadwa, Barsoi and Korha at Line Bazar, Purnia, about an hour away.\n\nDr. Noori and his team also hold free health camps in Katihar district, including camps at Kurum Hat and at Baliya Belon in Kadwa block, so many families first meet him in their own area before coming to Purnia for tests or treatment.",
-    "howToReach": "From Katihar town, take the road towards Purnia (NH-131A). On reaching Purnia, head to Line Bazar, the city's medical area; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road. Trains also run from Katihar Junction to Purnia Junction, and an auto or e-rickshaw from the station to Line Bazar takes a short time. OPD runs every day from 10 am to 4 pm. Please call or WhatsApp 9234606330 to confirm your time with Dr. Noori before you travel.",
+    "intro": "Dr. Md Taquedis Noori, MBBS, MS (Gen. Surgery), MCh (Urology), is the urologist many families in Katihar district turn to for kidney stones, prostate problems, urine infections and other urinary conditions. He sees people from Katihar town and from blocks such as Kadwa, Barsoi and Korha at Line Bazar, Purnia, about an hour away.\n\nDr. Noori and his team also hold free health camps in Katihar district, including camps at Kurum Hat and at Baliya Belon in Kadwa block, so many families first meet him in their own area before coming to Purnia for tests or treatment.\n\nKatihar se aane wale log aksar pathri (kidney stone), peshab mein jalan, peshab ruk-ruk kar aana ya prostate ki pareshani ke liye Dr. Noori ko dikhate hain.",
+    "howToReach": "From Katihar town, take the road towards Purnia (NH-131A). On reaching Purnia, head to Line Bazar, the city's medical area; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road, opposite Shiv Mandir (Shiv Mandir ke saamne). Trains also run from Katihar Junction to Purnia Junction, and an auto or e-rickshaw from the station to Line Bazar takes a short time. OPD runs every day from 10 am to 4 pm. Please call or WhatsApp 9234606330 to confirm your time with Dr. Noori before you travel.",
     "distance": "About 30 km, roughly 1 hour by road",
     "services": [
       "Kidney stone treatment",
@@ -49,6 +49,10 @@
         "answer": "Dr. Md Taquedis Noori, MCh Urologist, sees patients from Katihar at Line Bazar, Purnia, about 30 km away, roughly an hour by road."
       },
       {
+        "question": "Katihar se Purnia mein urologist ko dikhane kaise aayein?",
+        "answer": "Katihar se road (NH-131A) ya train se Purnia aayein, phir Line Bazar mein Dharamshala Road par Shiv Mandir ke saamne Glisan Akbari Super Speciality Hospital pahunchein. OPD roz subah 10 se shaam 4 baje tak hai. Aane se pehle 9234606330 par call ya WhatsApp karke samay pakka kar lein."
+      },
+      {
         "question": "Do I need an appointment before coming from Katihar?",
         "answer": "Yes, please book first by calling or messaging 9234606330 on WhatsApp, so your time with Dr. Noori is confirmed before you travel."
       },
@@ -58,8 +62,8 @@
       }
     ],
     "heading": "Urologist for patients from Katihar",
-    "seoTitle": "Urologist for Katihar | Dr Md Taquedis Noori, Purnia",
-    "seoDescription": "Dr Md Taquedis Noori, MCh urologist in Purnia, about 30 km from Katihar: road and train route to Line Bazar, OPD every day 10 am to 4 pm."
+    "seoTitle": "Urologist near Katihar | Dr Md Taquedis Noori, Purnia",
+    "seoDescription": "Urologist for Katihar: Dr Md Taquedis Noori, MCh, at Line Bazar, Purnia, about 30 km away. Kidney stone, prostate, urine problems. OPD daily 10 am to 4 pm."
   },
   {
     "slug": "urologist-for-kishanganj",
