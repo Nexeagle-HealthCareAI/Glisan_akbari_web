@@ -11,6 +11,10 @@ import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from './additionalCareTop
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from './content';
 import { SERVICE_IMAGES } from './serviceImages';
 
+/** True when a blog author line names Dr. Noori, whatever the dots or suffix ("Dr Md Taquedis Noori, MCh Urologist"). */
+const isDoctorAuthor = (author: string) =>
+  author.replace(/\./g, '').toLowerCase().startsWith('dr md taquedis noori');
+
 /**
  * Format phone number into clean E.164 international standard (+919234606330).
  */
@@ -218,7 +222,12 @@ export function generatePageSchema(path: string) {
           datePublished: blogPost.publishedAt,
           author: blogPost.author === HOSPITAL_NAME || /hospital/i.test(blogPost.author)
             ? { '@type': 'Organization', '@id': `${SITE_URL}/#hospital`, name: HOSPITAL_NAME, url: getFullUrl('/') }
-            : { '@type': 'Person', name: blogPost.author },
+            : isDoctorAuthor(blogPost.author)
+              ? {
+                '@type': ['Physician', 'Person'], '@id': `${SITE_URL}/#physician`, name: DOCTOR_PROFILE.name,
+                url: getFullUrl('/doctors/dr-md-taquedis-noori'), jobTitle: DOCTOR_PROFILE.professionalTitle,
+              }
+              : { '@type': 'Person', name: blogPost.author },
           publisher: { '@type': 'Organization', name: HOSPITAL_NAME },
           mainEntityOfPage: {
             '@type': 'WebPage', '@id': pageUrl,
