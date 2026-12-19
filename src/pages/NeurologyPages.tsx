@@ -37,7 +37,7 @@ export function NeurologyDepartmentPage() {
       <div>
         <p className="mm-kicker">A CLEARER START FOR YOU AND YOUR FAMILY</p>
         <h2 id="neuro-start-title">Know what to ask before you book.</h2>
-        <p>Repeated headaches, unexplained episodes, altered sensation or memory concerns can leave you unsure where to start. These guides explain what to record and which questions to bring.</p>
+        <p>Repeated headaches, unexplained episodes, altered sensation or memory concerns can leave you unsure where to start. These guides explain what to record and which questions to bring. For sudden weakness or speech changes, read <Link to={neurologyTopicPath(NEUROLOGY_TOPICS[0])}>stroke symptoms and follow-up in Purnia</Link>.</p>
         <p>For a neurology consultation in Purnea, first check the right specialist with the hospital. The linked booking profile lists Dr Asif Iqbal as a Consultant Neurosurgeon. Specific treatment and diagnostic facilities need confirmation.</p>
         <div className="site-emergency-note"><Stethoscope size={22} aria-hidden="true" /><p>Sudden facial drooping, arm weakness or speech difficulty needs immediate emergency medical help, even if it improves. Do not wait for a routine booking or a website reply.</p></div>
       </div>

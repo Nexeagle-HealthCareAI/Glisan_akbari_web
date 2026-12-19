@@ -24,7 +24,7 @@ export function HomePage() {
         <div className="mm-hero mm-wrap">
           <div className="mm-hero-copy">
             <div className="mm-kicker"><span aria-hidden="true" /> CARE THAT CONNECTS</div>
-            <h1 id="hero-title" className="mm-home-heading">Super Speciality Hospital in <span className="mm-highlight">Purnea<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15Q180-4 392 12" /></svg></span></h1>
+            <h1 id="hero-title" className="mm-home-heading">Super Speciality Hospital in <span className="mm-highlight">Purnia<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15Q180-4 392 12" /></svg></span></h1>
             <p>Glisan Akbari is a multispeciality hospital in Purnea, Bihar, on Dharamshala Road, Line Bazar. Meet our doctors and explore care for your next visit.</p>
           </div>
           <HomeHeroBackground />
@@ -38,7 +38,7 @@ export function HomePage() {
               <p className="mm-hero-credentials">{DOCTOR_PROFILE.qualifications}</p>
               <p className="mm-hero-experience">{DOCTOR_PROFILE.yearsOfExperience}</p>
               <p className="mm-hero-languages">Hindi · English · Bengali · Urdu</p>
-              <div className="mm-hero-doctor-links"><Link to="/doctors/dr-md-taquedis-noori" className="mm-text-link">Meet Dr. Noori <ArrowUpRight size={16} /></Link><Link to="/doctors" className="mm-text-link">All doctors <ArrowRight size={16} /></Link></div>
+              <div className="mm-hero-doctor-links"><Link to="/doctors/dr-md-taquedis-noori" className="mm-text-link">Meet Dr. Noori <ArrowUpRight size={16} /></Link><Link to="/services/urologist-in-purnia" className="mm-text-link">Urologist in Purnia <ArrowUpRight size={16} /></Link><Link to="/doctors" className="mm-text-link">All doctors <ArrowRight size={16} /></Link></div>
               </div>
             </div>
             <HospitalFeedback />

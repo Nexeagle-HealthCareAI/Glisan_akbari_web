@@ -8,8 +8,8 @@ export const HOMEPAGE_URL = configuredUrl.hostname === 'example-domain.com'
   : `${configuredUrl.origin}/`;
 
 export const HOMEPAGE_SEO = {
-  title: 'Super Speciality Hospital in Purnea | Glisan Akbari',
-  description: 'Glisan Akbari Super Speciality Hospital in Purnea offers multispeciality care. Find doctors and book a consultation at our hospital in Line Bazar Purnea.',
+  title: 'Super Speciality Hospital in Purnia | Glisan Akbari',
+  description: 'Glisan Akbari Super Speciality Hospital, Line Bazar, Purnia: urology and multispeciality care for patients from Purnia, Katihar, Araria and Kishanganj. Find a doctor and book.',
   imagePath: '/super-speciality-hospital-in-purnea.png',
   imageAlt: 'Glisan Akbari Super Speciality Hospital in Purnea — hospital logo and care introduction',
   siteName: HOSPITAL_NAME,
