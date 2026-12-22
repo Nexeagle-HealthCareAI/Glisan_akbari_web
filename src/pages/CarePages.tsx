@@ -90,6 +90,7 @@ export function ConditionsPage() {
       </section>}
       {department.id !== 'urology' && <section className="site-section mm-wrap">
         <h2>Explore all {department.label.toLowerCase()} care topics.</h2>
+        <p className="site-directory-intro">Travelling from Katihar, Araria or Kishanganj? Confirm the doctor’s consultation time with our team before you set out.</p>
         <div className="site-card-grid">{department.services.filter(item => item.slug).map(item => <CareCard key={item.id} to={'/services/' + item.slug} title={item.title} description={item.description} image={SERVICE_IMAGES[item.id]} heading="h3" />)}</div>
       </section>}
       <VisitCTA />
