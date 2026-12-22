@@ -128,6 +128,36 @@
     "seoDescription": "Dr Md Taquedis Noori, MCh urologist in Purnia, about 75 to 80 km from Madhepura: how to reach Line Bazar, OPD every day 10 am to 4 pm, what to bring."
   },
   {
+    "slug": "urologist-for-malda",
+    "town": "Malda",
+    "district": "Malda (West Bengal)",
+    "intro": "Families from Malda district, from English Bazar, Old Malda, Chanchal, Harishchandrapur, Samsi and Gazole, travel to Purnia to see Dr. Md Taquedis Noori, MCh Urologist at Glisan Akbari Super Speciality Hospital, Line Bazar. People most often come for kidney stones (pathri), prostate trouble, burning or frequent urine, blood in the urine and repeated urine infections.\n\nIt is a long journey from Malda, so plan it well: send your reports on WhatsApp first, come on a day the OPD is open, and bring every earlier scan, urine and blood report and the list of medicines you take. Then tests are not repeated without need.\n\nমালদহ থেকে অনেক পরিবার পাথর, প্রোস্টেট বা প্রস্রাবে জ্বালার সমস্যা নিয়ে পূর্ণিয়ায় ডা. মো. তাকদিস নূরী (MCh ইউরোলজিস্ট)-এর কাছে আসেন। পুরনো রিপোর্ট সঙ্গে আনুন।\n\nमालदा से आने वाले मरीज़ पथरी, प्रोस्टेट या पेशाब में जलन के लिए पूर्णिया में डॉ. नूरी से मिलते हैं।",
+    "howToReach": "Trains run from Malda Town towards Katihar, and Purnia is reached from Katihar by train or road; buses also run between Malda and Purnia. The road journey takes several hours, so leave early. In Purnia, come to Line Bazar: Glisan Akbari Super Speciality Hospital is on Dharamshala Road, opposite Shiv Mandir. OPD runs every day from 10 am to 4 pm. Please call or WhatsApp 9234606330 before you set out, so your visit is confirmed and you arrive while the OPD is open.",
+    "distance": "A long road or rail journey via Katihar; plan most of a day",
+    "services": [
+      "Kidney stone treatment",
+      "Prostate treatment",
+      "Urine infection treatment"
+    ],
+    "faqs": [
+      {
+        "question": "Is there an MCh urologist near Malda in Purnia?",
+        "answer": "Dr. Md Taquedis Noori, MCh Urologist, consults every day from 10 am to 4 pm at Glisan Akbari Super Speciality Hospital, Dharamshala Road, Line Bazar, Purnia, and many families from Malda district come to him."
+      },
+      {
+        "question": "মালদহ থেকে যাওয়ার আগে কী করব?",
+        "answer": "9234606330 নম্বরে ফোন বা WhatsApp করে দিন ঠিক করুন, আর পুরনো রিপোর্ট সঙ্গে আনুন। OPD প্রতিদিন সকাল ১০টা থেকে বিকেল ৪টা।"
+      },
+      {
+        "question": "Can I send my reports before travelling from Malda?",
+        "answer": "Yes. Send them on WhatsApp to 9234606330 and Dr. Noori's team will help you plan the visit, so the long journey is used well."
+      }
+    ],
+    "heading": "Urologist for patients from Malda",
+    "seoTitle": "Urologist for Malda | Dr Md Taquedis Noori, Purnia",
+    "seoDescription": "Dr Md Taquedis Noori, MCh urologist in Purnia, for families from Malda, English Bazar and Chanchal: how to reach Line Bazar, OPD daily 10 am–4 pm."
+  },
+  {
     "slug": "urologist-for-uttar-dinajpur",
     "town": "Uttar Dinajpur",
     "district": "Uttar Dinajpur (West Bengal)",
