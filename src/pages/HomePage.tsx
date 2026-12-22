@@ -25,7 +25,7 @@ export function HomePage() {
           <div className="mm-hero-copy">
             <div className="mm-kicker"><span aria-hidden="true" /> CARE THAT CONNECTS</div>
             <h1 id="hero-title" className="mm-home-heading">Super Speciality Hospital in <span className="mm-highlight">Purnia<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15Q180-4 392 12" /></svg></span></h1>
-            <p>Glisan Akbari is a multispeciality hospital in Purnea, Bihar, on Dharamshala Road, Line Bazar. Meet our doctors and explore care for your next visit.</p>
+            <p>Glisan Akbari is a multispeciality hospital in Purnea, Bihar, on Dharamshala Road, Line Bazar. Patients visit us from Purnia, Katihar, Araria and Kishanganj. Meet our doctors and explore care for your next visit.</p>
           </div>
           <HomeHeroBackground />
           <div className="mm-hero-details">

@@ -59,7 +59,7 @@ export function urologyServiceContent(service: UrologyServiceItem): ServicePageC
     introduction: service.tagline || service.description, summary: service.description,
     image: service.featuredImage || SERVICE_IMAGES[service.id],
     concernHeading: marketing.heading, concern: marketing.concern, consultation: marketing.consultation,
-    overview: marketing.introduction || service.overview, symptoms: service.symptoms,
+    overview: service.overview, symptoms: service.symptoms,
     assessment: service.assessment || ['Your consultation starts with your symptoms, health history and any reports you already have. Your doctor will explain which further assessment is useful for your situation.'],
     options: service.procedures,
     optionsHeading: service.id === 'srv-1' ? 'Kidney stone laser surgery and other treatment options' : 'Care and treatment options',

@@ -61,7 +61,8 @@ export function blogPlainText(value: string) {
 
 /** The id a section heading gets, for the table of contents. */
 export function blogSectionId(heading: string) {
-  return heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+  // Keep letters of every script, so Hindi headings get their own link instead of all sharing one.
+  return heading.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
 }
 
 /** Every site path an article links to, in its text and its related links. */
