@@ -100,8 +100,8 @@
     "slug": "urologist-for-madhepura",
     "town": "Madhepura",
     "district": "Madhepura",
-    "intro": "Families from Madhepura, Murliganj, Singheshwar and nearby blocks come to Purnia to see Dr. Md Taquedis Noori, MCh Urologist at Glisan Akbari Super Speciality Hospital. People from here most often come for kidney stones (pathri), enlarged prostate, burning or frequent urine (peshab mein jalan), blood in the urine and repeated urine infections.\n\nThe journey from Madhepura takes a good part of the day, so it helps to come prepared: bring every earlier scan, urine and blood report and the list of medicines you take. Then tests are not repeated without need, and in many cases the visit can be finished in one day.\n\nमधेपुरा से आने वाले मरीज़ पथरी, प्रोस्टेट, पेशाब में जलन या पेशाब में खून जैसी परेशानी के लिए पूर्णिया में डॉ. मोहम्मद तक़दीस नूरी (MCh यूरोलॉजिस्ट) से मिलते हैं। पुरानी रिपोर्ट साथ लाएं।",
-    "howToReach": "From Madhepura, travel to Purnia by road through Murliganj and Banmankhi; buses and shared vehicles run between Madhepura and Purnia through the day. In Purnia, go to Line Bazar; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road. OPD runs every day from 10 am to 4 pm. Please call or WhatsApp 9234606330 before you set out, so your time with Dr. Noori is confirmed and you don't arrive after the OPD closes.",
+    "intro": "Dr. Md Taquedis Noori, MCh Urologist in Purnia, sees many families from Madhepura district: from Madhepura town, Murliganj, Singheshwar, Udakishunganj, Bihariganj, Alamnagar and nearby blocks. He consults at Glisan Akbari Super Speciality Hospital, Line Bazar, Purnia. People from here most often come for kidney stones (pathri), enlarged prostate, burning or frequent urine (peshab mein jalan), blood in the urine and repeated urine infections.\n\nThe journey from Madhepura takes a good part of the day, so it helps to come prepared: bring every earlier scan, urine and blood report and the list of medicines you take. Then tests are not repeated without need, and in many cases the visit can be finished in one day.\n\nमधेपुरा, मुरलीगंज, सिंहेश्वर, उदाकिशुनगंज और बिहारीगंज से आने वाले मरीज़ पथरी, प्रोस्टेट, पेशाब में जलन या पेशाब में खून जैसी परेशानी के लिए पूर्णिया में डॉ. मोहम्मद तक़दीस नूरी (MCh यूरोलॉजिस्ट) से मिलते हैं। पुरानी रिपोर्ट साथ लाएं।",
+    "howToReach": "From Madhepura, travel to Purnia by road through Murliganj and Banmankhi; buses and shared vehicles run between Madhepura and Purnia through the day. In Purnia, go to Line Bazar; Dr. Noori consults at Glisan Akbari Super Speciality Hospital on Dharamshala Road, opposite Shiv Mandir. OPD runs every day from 10 am to 4 pm. Please call or WhatsApp 9234606330 before you set out, so your time with Dr. Noori is confirmed and you don't arrive after the OPD closes.",
     "distance": "About 75 to 80 km by road",
     "services": [
       "Kidney stone treatment",
@@ -121,11 +121,15 @@
       {
         "question": "Can I send my reports before travelling from Madhepura?",
         "answer": "Yes. Send them on WhatsApp to 9234606330 and Dr. Noori's team will help you plan the visit, so the long journey is used well."
+      },
+      {
+        "question": "Is Dr. Md Taquedis Noori an MCh urologist?",
+        "answer": "Yes. Dr. Md Taquedis Noori is an MCh Urologist and sees patients every day at Glisan Akbari Super Speciality Hospital, Dharamshala Road, Line Bazar, Purnia."
       }
     ],
-    "heading": "Urologist for patients from Madhepura",
-    "seoTitle": "Urologist for Madhepura | Dr Md Taquedis Noori, Purnia",
-    "seoDescription": "Dr Md Taquedis Noori, MCh urologist in Purnia, about 75 to 80 km from Madhepura: how to reach Line Bazar, OPD every day 10 am to 4 pm, what to bring."
+    "heading": "MCh urologist for patients from Madhepura",
+    "seoTitle": "MCh Urologist for Madhepura | Dr Md Taquedis Noori",
+    "seoDescription": "Dr Md Taquedis Noori, MCh urologist in Purnia, 75–80 km from Madhepura and Murliganj: how to reach Line Bazar, OPD daily 10 am–4 pm, what to bring."
   },
   {
     "slug": "urologist-for-malda",
