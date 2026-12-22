@@ -10,6 +10,7 @@
 .site-decision-action .mm-button { width: 100%; margin-top: 22px; gap: 14px; }
 .site-decision-action .mm-text-link { margin-top: 8px; }
 .site-directory-intro { max-width: 790px; margin-top: 20px !important; line-height: 1.8; color: #000; }
+.site-directory-intro + .site-card-grid { margin-top: 28px; }
 .site-service-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 28px; }
 .site-service-directory a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .site-service-directory svg { flex-shrink: 0; }
