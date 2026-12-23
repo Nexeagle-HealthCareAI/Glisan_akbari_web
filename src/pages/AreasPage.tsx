@@ -47,7 +47,7 @@ export function AreaArticle({ area }: { area: LocationContent }) {
         {area.services && area.services.length > 0 && <section><h2>Care people from {area.town} often come for</h2><ul>{area.services.map((s) => <li key={s}>{s}</li>)}</ul></section>}
         {area.faqs && area.faqs.length > 0 && <section><h2>Questions</h2>{area.faqs.map((f) => <details key={f.question} className="site-area-faq"><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
       </div>
-      <div className="site-blog-article-footer"><Link to="/contact" className="mm-text-link">Contact and directions <ArrowUpRight size={17} /></Link><Link to="/doctors" className="mm-text-link">Our doctors <ArrowUpRight size={17} /></Link></div>
+      <div className="site-blog-article-footer"><Link to="/services/urologist-in-purnia" className="mm-text-link">Urologist in Purnia: conditions and care <ArrowUpRight size={17} /></Link><Link to="/contact" className="mm-text-link">Contact and directions <ArrowUpRight size={17} /></Link><Link to="/doctors" className="mm-text-link">Our doctors <ArrowUpRight size={17} /></Link></div>
     </article>
   );
 }

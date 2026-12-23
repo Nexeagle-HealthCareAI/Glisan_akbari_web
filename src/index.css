@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
+/* Inter, cut from public/fonts/Inter.ttf to the letters and signs it can show on our pages (49 KB instead of 877 KB).
+   Hindi, Bengali and other characters are not in Inter and use the phone's own font. */
 @font-face {
   font-family: 'Inter';
-  src: url('/fonts/Inter.ttf') format('truetype');
+  src: url('/fonts/Inter-latin.woff2') format('woff2');
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0000-017F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20B9, U+2122, U+2190-2199, U+2212, U+2215, U+2605, U+2713, U+FEFF, U+FFFD;
 }
 
 /* Homepage typography is settled here before extending the design to other pages. */
