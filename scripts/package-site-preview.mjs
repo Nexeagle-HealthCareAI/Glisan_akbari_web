@@ -5,8 +5,9 @@ const assetFiles = [
   "media/mimo-poses.png",
   "media/memo/memo-poses.webp",
   "media/hospital-logo.png",
+  "media/hospital-logo-208w.webp",
   "media/dr-md-taquedis-noori-urologist-purnia.webp",
-  "fonts/Inter.ttf",
+  "fonts/Inter-latin.woff2",
   ...fs.readdirSync("public/media/urology").filter((file) => file.endsWith(".svg")).map((file) => "media/urology/" + file),
   ...fs.readdirSync("public/media/neurology").filter((file) => file.endsWith(".svg")).map((file) => "media/neurology/" + file),
   ...fs.readdirSync("public/media/service-heroes").filter((file) => file.endsWith(".webp") && !/-(480|800)\.webp$/.test(file)).map((file) => "media/service-heroes/" + file),
@@ -15,7 +16,7 @@ const data = new Map(
   assetFiles.map((file) => [
     "/" + file,
     "data:" +
-      (file.endsWith(".ttf") ? "font/ttf" : file.endsWith(".svg") ? "image/svg+xml" : file.endsWith(".webp") ? "image/webp" : "image/png") +
+      (file.endsWith(".ttf") ? "font/ttf" : file.endsWith(".woff2") ? "font/woff2" : file.endsWith(".svg") ? "image/svg+xml" : file.endsWith(".webp") ? "image/webp" : "image/png") +
       ";base64," +
       fs.readFileSync("public/" + file).toString("base64"),
   ]),

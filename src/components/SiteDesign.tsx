@@ -72,7 +72,7 @@ export function Brand() {
   return (
     <Link to="/" className="mm-brand" aria-label={HOSPITAL_NAME + " home"}>
       <span className="site-logo">
-        <img src="/media/hospital-logo.png" alt={pathname === '/' ? `${HOSPITAL_NAME} in Purnea logo` : HOSPITAL_LOGO_ALT} width="1280" height="1280" />
+        <img src="/media/hospital-logo-208w.webp" alt={pathname === '/' ? `${HOSPITAL_NAME} in Purnea logo` : HOSPITAL_LOGO_ALT} width="208" height="208" />
       </span>
       <span>
         Glisan Akbari<small>SUPER SPECIALITY HOSPITAL</small>
@@ -200,7 +200,8 @@ export function Footer() {
             <h2>Explore</h2>
             {siteLinks.slice(1, 5).map(([to, label]) => (
               <Link key={to} to={to}>
-                {label}
+                {/* The footer names the main urology page, so every page links to it by what it is about. */}
+                {to === '/services/urologist-in-purnia' ? 'Urologist in Purnia' : label}
               </Link>
             ))}
           </div>

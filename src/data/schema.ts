@@ -73,7 +73,7 @@ export function cleanSchemaValue<T>(obj: T): T | undefined {
 const BREADCRUMB_LABELS: Record<string, string> = {
   '/doctors': 'Our Doctors',
   '/doctors/dr-md-taquedis-noori': DOCTOR_NAME,
-  '/services/urologist-in-purnia': 'Departments',
+  '/services/urologist-in-purnia': 'Urologist in Purnia',
   '/explore-care': 'Explore care',
   '/blogs': 'Blogs',
   '/faqs': 'FAQs',

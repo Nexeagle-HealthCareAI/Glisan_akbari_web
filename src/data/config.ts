@@ -214,8 +214,9 @@ export const DOCTOR_PROFILE: DoctorProfile = {
   currentHospital: HOSPITAL_NAME,
   hospitalRelationship: 'Consultant Urologist & Kidney Transplant Surgeon',
   languages: 'English, Bengali, Urdu, Hindi',
-  biography:
-    'With 10+ years of experience, Dr. Md Taquedis Noori, MBBS, MS (Gen. Surgery), MCh (Urology), is a dedicated Urologist and Kidney Transplant Surgeon. Whether providing care as an Andrologist, performing advanced laparoscopic procedures, or treating urological cancers, Dr. Noori brings top-tier surgical expertise to his patients.',
+  // The approved biography lives in content/doctors.json (edited from the CRM's Website page), so the profile and the doctors list always match.
+  biography: DOCTOR_CONTENT.find((d) => d.slug === 'dr-md-taquedis-noori')?.biography
+    ?? `${DOCTOR_NAME}, MBBS, MS (Gen. Surgery), MCh (Urology), is a urologist at ${HOSPITAL_NAME}, ${HOSPITAL_SHORT_ADDRESS}.`,
   specialtyLabel: 'Urology, Andrology & Kidney Transplant Surgery',
   heroValueProp:
     'Dedicated Urologist and Kidney Transplant Surgeon with 10+ years of experience in Line Bazar, Purnia.',
