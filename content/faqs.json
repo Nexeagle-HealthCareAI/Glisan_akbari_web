@@ -2,7 +2,7 @@
   {
     "id": "faq-1",
     "question": "How can I book an appointment with Dr. Md Taquedis Noori?",
-    "answer": "You can request an appointment through the online form on this website, call the hospital desk at 9234606330, or message us on WhatsApp at 9234606330. Our team will call you back to confirm your consultation slot with Dr. Md Taquedis Noori, MCh Urologist, at Glisan Akbari Super Speciality Hospital, Line Bazar, Purnia.",
+    "answer": "Press any Book appointment button on this website to message us on WhatsApp at 9234606330, or call the hospital desk on the same number. You can also book through DoctorDekho. Our team will confirm your consultation time with Dr. Md Taquedis Noori, MCh Urologist, at Glisan Akbari Super Speciality Hospital, Line Bazar, Purnia.",
     "category": "appointment"
   },
   {
@@ -14,7 +14,7 @@
   {
     "id": "faq-3",
     "question": "What are the consultation timings?",
-    "answer": "The urology OPD runs Monday to Saturday by prior appointment. Please call or WhatsApp 9234606330 to book a slot and to confirm the day's OPD schedule before you travel.",
+    "answer": "Dr. Md Taquedis Noori's urology OPD runs every day, 10 am to 4 pm. Please call or WhatsApp 9234606330 to book a slot and to confirm the day's OPD schedule before you travel.",
     "category": "appointment"
   },
   {
@@ -44,7 +44,7 @@
   {
     "id": "faq-8",
     "category": "appointment",
-    "question": "Does submitting the online appointment form guarantee my exact slot?",
-    "answer": "Submitting the form sends a priority booking request. Our hospital reception team will contact you promptly by phone to confirm the exact consultation time and ensure the doctor is available during your requested window."
+    "question": "Does sending a booking request guarantee my exact slot?",
+    "answer": "Your time is fixed only when the hospital confirms it. After you send a booking request, our reception team contacts you to confirm the exact consultation time and that the doctor is available. If you have not heard back, please call 9234606330 before you travel."
   }
 ]

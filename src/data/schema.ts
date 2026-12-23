@@ -5,15 +5,11 @@ import { DOCTOR_PORTRAIT_ALT, DOCTOR_PORTRAIT_IMAGE, DOCTOR_PORTRAIT_WHITE } fro
 import { HOSPITAL_NAME, DOCTOR_NAME } from './identity';
 import { HOMEPAGE_ADDRESS, HOMEPAGE_SEO, HOMEPAGE_URL } from './homepageSeo';
 import { CARE_DEPARTMENTS, careDepartmentPath } from './careDepartments';
-import { PUBLISHED_BLOG_POSTS, blogPath, blogPlainText } from './blogs';
+import { PUBLISHED_BLOG_POSTS, blogPath, blogPlainText, isDrNoori } from './blogs';
 import { NEUROLOGY_PATH, NEUROLOGY_SEO, NEUROLOGY_TOPICS, neurologyTopicImage, neurologyTopicPath } from './neurology';
 import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from './additionalCareTopics';
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from './content';
 import { SERVICE_IMAGES } from './serviceImages';
-
-/** True when a blog author line names Dr. Noori, whatever the dots or suffix ("Dr Md Taquedis Noori, MCh Urologist"). */
-const isDoctorAuthor = (author: string) =>
-  author.replace(/\./g, '').toLowerCase().startsWith('dr md taquedis noori');
 
 /**
  * Format phone number into clean E.164 international standard (+919234606330).
@@ -219,10 +215,11 @@ export function generatePageSchema(path: string) {
         ...(blogPost ? [{
           '@type': 'BlogPosting', '@id': `${pageUrl}#article`, url: pageUrl,
           headline: blogPost.title, description: blogPost.excerpt,
+          inLanguage: blogPost.language ?? 'en',
           datePublished: blogPost.publishedAt,
           author: blogPost.author === HOSPITAL_NAME || /hospital/i.test(blogPost.author)
             ? { '@type': 'Organization', '@id': `${SITE_URL}/#hospital`, name: HOSPITAL_NAME, url: getFullUrl('/') }
-            : isDoctorAuthor(blogPost.author)
+            : isDrNoori(blogPost.author)
               ? {
                 '@type': ['Physician', 'Person'], '@id': `${SITE_URL}/#physician`, name: DOCTOR_PROFILE.name,
                 url: getFullUrl('/doctors/dr-md-taquedis-noori'), jobTitle: DOCTOR_PROFILE.professionalTitle,
@@ -232,7 +229,7 @@ export function generatePageSchema(path: string) {
           mainEntityOfPage: {
             '@type': 'WebPage', '@id': pageUrl,
             // Link the medical reviewer to the site-wide Physician entity and his photo.
-            ...(blogPost.reviewedBy?.startsWith(DOCTOR_PROFILE.name) ? {
+            ...(blogPost.reviewedBy && isDrNoori(blogPost.reviewedBy) ? {
               reviewedBy: {
                 '@type': ['Physician', 'Person'], '@id': `${SITE_URL}/#physician`, name: DOCTOR_PROFILE.name,
                 url: getFullUrl('/doctors/dr-md-taquedis-noori'), jobTitle: DOCTOR_PROFILE.professionalTitle,

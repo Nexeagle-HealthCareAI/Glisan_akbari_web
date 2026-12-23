@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Clock, User, Phone, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-import { HOSPITAL_PROFILE, DOCTOR_PROFILE, APPOINTMENT_AFTER_SUBMISSION_NOTE, DOCTORS, UROLOGY_SERVICES } from '../data/config';
+import { HOSPITAL_PROFILE, DOCTOR_PROFILE, DOCTORS, UROLOGY_SERVICES } from '../data/config';
 import { DOCTOR_NAME, HOSPITAL_SHORT_ADDRESS } from '../data/identity';
 import { PlaceholderSlot } from './PlaceholderSlot';
 import { submitAppointmentToSupabase, generateReferenceId } from '../lib/supabase';

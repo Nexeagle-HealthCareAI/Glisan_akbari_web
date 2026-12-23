@@ -8,6 +8,16 @@ export const BLOG_CATEGORIES = CARE_DEPARTMENTS.map(({ id, label }) => ({
   label: id === 'ent' ? 'ENT' : label,
 }));
 
+/** Dr Noori however his name is written ("Dr Md…", "Dr. Md…", with or without his degrees): the CRM uses his login's name. */
+export function isDrNoori(name: string) {
+  return name.replace(/\./g, '').toLowerCase().startsWith('dr md taquedis noori');
+}
+
+/** The reviewer to name on an article: only a doctor. The CRM records whoever pressed Approve, who may not be one. */
+export function medicalReviewer(post: BlogPost) {
+  return post.reviewedBy && /^dr\.?\s/i.test(post.reviewedBy) ? post.reviewedBy : undefined;
+}
+
 // Articles live in content/blog.json (written by the CRM's Website page, or by hand).
 // Drafts have no public page or sitemap entry. See BLOG_PUBLISHING.md.
 export const BLOG_POSTS: BlogPost[] = BLOG_CONTENT;
