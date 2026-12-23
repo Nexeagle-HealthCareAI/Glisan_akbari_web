@@ -23,12 +23,12 @@ export const DR_ASIF_IQBAL_BOOKING_URL = 'https://doctordekho.nexeagle.com/docto
 export const DR_ANWAR_KABIR_BOOKING_URL = 'https://doctordekho.nexeagle.com/doctors/dr-anwar-kabir-ent-purnea--2c9b0613-120d-4edd-883c-d8f56dd51e48';
 
 
-// Google profile details as read from his Google Business Profile on 23 December 2026 (339 reviews, average 4.79).
+// Google profile details as shown on his public Google Maps listing on 23 December 2026 (336 reviews, 4.8).
 // This is a dated snapshot, not a live review feed. The place ID was checked against Google Maps.
 export const DR_NOORI_GOOGLE_PROFILE = {
   name: 'Dr. Md Taquedis Noori, MCh Urologist',
   rating: 4.8,
-  reviewCount: 339,
+  reviewCount: 336,
   capturedOn: '23 Dec 2026',
   placeId: 'ChIJj_f8bKv57zkRejFzO1fZXL0',
   url: 'https://www.google.com/maps/search/?api=1&query=Dr.%20Md%20Taquedis%20Noori%2C%20MCh%20Urologist%2C%20Purnia&query_place_id=ChIJj_f8bKv57zkRejFzO1fZXL0',
