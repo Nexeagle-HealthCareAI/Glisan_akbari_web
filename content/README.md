@@ -33,12 +33,12 @@ Every file is checked when the site builds (`src/data/content.ts`). A mistake st
 - `departmentId`: `urology`, `ent`, `general-medicine`, `anesthesiology` or `neurology`.
 - `status`: `draft` (no public page) or `published`.
 - `publishedAt`: `YYYY-MM-DD`.
-- `author` is required; `reviewedBy` only when a clinician really reviewed it.
+- `author` is required; `reviewedBy` only when a clinician really reviewed it (the page shows it only when the name starts with "Dr").
 - `image`, if present, needs a `src` starting with `/` and a description in `alt`.
 - At least one section; each section has a `heading` and `paragraphs` and/or `points`.
 - `references`, if present, need a `label` and an `https` `url`.
 - Optional: `reviewedOn` (`YYYY-MM-DD`, shown with the reviewer), `language` (`hi` or `bn` for a Hindi or Bengali version), `translationOf` (the English article's slug), `related` (a list of `{ "label", "href" }` links to pages on this site).
-- Optional for SEO: `intro` (paragraphs before the first heading), `seoTitle` (search result title, up to 65 characters; otherwise the title + " | Glisan Akbari"), `closing` in a section (paragraphs after its `points`), and `faqs` (`question`, `answer`), shown as a "Frequently asked questions" section with FAQPage schema.
+- Optional for SEO: `intro` (paragraphs before the first heading), `seoTitle` (search result title, up to 65 characters; otherwise the title + " | Glisan Akbari"), `seoDescription` (search result description; otherwise the `excerpt`), `closing` in a section (paragraphs after its `points`), and `faqs` (`question`, `answer`), shown as a "Frequently asked questions" section with FAQPage schema.
 - Text in `intro`, `paragraphs`, `points`, `closing` and FAQ answers can link with `[words](/page-on-this-site)` or `[words](https://…)`. A service page that an article links to lists the article under "Sources & further reading" once it is published.
 - An article with three or more sections gets an "In this article" table of contents, and every article ends with a booking button.
 

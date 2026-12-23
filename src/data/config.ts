@@ -23,13 +23,13 @@ export const DR_ASIF_IQBAL_BOOKING_URL = 'https://doctordekho.nexeagle.com/docto
 export const DR_ANWAR_KABIR_BOOKING_URL = 'https://doctordekho.nexeagle.com/doctors/dr-anwar-kabir-ent-purnea--2c9b0613-120d-4edd-883c-d8f56dd51e48';
 
 
-// Google profile details from the client-supplied screenshot captured 19 October 2026.
+// Google profile details as read from his Google Business Profile on 23 December 2026 (339 reviews, average 4.79).
 // This is a dated snapshot, not a live review feed. The place ID was checked against Google Maps.
 export const DR_NOORI_GOOGLE_PROFILE = {
   name: 'Dr. Md Taquedis Noori, MCh Urologist',
   rating: 4.8,
-  reviewCount: 343,
-  capturedOn: '19 Oct 2026',
+  reviewCount: 339,
+  capturedOn: '23 Dec 2026',
   placeId: 'ChIJj_f8bKv57zkRejFzO1fZXL0',
   url: 'https://www.google.com/maps/search/?api=1&query=Dr.%20Md%20Taquedis%20Noori%2C%20MCh%20Urologist%2C%20Purnia&query_place_id=ChIJj_f8bKv57zkRejFzO1fZXL0',
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Glisan%20Akbari%20Super%20Speciality%20Hospital%2C%20Purnia&destination_place_id=ChIJj_f8bKv57zkRejFzO1fZXL0',
@@ -114,10 +114,6 @@ export interface HospitalProfile {
   googleMapsUrl: string;
   consultationTimings: string;
   emergencyInfo: string;
-  hospitalExteriorPlaceholder: string;
-  hospitalInteriorPlaceholder: string;
-  hospitalLogoPlaceholder: string;
-  approvedHospitalImagesPlaceholder: string;
   description: string;
   facilities: string[];
   departments: string[];
@@ -132,18 +128,6 @@ export interface TrustStripData {
   verifiedCredential: string;
   verifiedExperience: string;
   verifiedMembership: string;
-}
-
-export interface PatientConditionItem {
-  id: string;
-  name: string;
-  description: string;
-  commonSymptoms: string[];
-  whyConsult: string;
-  evaluationNote: string;
-  treatmentsOverview: string;
-  urgencyWarning?: string;
-  slug: string;
 }
 
 export interface ServiceProcedureItem {
@@ -182,18 +166,6 @@ export interface UrologyServiceItem {
     poster: string;
     description: string;
   };
-}
-
-export interface WhyChooseReason {
-  id: string;
-  title: string;
-  detail: string;
-}
-
-export interface TestimonialItem {
-  id: string;
-  placeholderText: string;
-  verifiedPatientBadge: string;
 }
 
 export interface FAQItem {
@@ -249,10 +221,6 @@ export const HOSPITAL_PROFILE: HospitalProfile = {
   googleMapsUrl: DR_NOORI_GOOGLE_PROFILE.directionsUrl,
   consultationTimings: SITE_CONTENT.consultationTimings,
   emergencyInfo: SITE_CONTENT.emergencyInfo,
-  hospitalExteriorPlaceholder: '[PLACEHOLDER: INSERT HOSPITAL EXTERIOR]',
-  hospitalInteriorPlaceholder: '[PLACEHOLDER: INSERT HOSPITAL INTERIOR]',
-  hospitalLogoPlaceholder: '[PLACEHOLDER: INSERT LOGO]',
-  approvedHospitalImagesPlaceholder: '[PLACEHOLDER: INSERT APPROVED HOSPITAL IMAGES]',
   description: SITE_CONTENT.description,
   facilities: [
     'Advanced Endourology & Laser Surgery Suite',
@@ -325,100 +293,6 @@ export const TRUST_STRIP_DATA: TrustStripData = {
   verifiedExperience: DOCTOR_EXPERIENCE,
   verifiedMembership: 'Urologist & Kidney Transplant Surgeon',
 };
-
-export const TARGET_AREAS = {
-  primary: `${HOSPITAL_CITY}, Bihar`,
-  secondaryPlaceholder: '[PLACEHOLDER: INSERT SECONDARY SERVICE AREAS]',
-  searchIntentKeywords: [
-    `urologist in ${HOSPITAL_CITY}`,
-    `urology doctor in ${HOSPITAL_CITY}`,
-    `kidney stone treatment in ${HOSPITAL_CITY}`,
-    '[PLACEHOLDER: INSERT VERIFIED KEYWORDS]',
-  ],
-};
-
-export const PATIENT_CONDITIONS: PatientConditionItem[] = [
-  {
-    id: 'cond-1',
-    name: '[PLACEHOLDER: CONDITION 1]',
-    description: 'Patient-friendly overview of condition 1. Consult a qualified urologist for proper evaluation and clinical assessment.',
-    commonSymptoms: [
-      'Discomfort or pain requiring professional medical evaluation',
-      'Changes in urinary frequency or discomfort',
-      'Symptoms requiring clinical consultation',
-    ],
-    whyConsult: 'Prompt consultation helps in early diagnosis and determining the appropriate medical course of action.',
-    evaluationNote: 'Consult a qualified urologist for proper evaluation. Diagnosis is never provided through website marketing copy.',
-    treatmentsOverview: 'Evaluated individually following clinical examination and diagnostic review.',
-    urgencyWarning: 'Seek urgent hospital medical attention if experiencing high fever, acute severe pain, or inability to urinate.',
-    slug: 'condition-1',
-  },
-  {
-    id: 'cond-2',
-    name: '[PLACEHOLDER: CONDITION 2]',
-    description: `Patient-friendly overview of condition 2. Dedicated diagnostic and clinical consultation available at ${HOSPITAL_NAME}.`,
-    commonSymptoms: [
-      'Specific symptoms to be reviewed with the attending physician',
-      'Persistent discomfort affecting daily routine',
-    ],
-    whyConsult: 'Early clinical assessment provides clarity and personalized treatment planning.',
-    evaluationNote: 'Consult a qualified urologist for proper evaluation.',
-    treatmentsOverview: 'Medical and procedural options explained in detail during hospital consultation.',
-    slug: 'condition-2',
-  },
-  {
-    id: 'cond-3',
-    name: '[PLACEHOLDER: CONDITION 3]',
-    description: `Patient-friendly overview of condition 3. Comprehensive urological checkup and consultation for patients in ${HOSPITAL_CITY} and surrounding regions.`,
-    commonSymptoms: [
-      'Symptoms as verified and documented by the clinic',
-      'Signs warranting professional urological checkup',
-    ],
-    whyConsult: 'Expert guidance ensures appropriate diagnostic tests without unnecessary delay.',
-    evaluationNote: 'Consult a qualified urologist for proper evaluation.',
-    treatmentsOverview: 'Determined based on verified medical investigations and patient health history.',
-    slug: 'condition-3',
-  },
-  {
-    id: 'cond-4',
-    name: '[PLACEHOLDER: CONDITION 4]',
-    description: 'Patient-friendly overview of condition 4. Personalized care plan structured around patient safety and clinical guidelines.',
-    commonSymptoms: [
-      'Documented clinical symptoms verified by doctor',
-      'Recurrent discomfort needing clinical examination',
-    ],
-    whyConsult: 'Timely medical review prevents complications and eases patient concern.',
-    evaluationNote: 'Consult a qualified urologist for proper evaluation.',
-    treatmentsOverview: 'Care tailored to diagnostic test results and clinical findings.',
-    slug: 'condition-4',
-  },
-  {
-    id: 'cond-5',
-    name: '[PLACEHOLDER: CONDITION 5]',
-    description: 'Patient-friendly overview of condition 5. Confidential and professional urological care provided at the hospital.',
-    commonSymptoms: [
-      'Discomfort during routine activities',
-      'Symptoms to be reviewed during confidential consultation',
-    ],
-    whyConsult: 'Professional consultation offers reassurance and clear treatment steps.',
-    evaluationNote: 'Consult a qualified urologist for proper evaluation.',
-    treatmentsOverview: 'Options discussed transparently during patient visit.',
-    slug: 'condition-5',
-  },
-  {
-    id: 'cond-6',
-    name: '[PLACEHOLDER: CONDITION 6]',
-    description: `Patient-friendly overview of condition 6. Structured care pathway for patients seeking specialist advice in ${HOSPITAL_CITY}, Bihar.`,
-    commonSymptoms: [
-      'Specific clinical symptoms documented upon client confirmation',
-      'Symptoms requiring diagnostic imaging or laboratory tests',
-    ],
-    whyConsult: 'Accurate clinical workup is key to effective management.',
-    evaluationNote: 'Consult a qualified urologist for proper evaluation.',
-    treatmentsOverview: 'Based strictly on verified evidence and clinical recommendations.',
-    slug: 'condition-6',
-  },
-];
 
 /** The service pages as written in code; text changed from the CRM (content/services.json) is laid over them below. */
 export const BASE_UROLOGY_SERVICES: UrologyServiceItem[] = [
@@ -934,77 +808,8 @@ export const BASE_UROLOGY_SERVICES: UrologyServiceItem[] = [
 
 export const UROLOGY_SERVICES: UrologyServiceItem[] = BASE_UROLOGY_SERVICES.map((service) => ({ ...service, ...SERVICE_OVERRIDES[service.id] }));
 
-export const WHY_CHOOSE_REASONS: WhyChooseReason[] = [
-  {
-    id: 'rc-1',
-    title: '[PLACEHOLDER: VERIFIED REASON 1]',
-    detail: 'Verified professional qualifications, specialized medical training, and clinical standards in comprehensive hospital care.',
-  },
-  {
-    id: 'rc-2',
-    title: '[PLACEHOLDER: VERIFIED REASON 2]',
-    detail: `Established hospital environment at ${HOSPITAL_NAME}, Dharamshala Road, ${HOSPITAL_SHORT_ADDRESS}.`,
-  },
-  {
-    id: 'rc-3',
-    title: '[PLACEHOLDER: VERIFIED REASON 3]',
-    detail: 'Structured clinical evaluation focused on patient comfort, clear explanations, and medically sound guidance.',
-  },
-  {
-    id: 'rc-4',
-    title: '[PLACEHOLDER: VERIFIED REASON 4]',
-    detail: 'Accessible appointment coordination with phone, WhatsApp, and online request options for patients across Bihar.',
-  },
-];
-
-export const APPOINTMENT_STEPS = [
-  {
-    step: '1',
-    title: 'Request an Appointment',
-    description: 'Fill out the simple appointment form with your preferred date, or call the hospital desk directly.',
-  },
-  {
-    step: '2',
-    title: 'Receive Confirmation',
-    description: 'Our hospital coordination team will contact you to confirm your consultation timing.',
-  },
-  {
-    step: '3',
-    title: 'Visit the Hospital',
-    description: `Visit ${HOSPITAL_NAME}, ${HOSPITAL_SHORT_ADDRESS} for your consultation with Dr. Noori.`,
-  },
-];
-
-export const APPOINTMENT_PROCESS_PLACEHOLDER = '[PLACEHOLDER: INSERT EXACT APPOINTMENT PROCESS]';
-export const APPOINTMENT_AFTER_SUBMISSION_NOTE = '[PLACEHOLDER: INSERT WHAT HAPPENS AFTER SUBMISSION]';
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 'test-1',
-    placeholderText: '[PLACEHOLDER: INSERT VERIFIED PATIENT TESTIMONIAL 1]',
-    verifiedPatientBadge: 'Verified Consultation Record',
-  },
-  {
-    id: 'test-2',
-    placeholderText: '[PLACEHOLDER: INSERT VERIFIED PATIENT TESTIMONIAL 2]',
-    verifiedPatientBadge: 'Verified Consultation Record',
-  },
-  {
-    id: 'test-3',
-    placeholderText: '[PLACEHOLDER: INSERT VERIFIED PATIENT TESTIMONIAL 3]',
-    verifiedPatientBadge: 'Verified Consultation Record',
-  },
-];
-
-export const GOOGLE_REVIEWS_URL_PLACEHOLDER = '[PLACEHOLDER: GOOGLE REVIEWS URL]';
-
 // The questions and answers live in content/faqs.json (edited from the CRM's Website page, or by hand).
 export const FAQS: FAQItem[] = FAQ_CONTENT;
-
-export const FINAL_CTA_COPY = {
-  heading: 'Need a Urology Consultation?',
-  supportingText: '[PLACEHOLDER: INSERT APPROVED CTA SUPPORTING COPY]',
-};
 
 export let MEDICAL_DISCLAIMER = SITE_CONTENT.medicalDisclaimer;
 
@@ -1022,15 +827,3 @@ export function previewSiteDetails(s: SiteContent) {
   });
   if (typeof window !== 'undefined') window.dispatchEvent(new Event('site-preview'));
 }
-
-export const BRAND_COLORS = {
-  primary: '[PLACEHOLDER: INSERT BRAND PRIMARY COLOR]',
-  secondary: '[PLACEHOLDER: INSERT BRAND SECONDARY COLOR]',
-  accent: '[PLACEHOLDER: INSERT BRAND ACCENT COLOR]',
-};
-
-export const SEO_CONFIG = {
-  primaryKeyword: '[PLACEHOLDER: INSERT APPROVED PRIMARY SEO KEYWORD]',
-  secondaryKeywords: '[PLACEHOLDER: INSERT SECONDARY SEO KEYWORDS]',
-  canonicalUrl: SITE_URL,
-};

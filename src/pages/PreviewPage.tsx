@@ -85,7 +85,7 @@ const SITE_FIELDS: [keyof SiteContent, string, string][] = [
   ['website', 'Website', NOT_SHOWN],
   ['emergencyInfo', 'Emergency information', NOT_SHOWN],
   ['description', 'Description', NOT_SHOWN],
-  ['medicalDisclaimer', 'Medical disclaimer', NOT_SHOWN],
+  ['medicalDisclaimer', 'Medical disclaimer', 'End of every blog article'],
 ];
 
 /** Draft hospital details: what changes, then the contact page; the header and footer of this page already show the draft. */

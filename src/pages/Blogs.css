@@ -53,6 +53,7 @@
 .site-blog-toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .site-blog-body > section { scroll-margin-top: 110px; }
 .site-blog-article .site-blog-intro-text { font-size: 16px; }
+.site-blog-article .site-blog-disclaimer { margin-top: 32px; padding-top: 18px; border-top: 1px solid #dfe5dc; font-size: 13px; color: var(--muted); }
 .site-blog-cta { margin-top: 40px; padding: 26px; border-radius: 18px; background: #fff0e5; border: 1px solid #efdbca; }
 .site-blog-article .site-blog-cta h2 { font-size: 22px; margin-bottom: 8px; }
 .site-blog-article .site-blog-cta p { margin-bottom: 18px; }

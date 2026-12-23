@@ -54,6 +54,8 @@ export type BlogContent = {
   intro?: string[];
   /** Search result title, up to 65 characters. When absent: the title + " | Glisan Akbari". */
   seoTitle?: string;
+  /** Search result description. When absent: the excerpt. */
+  seoDescription?: string;
   /**
    * Text may link with [words](/page-on-this-site) or [words](https://…).
    * `closing` paragraphs come after the `points` list.
@@ -217,6 +219,7 @@ function checkBlog(raw: unknown): BlogContent[] {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(p.publishedAt)) || Number.isNaN(Date.parse(`${p.publishedAt}T00:00:00Z`))) fail('blog.json', `${where} needs "publishedAt" as a real date, YYYY-MM-DD.`);
     if (p.reviewedBy !== undefined && !text(p.reviewedBy)) fail('blog.json', `${where} has an empty "reviewedBy"; remove it or name the reviewer.`);
     if (p.reviewedOn !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(p.reviewedOn))) fail('blog.json', `${where}: "reviewedOn" must be YYYY-MM-DD.`);
+    if (p.seoDescription !== undefined && !text(p.seoDescription)) fail('blog.json', `${where} has an empty "seoDescription"; remove it or fill it in.`);
     if (p.language !== undefined && p.language !== 'hi' && p.language !== 'bn') fail('blog.json', `${where}: "language" must be "hi" or "bn" (leave it out for English).`);
     if (p.related !== undefined && !(list(p.related) && p.related.every((r) => text((r as Record<string, unknown>)?.label) && /^\/[a-z0-9\-/#]*$/.test(String((r as Record<string, unknown>)?.href))))) fail('blog.json', `${where}: each related link needs a "label" and an "href" on this site, like "/blogs/kidney-stones".`);
     if (p.image !== undefined) {
