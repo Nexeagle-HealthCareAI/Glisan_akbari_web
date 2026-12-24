@@ -250,6 +250,10 @@ export function Footer() {
           Mimo is an illustrated digital guide. Information here is
           educational; your qualified doctor provides medical advice.
         </p>
+        <p className="site-disclaimer">
+          Website by{' '}
+          <a href="https://digitaltalha.com/" target="_blank" rel="noopener">DigitalTalha</a>
+        </p>
       </div>
     </footer>
   );
