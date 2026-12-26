@@ -8,7 +8,11 @@
     "publishedAt": "2026-12-23",
     "author": "Dr Md Taquedis Noori",
     "reviewedBy": "Talha Alam",
-    "reviewedOn": "2026-12-23",
+    "reviewedOn": "2026-12-26",
+    "image": {
+      "src": "/media/blogs/can-medicine-remove-a-kidney-stone.webp",
+      "alt": "Drawing of a kidney with stones and a medicine capsule, for an article on kidney stone medicine by Dr Md Taquedis Noori, urologist in Purnia"
+    },
     "sections": [
       {
         "heading": "Stone ke liye dava milega kya",
@@ -24,6 +28,28 @@
         "paragraphs": [
           "So the first step is a test, not a medicine. An ultrasound or CT scan shows the size and place of the stone. Please do not keep taking a stone medicine for months without a test, even if the pain has gone. The pain can stop while the stone is still there.",
           "Go to a hospital the same day if you have pain with fever or chills, if you cannot pass urine, if the pain or vomiting does not stop, or if you have only one kidney."
+        ]
+      },
+      {
+        "heading": "हिंदी में पढ़ें: क्या दवा से पथरी निकल सकती है?",
+        "paragraphs": [
+          "कभी-कभी, हाँ। यह इस पर निर्भर है कि पथरी कितनी बड़ी है, कहाँ अटकी है और किस चीज़ से बनी है।",
+          "छोटी पथरी अक्सर पेशाब के साथ निकल जाती है। डॉक्टर दर्द की दवा दे सकते हैं, और कभी-कभी ऐसी दवा भी जो पथरी को निकलने में मदद करे।",
+          "किडनी की ज़्यादातर पथरी कैल्शियम की होती है। यह दवा से नहीं घुलती। एक तरह की पथरी, यूरिक एसिड की पथरी, कभी-कभी ऐसी दवा से घुल सकती है जो पेशाब का एसिड कम करती है। यह सिर्फ़ जाँच के बाद और डॉक्टर की देखरेख में किया जाता है।",
+          "पथरी बड़ी हो, पेशाब रोक रही हो या दर्द ठीक न हो रहा हो, तो डॉक्टर उसे निकालने के लिए प्रोसीजर की सलाह दे सकते हैं।",
+          "इसलिए पहला क़दम जाँच है, दवा नहीं। अल्ट्रासाउंड या CT स्कैन से पथरी का साइज़ और जगह पता चलती है। दर्द चला गया हो तब भी बिना जाँच के महीनों तक पथरी की दवा न खाते रहें। दर्द बंद होने पर भी पथरी अंदर रह सकती है।"
+        ]
+      },
+      {
+        "heading": "पथरी में उसी दिन अस्पताल कब जाएँ?",
+        "paragraphs": [
+          "इनमें से कोई भी बात हो तो उसी दिन अस्पताल जाएँ:"
+        ],
+        "points": [
+          "दर्द के साथ बुखार या कँपकँपी हो",
+          "पेशाब न उतर रहा हो",
+          "दर्द या उल्टी बंद न हो रही हो",
+          "आपकी एक ही किडनी हो"
         ]
       }
     ]
