@@ -62,11 +62,15 @@
     "status": "published",
     "publishedAt": "2026-12-23",
     "author": "Dr Md Taquedis Noori",
-    "reviewedBy": "System Administrator",
-    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Talha Alam",
+    "reviewedOn": "2026-12-26",
+    "image": {
+      "src": "/media/blogs/my-5-year-old-wets-the-bed-at-night-is-it-a-disease.webp",
+      "alt": "Drawing of a child asleep in bed at night, for an article on child bedwetting by Dr Md Taquedis Noori, urologist in Purnia"
+    },
     "sections": [
       {
-        "heading": "Meri beti 5 sal ki hai aur roj rat me sote time bistar gila kar deti hai, ye koi bimari hai ya age ke hisab se normal ha",
+        "heading": "5 saal ka bachcha raat mein bistar gila kare to kya ye bimari hai?",
         "paragraphs": [
           "At the age of 5, wetting the bed at night is common, and most of the time it is not a disease. Many children become dry at night by the age of 5 to 6, and some take longer. The child does not do it on purpose, so please do not scold or punish.",
           "What you can do at home: let the child drink enough water through the day, but give very little in the last two hours before sleep. Avoid tea and cold drinks in the evening. Make sure the child passes urine just before going to bed. If the child is constipated, get it treated, because constipation can make bedwetting worse.",
@@ -78,6 +82,32 @@
         "heading": "More to know",
         "paragraphs": [
           "The doctor usually starts with a few questions and a urine test. Every child does not need medicine. Please do not start any medicine on your own."
+        ]
+      },
+      {
+        "heading": "हिंदी में पढ़ें: बच्चा रात में बिस्तर गीला करे तो क्या यह बीमारी है?",
+        "paragraphs": [
+          "5 साल की उम्र में रात को बिस्तर गीला होना आम बात है, और ज़्यादातर यह कोई बीमारी नहीं होती। बहुत से बच्चे 5 से 6 साल की उम्र तक रात में सूखे रहने लगते हैं, कुछ को ज़्यादा समय लगता है। बच्चा यह जानबूझकर नहीं करता, इसलिए उसे डाँटें या सज़ा न दें।",
+          "घर पर क्या करें: बच्चे को दिन भर में पूरा पानी पिलाएँ, लेकिन सोने से पहले के आख़िरी दो घंटों में बहुत कम दें। शाम को चाय और कोल्ड ड्रिंक न दें। सोने से ठीक पहले पेशाब ज़रूर कराएँ। बच्चे को कब्ज़ हो तो उसका इलाज कराएँ, क्योंकि कब्ज़ से बिस्तर गीला होने की परेशानी बढ़ सकती है।"
+        ]
+      },
+      {
+        "heading": "बच्चे को डॉक्टर को कब दिखाएँ?",
+        "paragraphs": [
+          "इनमें से कोई भी बात हो तो डॉक्टर को दिखाएँ:"
+        ],
+        "points": [
+          "दिन में भी कपड़े गीले होते हों",
+          "पेशाब करते समय जलन या दर्द हो",
+          "पेशाब लाल या धुंधला आए",
+          "बहुत प्यास लगे और बार-बार पेशाब आए",
+          "पेशाब की धार कमज़ोर हो या पेशाब टपकता रहे",
+          "6 महीने या उससे ज़्यादा सूखा रहने के बाद फिर से बिस्तर गीला होने लगे"
+        ],
+        "closing": [
+          "6 या 7 साल की उम्र के बाद भी बच्चा अक्सर बिस्तर गीला करता हो, तो एक बार जाँच करा लेना अच्छा है।",
+          "बच्चे को बिना साफ़ वजह बुखार हो, तो 24 घंटे के अंदर डॉक्टर को दिखाएँ। यह पेशाब का इन्फ़ेक्शन हो सकता है।",
+          "डॉक्टर आमतौर पर कुछ सवाल पूछकर और पेशाब की जाँच से शुरुआत करते हैं। हर बच्चे को दवा की ज़रूरत नहीं होती। अपने मन से कोई दवा शुरू न करें।"
         ]
       }
     ]
