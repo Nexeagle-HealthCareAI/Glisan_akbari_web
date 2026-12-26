@@ -64,8 +64,12 @@
     "status": "published",
     "publishedAt": "2026-12-23",
     "author": "Dr Md Taquedis Noori",
-    "reviewedBy": "System Administrator",
-    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Talha Alam",
+    "reviewedOn": "2026-12-26",
+    "image": {
+      "src": "/media/blogs/urologist-or-nephrologist-which-doctor-should-you-see.webp",
+      "alt": "Picture comparing a urologist (stones, blocked urine, prostate) and a nephrologist (weak kidneys, protein in urine, dialysis), by Dr Md Taquedis Noori, Purnia"
+    },
     "sections": [
       {
         "heading": "urologist or nephrologist me kya antar hai",
@@ -81,6 +85,28 @@
         "paragraphs": [
           "Sometimes both doctors work together, for example when a stone or an enlarged prostate blocks the urine and harms the kidneys. If you are not sure, take your reports to either doctor, who can guide you to the right one.",
           "If you are passing very little urine or none at all, or have fever with pain in the side or back, go to a hospital the same day."
+        ]
+      },
+      {
+        "heading": "हिंदी में पढ़ें: यूरोलॉजिस्ट और नेफ्रोलॉजिस्ट में क्या अंतर है?",
+        "paragraphs": [
+          "दोनों डॉक्टर किडनी का इलाज करते हैं, लेकिन अलग-अलग तरह से।",
+          "नेफ्रोलॉजिस्ट किडनी की बीमारी का इलाज दवाओं से करते हैं। इसमें धीरे-धीरे कमज़ोर होती किडनी, शुगर या हाई ब्लड प्रेशर से किडनी को हुआ नुक़सान, पेशाब में प्रोटीन आना और डायलिसिस शामिल हैं।",
+          "यूरोलॉजिस्ट पेशाब के पूरे रास्ते की तकलीफ़ें देखते हैं: किडनी, पेशाब की नलियाँ, पेशाब की थैली, और पुरुषों में प्रोस्टेट और अंडकोष। यूरोलॉजिस्ट ऑपरेशन भी करते हैं। किडनी की पथरी, रुका हुआ पेशाब, बढ़ा हुआ प्रोस्टेट और पेशाब में ख़ून, इन्हें दिखाने की आम वजहें हैं।"
+        ]
+      },
+      {
+        "heading": "पहले किस डॉक्टर को दिखाएँ?",
+        "paragraphs": [
+          "अपनी तकलीफ़ के हिसाब से शुरुआत करें:"
+        ],
+        "points": [
+          "पथरी, पेशाब में जलन या ख़ून, या पेशाब की कमज़ोर धार: पहले यूरोलॉजिस्ट को दिखाएँ",
+          "ख़ून की जाँच में क्रिएटिनिन ज़्यादा, पेशाब की जाँच में प्रोटीन, या पैरों और चेहरे पर सूजन: पहले नेफ्रोलॉजिस्ट को दिखाएँ"
+        ],
+        "closing": [
+          "कभी-कभी दोनों डॉक्टर मिलकर इलाज करते हैं, जैसे जब पथरी या बढ़ा हुआ प्रोस्टेट पेशाब रोक दे और किडनी को नुक़सान हो। समझ न आए तो अपनी रिपोर्ट लेकर किसी भी एक डॉक्टर के पास जाएँ, वे आपको सही डॉक्टर बता देंगे।",
+          "पेशाब बहुत कम आ रहा हो या बिल्कुल न आ रहा हो, या बुखार के साथ कमर या पसली के नीचे दर्द हो, तो उसी दिन अस्पताल जाएँ।"
         ]
       }
     ]
