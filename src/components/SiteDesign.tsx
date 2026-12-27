@@ -410,6 +410,7 @@ export function BookLink({
   ctaLocation,
   className = "mm-button",
   children,
+  message,
   onClick,
 }: {
   label?: string;
@@ -417,9 +418,11 @@ export function BookLink({
   ctaLocation: BookingCtaLocation;
   className?: string;
   children?: React.ReactNode;
+  /** Text already typed in the visitor's WhatsApp, in place of the site's usual one. */
+  message?: string;
   onClick?: () => void;
 }) {
-  const whatsAppHref = href.startsWith("tel:") ? undefined : getHospitalWhatsAppHref();
+  const whatsAppHref = href.startsWith("tel:") ? undefined : getHospitalWhatsAppHref(message);
   const destination = whatsAppHref ?? href;
   const content = children ?? <>{label}<ArrowUpRight size={17} aria-hidden="true" /></>;
 

@@ -244,12 +244,12 @@ export const HOSPITAL_PROFILE: HospitalProfile = {
 
 const WEBSITE_ENQUIRY_MESSAGE = 'Hi, I’m contacting you from the hospital website to book a consultation.';
 
-export function getHospitalWhatsAppHref() {
+export function getHospitalWhatsAppHref(message = WEBSITE_ENQUIRY_MESSAGE) {
   const number = HOSPITAL_PROFILE.whatsappNumber
     .replace(/[\s()-]/g, '')
     .replace(/^(?:(?:\+|00)?91|0)(?=\d{10}$)/, '');
   if (!/^[1-9]\d{9}$/.test(number)) return undefined;
-  return 'https://wa.me/91' + number + '?text=' + encodeURIComponent(WEBSITE_ENQUIRY_MESSAGE);
+  return 'https://wa.me/91' + number + '?text=' + encodeURIComponent(message);
 }
 
 export interface DoctorListItem {

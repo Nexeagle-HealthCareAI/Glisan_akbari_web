@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { ALLOW_INDEXING, PRERENDER_ROUTES, SITEMAP_ROUTES, getSeoForPath } from '../src/data/seo';
 import { HOSPITAL_PROFILE, UROLOGY_SERVICES } from '../src/data/config';
+import { UROLOGY_AD_PATH } from '../src/data/routes';
 import { SERVICE_MARKETING } from '../src/data/serviceMarketing';
 import viteConfig from '../vite.config';
 
@@ -17,8 +18,11 @@ for (const route of PRERENDER_ROUTES) {
   const html = htmlFor(route);
   assert.ok(!/079037\s*81377|7903781377/.test(html), `${route}: old phone number`);
   assert.ok(html.includes('href="tel:+919234606330"'), `${route}: callable hospital number`);
-  assert.ok(html.includes('href="https://youtube.com/@drmdtaquedisnooriurology?si=MuSIyTSW64yfLc7a"'), `${route}: YouTube footer`);
-  assert.ok(html.includes('href="/sitemap"'), `${route}: HTML sitemap discovery`);
+  // The Google ad page has its own short footer, without the site's links.
+  if (route !== UROLOGY_AD_PATH) {
+    assert.ok(html.includes('href="https://youtube.com/@drmdtaquedisnooriurology?si=MuSIyTSW64yfLc7a"'), `${route}: YouTube footer`);
+    assert.ok(html.includes('href="/sitemap"'), `${route}: HTML sitemap discovery`);
+  }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
   assert.equal(new Set(ids).size, ids.length, `${route}: duplicate IDs`);
   for (const [, href] of html.matchAll(/href="#([^"\s]+)"/g)) {

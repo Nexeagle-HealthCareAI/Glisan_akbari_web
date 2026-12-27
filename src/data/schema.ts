@@ -10,6 +10,7 @@ import { NEUROLOGY_PATH, NEUROLOGY_SEO, NEUROLOGY_TOPICS, neurologyTopicImage, n
 import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from './additionalCareTopics';
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from './content';
 import { SERVICE_IMAGES } from './serviceImages';
+import { UROLOGY_AD_PATH } from './routes';
 
 /**
  * Format phone number into clean E.164 international standard (+919234606330).
@@ -80,6 +81,7 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   '/sitemap': 'Sitemap',
   '/areas': 'Areas we serve',
   '/health-camps': 'Health camps',
+  [UROLOGY_AD_PATH]: 'Urologist in Purnia',
 };
 
 /**
@@ -496,7 +498,8 @@ export function generatePageSchema(path: string) {
     : undefined;
 
   const graph = [
-    physicianEntity,
+    // The ad page is about the hospital's department, so it does not describe the doctor.
+    ...(normalizedPath === UROLOGY_AD_PATH ? [] : [physicianEntity]),
     ...(profilePageEntity ? [profilePageEntity] : []),
     hospitalEntity,
     ...(procedureEntity ? [procedureEntity] : []),
