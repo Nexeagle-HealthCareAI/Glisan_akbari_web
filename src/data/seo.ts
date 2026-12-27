@@ -10,6 +10,7 @@ import { LOCATION_CONTENT, UPCOMING_CAMPS } from './content';
 import { NEUROLOGY_PATH, NEUROLOGY_SEO, NEUROLOGY_TOPICS, neurologyTopicImage, neurologyTopicPath } from './neurology';
 
 export { SITE_URL, ALLOW_INDEXING };
+import { UROLOGY_AD_PATH } from './routes';
 export { ROUTE_REDIRECTS } from './routes';
 
 /**
@@ -69,6 +70,17 @@ export const ROUTES_SEO: Record<string, RouteSeo> = {
     title: 'Urologist in Purnia | Urology Doctor, Dr. Md Taquedis Noori',
     description: 'Urologist and urology doctor in Purnia: Dr. Md Taquedis Noori, MCh, at Line Bazar for kidney stones, prostate and urine problems. OPD daily, 10 am to 4 pm.',
     canonical: getFullUrl('/services/urologist-in-purnia'), url: getFullUrl('/services/urologist-in-purnia'),
+  },
+  // For the Google Search ad only: not indexed, so it does not compete with /services/urologist-in-purnia.
+  [UROLOGY_AD_PATH]: {
+    path: UROLOGY_AD_PATH,
+    noindex: true,
+    title: 'Urologist in Purnia | Kidney Stone, Urine & Prostate',
+    description: 'Meet Dr. Md Taquedis Noori, MCh Urology, at Line Bazar, Purnia for kidney stone, urine and prostate problems. Book on WhatsApp or call 9234606330.',
+    canonical: getFullUrl(UROLOGY_AD_PATH),
+    url: getFullUrl(UROLOGY_AD_PATH),
+    imagePath: DOCTOR_SHARE_IMAGE.src,
+    imageAlt: DOCTOR_SHARE_IMAGE.alt,
   },
   '/explore-care': {
     path: '/explore-care',

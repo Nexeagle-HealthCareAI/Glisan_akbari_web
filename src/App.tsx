@@ -30,15 +30,18 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { CampsPage } from "./pages/CampsPage";
 import { AreasPage, AreaPage } from "./pages/AreasPage";
 import { PreviewPage } from "./pages/PreviewPage";
+import { UrologyAdPage, UrologyAdHeader, UrologyAdFooter } from "./pages/UrologyAdPage";
 import { NoticeBar } from "./components/SiteContentBlocks";
 import { TrackingNotice } from "./components/TrackingNotice";
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from "./data/content";
-import { ROUTE_REDIRECTS, getRouteRedirect } from "./data/routes";
+import { ROUTE_REDIRECTS, UROLOGY_AD_PATH, getRouteRedirect } from "./data/routes";
 import { CARE_DEPARTMENTS, careDepartmentPath } from "./data/careDepartments";
 
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
+  // The Google ad page has its own short header and footer, without the site menu.
+  const isAdPage = location.pathname.replace(/\/+$/, '') === UROLOGY_AD_PATH;
 
   // Static hosts without redirect rules still support existing shared links.
   useEffect(() => {
@@ -92,7 +95,7 @@ export default function App() {
       {!location.pathname.startsWith("/preview") && <NoticeBar />}
 
       {/* Top Header */}
-      <Header />
+      {isAdPage ? <UrologyAdHeader /> : <Header />}
 
       {/* Main Page View with Real Routes */}
       <main id="main-content" tabIndex={-1}>
@@ -126,6 +129,7 @@ export default function App() {
           <Route path="/blogs/:slug" element={<BlogPostPage />} />
           <Route path="/faqs" element={<FaqPage />} />
           {UPCOMING_CAMPS.length > 0 && <Route path="/health-camps" element={<CampsPage />} />}
+          <Route path={UROLOGY_AD_PATH} element={<UrologyAdPage />} />
           <Route path="/preview" element={<PreviewPage />} />
           {LOCATION_CONTENT.length > 0 && <Route path="/areas" element={<AreasPage />} />}
           {LOCATION_CONTENT.length > 0 && <Route path="/areas/:slug" element={<AreaPage />} />}
@@ -141,9 +145,7 @@ export default function App() {
       </main>
 
       {/* Comprehensive Footer */}
-      <Footer />
-
-      <MobileActions />
+      {isAdPage ? <UrologyAdFooter /> : <><Footer /><MobileActions /></>}
 
       {/* Cookie and statistics notice (see the privacy notice) */}
       <TrackingNotice />

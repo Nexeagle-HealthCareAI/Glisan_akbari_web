@@ -1,0 +1,157 @@
+/* Landing page for the Google Search campaign. Colours and the body drawing follow Dr. Noori's printed hand bill. */
+@font-face {
+  font-family: 'Poppins Hindi';
+  src: url('/fonts/Poppins-Devanagari-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
+.uad, .uad-top, .uad-foot, .uad-bar {
+  --green: #00452b;
+  --green-light: #0d5c3c;
+  --beige: #f7e8cf;
+  --cream: #fffaf0;
+  --red: #c41018;
+  --rule: #dcc9a6;
+  color: #12291f;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.uad-wrap { width: calc(100% - 40px); max-width: 1080px; margin-inline: auto; }
+
+.mm-home .uad :is(h2, h3), .uad-doctor-name, .uad-map-label { font-family: 'Poppins Hindi', Inter, system-ui, sans-serif; font-weight: 700; }
+.mm-home .uad h2 { font-size: clamp(27px, 3.4vw, 38px); line-height: 1.4; letter-spacing: 0; margin-bottom: 16px; color: var(--green); }
+.mm-home .uad h3 { font-size: 23px; line-height: 1.45; letter-spacing: 0; color: var(--red); }
+
+/* Header */
+.uad-top { background: var(--cream); }
+.uad-top .uad-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.uad-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; line-height: 1.2; letter-spacing: -.01em; color: var(--green); }
+.uad-brand small { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: 0; margin-top: 2px; }
+.uad-brand .site-logo { width: 42px; height: 42px; }
+.mm-home .uad-top-call { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 46px; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--green); border-radius: 10px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
+/* Buttons */
+.mm-home .uad-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 10px 22px; border-radius: 12px; border: 2px solid transparent; font-size: 18px; line-height: 1.3; font-weight: 700; text-align: center; transition: filter .15s; }
+.mm-home .uad-button svg { flex: none; }
+.mm-home .uad-button:hover { filter: brightness(1.06); }
+.mm-home .uad-whatsapp { background: #25d366; color: #00301e; }
+.mm-home .uad-call { background: var(--cream); color: var(--green); border-color: var(--green); }
+.mm-home .uad-directions { background: var(--green); color: #fff; }
+.mm-home :is(.uad, .uad-top, .uad-foot, .uad-bar) :is(a, summary):focus-visible { outline: 3px solid #f6a21d; outline-offset: 3px; }
+
+/* Hero */
+.uad-hero { background: var(--green); color: var(--beige); overflow: hidden; }
+.uad-hero .uad-wrap { padding: 26px 0 28px; }
+.mm-home .uad-hero h1 { font-size: clamp(33px, 9.4vw, 62px); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; color: #fff; }
+.mm-home .uad-lead { margin-top: 12px; font-size: clamp(18px, 1.9vw, 21px); line-height: 1.6; }
+.uad-doctor { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 196px; margin-top: 10px; }
+.uad-doctor-text { position: relative; z-index: 1; flex: 1; font-size: 15px; }
+.mm-home .uad-doctor-name { font-size: 21px; line-height: 1.4; color: #fff; }
+.mm-home .uad-degree { width: max-content; margin-top: 10px; padding: 3px 12px; background: var(--beige); color: var(--red); font-size: 18px; font-weight: 800; }
+.mm-home .uad-years { width: max-content; margin-top: 6px; padding: 3px 12px; background: var(--red); color: #fff; font-size: 16px; font-weight: 700; }
+.uad-portrait { position: absolute; right: -20px; bottom: 0; width: 176px; height: 196px; background: var(--green-light); border-radius: 98px 0 0 98px; overflow: hidden; }
+.uad-portrait img { display: block; position: absolute; left: 2px; top: 6px; width: 180px; max-width: none; height: auto; }
+.uad-hero-actions { display: grid; gap: 10px; }
+.mm-home .uad-rating { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--beige); }
+.mm-home .uad-rating span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #f7e8cf66; }
+.uad-rating svg { color: #f6bd3b; }
+.uad-rating small { font-size: 14px; font-weight: 400; }
+
+.mm-home .uad-hero .uad-call { border-color: var(--cream); }
+
+/* Problems */
+.uad-problems { background: var(--beige); padding: 40px 0 44px; }
+.uad-problems-intro { text-align: center; }
+.uad-map { display: block; width: 100%; max-width: 380px; margin: 0 auto 8px; }
+.uad-map-body { fill: var(--cream); }
+.uad-map-organ { fill: var(--red); }
+.uad-map-tube { fill: none; stroke: var(--red); stroke-width: 6; stroke-linecap: round; }
+.uad-map-stone { fill: #f6bd3b; stroke: #fff; stroke-width: 2; }
+.uad-map-prostate { fill: var(--green); }
+.uad-map-line path { stroke: var(--green); stroke-width: 1.6; fill: none; }
+.uad-map-line circle { fill: var(--green); }
+.uad-map-label { font-size: 18px; fill: var(--green); }
+.uad-problem-list article { padding: 22px 0; border-top: 1.5px solid var(--rule); }
+.uad-problem-list h3 span { font-size: 16px; font-weight: 600; color: #4b5a50; margin-left: 4px; }
+.uad ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.uad li { position: relative; }
+.uad ul li { padding-left: 24px; margin-top: 7px; }
+.uad ul li::before { content: ''; position: absolute; left: 3px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+.mm-home .uad-problem-list article > p { margin-top: 13px; color: #37493f; }
+.mm-home .uad-blood { padding: 14px 18px; background: var(--red); color: #fff; border-radius: 10px; }
+
+/* Visit */
+.uad-visit { background: var(--cream); padding: 44px 0; }
+.uad-visit ol { list-style: none; counter-reset: step; margin: 0 0 26px; padding: 0; }
+.uad-visit ol li { counter-increment: step; padding-left: 50px; margin-top: 18px; }
+.uad-visit ol li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-weight: 700; line-height: 1; }
+.uad-visit ol strong { display: block; color: var(--green); font-size: 18px; }
+.uad-visit .uad-button { width: 100%; }
+.uad-urgent { margin-top: 38px; padding: 24px 22px; border: 2px solid var(--red); border-radius: 14px; background: #fff; }
+.mm-home .uad-urgent h2 { color: var(--red); font-size: 24px; margin: 0; }
+.uad-urgent ul li::before { background: var(--red); }
+.mm-home .uad-urgent p { margin: 16px 0 18px; }
+
+/* Doctor and questions */
+.uad-about { background: var(--beige); padding: 44px 0; }
+.uad-about dl { margin: 0; }
+.uad-about dl > div { padding: 12px 0; border-top: 1.5px solid var(--rule); }
+.uad-about dt { font-size: 15px; color: #4b5a50; }
+.uad-about dd { margin: 0; font-weight: 600; }
+.uad-faq { margin-top: 38px; }
+.uad-faq details { border-top: 1.5px solid var(--rule); }
+.uad-faq summary { position: relative; padding: 15px 36px 15px 0; font-weight: 700; cursor: pointer; list-style: none; }
+.uad-faq summary::-webkit-details-marker { display: none; }
+.uad-faq summary::after { content: '+'; position: absolute; right: 6px; top: 9px; font-size: 26px; font-weight: 500; line-height: 1.4; color: var(--red); }
+.uad-faq details[open] summary::after { content: '−'; }
+.mm-home .uad-faq p { padding: 0 0 18px; }
+
+/* Place */
+.uad-place { background: var(--cream); padding: 44px 0; }
+.uad-place img { display: block; width: 100%; height: auto; border-radius: 14px; margin-bottom: 26px; }
+.uad-place address { font-style: normal; font-weight: 600; }
+.mm-home .uad-place p { margin-top: 12px; }
+.uad-place .uad-button { width: 100%; margin-top: 20px; }
+
+/* Footer and fixed bar */
+.uad-foot { background: var(--green); color: var(--beige); padding: 28px 0 calc(104px + env(safe-area-inset-bottom)); font-size: 14px; }
+.mm-home .uad-foot p + p { margin-top: 8px; }
+.uad-foot a { display: inline-block; padding: 10px 0; margin-right: 24px; text-decoration: underline !important; }
+.uad-bar { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--cream); box-shadow: 0 -6px 22px #0b2a1c26; }
+.mm-home .uad-bar .uad-button { min-height: 52px; padding: 8px 10px; font-size: 17px; white-space: nowrap; }
+
+@media (max-width: 380px) {
+  .uad-doctor, .uad-portrait { min-height: 174px; }
+  .uad-portrait { width: 152px; height: 174px; }
+  .uad-portrait img { width: 158px; }
+  .mm-home .uad-doctor-name { font-size: 20px; }
+}
+
+@media (max-width: 480px) { .uad-top-call span { display: none; } }
+
+@media (min-width: 861px) {
+  .uad-wrap { width: calc(100% - 80px); }
+  .uad-bar { display: none; }
+  .uad-foot { padding-bottom: 28px; }
+  .uad-hero .uad-wrap { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr; column-gap: 48px; padding: 0; }
+  .uad-hero-copy { padding-top: 60px; }
+  .uad-doctor { grid-column: 2; grid-row: 1 / 3; margin: 0; min-height: 520px; align-items: flex-end; }
+  .uad-doctor-text { flex: none; padding: 16px 20px 18px; margin-bottom: 26px; background: var(--green); border-radius: 12px; }
+  .mm-home .uad-doctor-name { font-size: 24px; }
+  .uad-portrait { right: 0; width: 400px; height: 470px; border-radius: 200px 200px 0 0; }
+  .uad-portrait img { width: 400px; left: 0; top: 10px; }
+  .uad-hero-actions { align-content: start; justify-items: start; padding: 28px 0 60px; gap: 12px; }
+  .uad-hero-actions .uad-button { min-width: 350px; }
+  .uad-problems, .uad-visit, .uad-about, .uad-place { padding: 72px 0; }
+  .uad-problems .uad-wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+  .uad-problems-intro { position: sticky; top: 32px; text-align: left; }
+  .uad-map { max-width: none; }
+  .uad-problem-list article:first-child { border-top: 0; padding-top: 0; }
+  .uad-visit .uad-wrap, .uad-about .uad-wrap, .uad-place .uad-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .uad-urgent, .uad-faq { margin-top: 0; }
+  .uad-visit .uad-button, .uad-place .uad-button { width: auto; }
+  .uad-place .uad-wrap { align-items: center; }
+  .uad-place img { margin: 0; }
+}

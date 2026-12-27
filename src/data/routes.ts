@@ -1,6 +1,9 @@
 import { CARE_DEPARTMENTS, careDepartmentPath } from './careDepartments';
 import { REDIRECT_CONTENT } from './content';
 
+/** Google Search ad landing page. Kept out of Google's free results and of the site's own menus. */
+export const UROLOGY_AD_PATH = '/urologist-appointment-purnia';
+
 export const ROUTE_REDIRECTS: Record<string, string> = {
   '/services': '/services/urologist-in-purnia',
   '/book-appointment': '/doctors',
