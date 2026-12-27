@@ -1,11 +1,9 @@
 import React from 'react';
-import { ArrowUpRight, Phone, Star } from 'lucide-react';
+import { ArrowUpRight, Phone } from 'lucide-react';
 import { BookLink, hospitalMap, hospitalPhone } from '../components/SiteDesign';
-import { ResponsiveCareImage } from '../components/ResponsiveCareImage';
-import { HOSPITAL_GOOGLE_PROFILE, HOSPITAL_PHONE } from '../data/config';
+import { HOSPITAL_PHONE } from '../data/config';
 import { HOSPITAL_NAME } from '../data/identity';
 import { HOSPITAL_LOGO_ALT } from '../data/mediaDescriptions';
-import { DOCTOR_PORTRAIT_IMAGE } from '../data/pageImages';
 import './UrologyAdPage.css';
 
 /**
@@ -14,9 +12,13 @@ import './UrologyAdPage.css';
  * Google limited the earlier ad because its page mentioned fertility and sexual health. This page therefore has its own
  * header and footer (no site menu) and must never name those services: scripts/check-ad-page.ts (part of npm run check:seo) fails if
  * they appear. No OPD hours or fee are given until the hospital confirms them.
+ *
+ * The medical council's advertising guidelines (NMC, 6 October 2026, clauses 8.3, 9.1 and 9.2) let a hospital advertise facts
+ * about itself, but not promote one doctor. So the hospital's urology department is the subject, and the doctor appears only
+ * as a plain entry: no photo, years of experience, ratings or persuasion.
  */
 
-const WHATSAPP_MESSAGE = 'नमस्ते, मुझे डॉ. नूरी से अपॉइंटमेंट लेना है। मैंने हॉस्पिटल की वेबसाइट देखी है।';
+const WHATSAPP_MESSAGE = 'नमस्ते, मुझे यूरोलॉजी OPD में अपॉइंटमेंट लेना है। मैंने हॉस्पिटल की वेबसाइट देखी है।';
 const phoneLabel = HOSPITAL_PHONE.replace(/^(\d{5})(\d{5})$/, '$1 $2');
 
 const PROBLEMS = [
@@ -116,39 +118,36 @@ export function UrologyAdFooter() {
         </div>
       </footer>
       <div className="uad-bar" lang="hi" data-contact-location="mobile_bar">
-        <CallButton>कॉल करें</CallButton>
-        <WhatsAppButton location="mobile_bar">WhatsApp करें</WhatsAppButton>
+        <CallButton>कॉल</CallButton>
+        <WhatsAppButton location="mobile_bar">WhatsApp</WhatsAppButton>
       </div>
     </>
   );
 }
 
 export function UrologyAdPage() {
-  const google = HOSPITAL_GOOGLE_PROFILE;
   return (
     <div className="uad" lang="hi">
       <section className="uad-hero">
         <div className="uad-wrap">
           <div className="uad-hero-copy">
             <h1 lang="en">Urologist in Purnia</h1>
-            <p className="uad-lead">पथरी, पेशाब या प्रोस्टेट की तकलीफ़ के लिए पटना या कोलकाता जाने से पहले, पूर्णिया में यूरोलॉजिस्ट से मिलिए।</p>
+            <p className="uad-lead">ग्लिसन अकबरी हॉस्पिटल का यूरोलॉजी विभाग। यहाँ पथरी, पेशाब और प्रोस्टेट की तकलीफ़ देखी जाती है।</p>
           </div>
-          <div className="uad-doctor">
-            <div className="uad-doctor-text">
-              <p className="uad-doctor-name">डॉ. मो. तक़दीस नूरी</p>
-              <p lang="en">Dr. Md Taquedis Noori</p>
-              <p className="uad-degree" lang="en">MCh (Urology)</p>
-              <p className="uad-years">10+ साल का अनुभव</p>
+          <div className="uad-facts">
+            <ul>
+              <li>यूरोलॉजी OPD</li>
+              <li>इमरजेंसी 24 घंटे</li>
+              <li>लाइन बाज़ार, पूर्णिया</li>
+            </ul>
+            <div className="uad-building">
+              <img src="/media/glisan-akbari-hospital-building-line-bazar-purnia.webp" width="560" height="500" fetchPriority="high"
+                alt="ग्लिसन अकबरी सुपर स्पेशलिटी हॉस्पिटल की इमारत, लाइन बाज़ार, पूर्णिया" />
             </div>
-            <div className="uad-portrait"><ResponsiveCareImage image={DOCTOR_PORTRAIT_IMAGE} hero sizes="(max-width: 860px) 190px, 400px" /></div>
           </div>
           <div className="uad-hero-actions">
-            <WhatsAppButton location="service_page">WhatsApp पर अपॉइंटमेंट लीजिए</WhatsAppButton>
+            <WhatsAppButton location="service_page">WhatsApp: OPD और अपॉइंटमेंट</WhatsAppButton>
             <CallButton>कॉल कीजिए: {phoneLabel}</CallButton>
-            <a className="uad-rating" href={google.url} target="_blank" rel="noreferrer">
-              <Star size={16} fill="currentColor" aria-hidden="true" />
-              <span>Google पर {google.rating}/5, {google.reviewCount} रिव्यू <small>({google.capturedOn})</small></span>
-            </a>
           </div>
         </div>
       </section>
@@ -177,7 +176,7 @@ export function UrologyAdPage() {
           <div>
             <h2>दिखाने कैसे आएँ</h2>
             <ol>
-              <li><strong>WhatsApp या कॉल कीजिए।</strong> बताइए कि डॉ. नूरी को दिखाना है और किस दिन आना चाहते हैं।</li>
+              <li><strong>WhatsApp या कॉल कीजिए।</strong> बताइए कि यूरोलॉजी OPD में दिखाना है और किस दिन आना चाहते हैं।</li>
               <li><strong>समय पक्का होने दीजिए।</strong> हॉस्पिटल से दिन और समय मिल जाए, तब घर से निकलिए। जवाब में देर लगे तो कॉल कर लीजिए।</li>
               <li><strong>पुराने काग़ज़ साथ लाइए।</strong> रिपोर्ट, अल्ट्रासाउंड या CT, डॉक्टर के पर्चे और जो दवाइयाँ चल रही हैं।</li>
             </ol>
@@ -199,11 +198,12 @@ export function UrologyAdPage() {
       <section className="uad-about">
         <div className="uad-wrap">
           <div>
-            <h2>डॉ. नूरी के बारे में</h2>
+            <h2>यूरोलॉजी OPD के डॉक्टर</h2>
             <dl>
-              <div><dt>पढ़ाई</dt><dd lang="en">MBBS, MS (General Surgery), MCh (Urology)</dd></div>
-              <div><dt>MCh कहाँ से</dt><dd>IPGMER और SSKM हॉस्पिटल, कोलकाता</dd></div>
-              <div><dt>बातचीत</dt><dd>हिंदी, उर्दू, बांग्ला और अंग्रेज़ी में</dd></div>
+              <div><dt>नाम</dt><dd>डॉ. मो. तक़दीस नूरी <span lang="en">(Dr. Md Taquedis Noori)</span></dd></div>
+              <div><dt>विभाग</dt><dd>यूरोलॉजी</dd></div>
+              <div><dt>डिग्री</dt><dd lang="en">MBBS, MS (General Surgery), MCh (Urology)</dd></div>
+              <div><dt>भाषाएँ</dt><dd>हिंदी, उर्दू, बांग्ला, अंग्रेज़ी</dd></div>
               <div><dt>रजिस्ट्रेशन</dt><dd lang="en">58182, Bihar Council of Medical Registration</dd></div>
             </dl>
           </div>
@@ -216,12 +216,12 @@ export function UrologyAdPage() {
 
       <section className="uad-place">
         <div className="uad-wrap">
-          <img src="/media/glisan-akbari-hospital-building-line-bazar-purnia.webp" width="560" height="500" loading="lazy" decoding="async"
-            alt="ग्लिसन अकबरी हॉस्पिटल की इमारत, लाल बोर्ड के साथ, लाइन बाज़ार, पूर्णिया" />
+          <img src="/media/glisan-akbari-hospital-signboard-line-bazar-purnia.webp" width="1180" height="438" loading="lazy" decoding="async"
+            alt="हॉस्पिटल का लाल बोर्ड, उसके ऊपर Indian Overseas Bank का नीला बोर्ड" />
           <div>
             <h2>हॉस्पिटल कहाँ है</h2>
             <address>ग्लिसन अकबरी सुपर स्पेशलिटी हॉस्पिटल<br />धर्मशाला रोड, लाइन बाज़ार<br />पूर्णिया, बिहार 854301</address>
-            <p>लाल बोर्ड वाली इमारत देखिए। इसी इमारत पर Indian Overseas Bank का बोर्ड भी है।</p>
+            <p>हॉस्पिटल का बोर्ड लाल है। उसी के ऊपर Indian Overseas Bank का नीला बोर्ड है।</p>
             <p>अररिया, कटिहार और किशनगंज से भी मरीज़ यहाँ आते हैं।</p>
             <a className="uad-button uad-directions" href={hospitalMap} target="_blank" rel="noreferrer">Google Maps पर रास्ता देखिए <ArrowUpRight size={20} aria-hidden="true" /></a>
           </div>

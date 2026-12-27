@@ -12,6 +12,9 @@ assert.equal(found, null, `Ad page mentions restricted topics: ${found}`);
 // Claims the hospital does not make.
 assert.doesNotMatch(html, /guarantee|100%|\bbest\b|No\.? ?1\b|गारंटी|सबसे अच्छ|पक्का इलाज/i);
 
+// Medical council rules: the ad may state hospital facts but not promote one doctor (photo, experience, ratings).
+assert.doesNotMatch(html, /dr-md-taquedis-noori|\d+\+ (?:years|साल)|google reviews|रिव्यू|पटना|कोलकाता/i);
+
 const whatsApp = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map(([, href]) => href);
 assert.equal(whatsApp.length, 3, 'WhatsApp in the hero, the visit steps and the fixed bar');
 const number = getHospitalWhatsAppHref()!.split('?')[0];

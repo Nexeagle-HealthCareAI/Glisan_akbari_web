@@ -76,11 +76,9 @@ export const ROUTES_SEO: Record<string, RouteSeo> = {
     path: UROLOGY_AD_PATH,
     noindex: true,
     title: 'Urologist in Purnia | Kidney Stone, Urine & Prostate',
-    description: 'Meet Dr. Md Taquedis Noori, MCh Urology, at Line Bazar, Purnia for kidney stone, urine and prostate problems. Book on WhatsApp or call 9234606330.',
+    description: 'Urology department at Glisan Akbari Super Speciality Hospital, Line Bazar, Purnia: kidney stone, urine and prostate problems. OPD on WhatsApp or call 9234606330.',
     canonical: getFullUrl(UROLOGY_AD_PATH),
     url: getFullUrl(UROLOGY_AD_PATH),
-    imagePath: DOCTOR_SHARE_IMAGE.src,
-    imageAlt: DOCTOR_SHARE_IMAGE.alt,
   },
   '/explore-care': {
     path: '/explore-care',

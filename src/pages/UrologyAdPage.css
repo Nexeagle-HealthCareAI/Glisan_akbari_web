@@ -20,7 +20,7 @@
 }
 .uad-wrap { width: calc(100% - 40px); max-width: 1080px; margin-inline: auto; }
 
-.mm-home .uad :is(h2, h3), .uad-doctor-name, .uad-map-label { font-family: 'Poppins Hindi', Inter, system-ui, sans-serif; font-weight: 700; }
+.mm-home .uad :is(h2, h3), .uad-map-label { font-family: 'Poppins Hindi', Inter, system-ui, sans-serif; font-weight: 700; }
 .mm-home .uad h2 { font-size: clamp(27px, 3.4vw, 38px); line-height: 1.4; letter-spacing: 0; margin-bottom: 16px; color: var(--green); }
 .mm-home .uad h3 { font-size: 23px; line-height: 1.45; letter-spacing: 0; color: var(--red); }
 
@@ -46,19 +46,14 @@
 .uad-hero .uad-wrap { padding: 26px 0 28px; }
 .mm-home .uad-hero h1 { font-size: clamp(33px, 9.4vw, 62px); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; color: #fff; }
 .mm-home .uad-lead { margin-top: 12px; font-size: clamp(18px, 1.9vw, 21px); line-height: 1.6; }
-.uad-doctor { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 196px; margin-top: 10px; }
-.uad-doctor-text { position: relative; z-index: 1; flex: 1; font-size: 15px; }
-.mm-home .uad-doctor-name { font-size: 21px; line-height: 1.4; color: #fff; }
-.mm-home .uad-degree { width: max-content; margin-top: 10px; padding: 3px 12px; background: var(--beige); color: var(--red); font-size: 18px; font-weight: 800; }
-.mm-home .uad-years { width: max-content; margin-top: 6px; padding: 3px 12px; background: var(--red); color: #fff; font-size: 16px; font-weight: 700; }
-.uad-portrait { position: absolute; right: -20px; bottom: 0; width: 176px; height: 196px; background: var(--green-light); border-radius: 98px 0 0 98px; overflow: hidden; }
-.uad-portrait img { display: block; position: absolute; left: 2px; top: 6px; width: 180px; max-width: none; height: auto; }
+.uad-facts { position: relative; display: flex; align-items: center; min-height: 200px; margin: 14px 0 18px; }
+.uad .uad-facts ul { margin: 0; }
+.uad .uad-facts li { width: max-content; margin-top: 10px; padding: 4px 13px; background: var(--beige); color: var(--green); font-size: 17px; font-weight: 700; }
+.uad .uad-facts li:nth-child(2) { background: var(--red); color: #fff; }
+.uad .uad-facts li::before { display: none; }
+.uad-building { position: absolute; right: -20px; top: 0; width: 166px; height: 200px; border-radius: 83px 0 0 83px; overflow: hidden; }
+.uad-building img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 32% 50%; }
 .uad-hero-actions { display: grid; gap: 10px; }
-.mm-home .uad-rating { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--beige); }
-.mm-home .uad-rating span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #f7e8cf66; }
-.uad-rating svg { color: #f6bd3b; }
-.uad-rating small { font-size: 14px; font-weight: 400; }
-
 .mm-home .uad-hero .uad-call { border-color: var(--cream); }
 
 /* Problems */
@@ -123,10 +118,9 @@
 .mm-home .uad-bar .uad-button { min-height: 52px; padding: 8px 10px; font-size: 17px; white-space: nowrap; }
 
 @media (max-width: 380px) {
-  .uad-doctor, .uad-portrait { min-height: 174px; }
-  .uad-portrait { width: 152px; height: 174px; }
-  .uad-portrait img { width: 158px; }
-  .mm-home .uad-doctor-name { font-size: 20px; }
+  .uad-facts, .uad-building { min-height: 170px; height: 170px; }
+  .uad-building { width: 138px; }
+  .uad .uad-facts li { font-size: 16px; }
 }
 
 @media (max-width: 480px) { .uad-top-call span { display: none; } }
@@ -137,11 +131,10 @@
   .uad-foot { padding-bottom: 28px; }
   .uad-hero .uad-wrap { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr; column-gap: 48px; padding: 0; }
   .uad-hero-copy { padding-top: 60px; }
-  .uad-doctor { grid-column: 2; grid-row: 1 / 3; margin: 0; min-height: 520px; align-items: flex-end; }
-  .uad-doctor-text { flex: none; padding: 16px 20px 18px; margin-bottom: 26px; background: var(--green); border-radius: 12px; }
-  .mm-home .uad-doctor-name { font-size: 24px; }
-  .uad-portrait { right: 0; width: 400px; height: 470px; border-radius: 200px 200px 0 0; }
-  .uad-portrait img { width: 400px; left: 0; top: 10px; }
+  .uad-facts { grid-column: 2; grid-row: 1 / 3; align-items: flex-end; margin: 0; min-height: 470px; }
+  .uad .uad-facts ul { position: relative; z-index: 1; padding: 0 0 34px; }
+  .uad .uad-facts li { font-size: 19px; }
+  .uad-building { left: 48px; right: 0; width: auto; height: auto; top: 40px; bottom: 0; border-radius: 220px 220px 0 0; }
   .uad-hero-actions { align-content: start; justify-items: start; padding: 28px 0 60px; gap: 12px; }
   .uad-hero-actions .uad-button { min-width: 350px; }
   .uad-problems, .uad-visit, .uad-about, .uad-place { padding: 72px 0; }

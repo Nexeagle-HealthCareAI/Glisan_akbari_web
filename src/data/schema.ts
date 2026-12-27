@@ -498,7 +498,8 @@ export function generatePageSchema(path: string) {
     : undefined;
 
   const graph = [
-    physicianEntity,
+    // The ad page is about the hospital's department, so it does not describe the doctor.
+    ...(normalizedPath === UROLOGY_AD_PATH ? [] : [physicianEntity]),
     ...(profilePageEntity ? [profilePageEntity] : []),
     hospitalEntity,
     ...(procedureEntity ? [procedureEntity] : []),
