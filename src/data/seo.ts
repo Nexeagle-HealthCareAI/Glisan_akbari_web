@@ -68,7 +68,7 @@ export const ROUTES_SEO: Record<string, RouteSeo> = {
   '/services/urologist-in-purnia': {
     path: '/services/urologist-in-purnia',
     title: 'Urologist in Purnia | Urology Doctor, Dr. Md Taquedis Noori',
-    description: 'Urologist and urology doctor in Purnia: Dr. Md Taquedis Noori, MCh, at Line Bazar for kidney stones, prostate and urine problems. OPD daily, 10 am to 4 pm.',
+    description: 'Urologist and urology doctor in Purnia: Dr. Md Taquedis Noori, MCh, at Line Bazar for kidney stones, prostate and urine problems. OPD 24*7.',
     canonical: getFullUrl('/services/urologist-in-purnia'), url: getFullUrl('/services/urologist-in-purnia'),
   },
   // For the Google Search ad only: not indexed, so it does not compete with /services/urologist-in-purnia.
