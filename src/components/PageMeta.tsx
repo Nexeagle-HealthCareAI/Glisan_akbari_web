@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getSeoForPath, SITE_URL, ALLOW_INDEXING } from '../data/seo';
+import { getFullUrl, getSeoForPath, SITE_URL, ALLOW_INDEXING } from '../data/seo';
 import { generatePageSchema } from '../data/schema';
 import { HOSPITAL_NAME, DOCTOR_NAME } from '../data/identity';
 import { HOMEPAGE_SEO } from '../data/homepageSeo';
 import { recordSiteRouteView } from '../lib/siteAnalytics';
 import { SHARED_SOCIAL_IMAGE_ALT } from '../data/mediaDescriptions';
+import { hreflangLinks, pageLanguage } from '../data/languages';
 
 export const PageMeta: React.FC = () => {
   const location = useLocation();
@@ -50,6 +51,19 @@ export const PageMeta: React.FC = () => {
     }
     canonicalLink.setAttribute('href', seo.canonical);
     if (!seo.canonical) canonicalLink.remove();
+
+    // Update the page's language and the links to its other language versions
+    const language = pageLanguage(location.pathname);
+    document.documentElement.lang = language;
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', `${language}_IN`);
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((tag) => tag.remove());
+    for (const item of hreflangLinks(location.pathname)) {
+      const tag = document.createElement('link');
+      tag.rel = 'alternate';
+      tag.hreflang = item.lang;
+      tag.href = getFullUrl(item.path);
+      document.head.appendChild(tag);
+    }
 
     // Update OpenGraph Tags
     let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');

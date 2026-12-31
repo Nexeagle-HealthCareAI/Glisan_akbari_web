@@ -1,0 +1,36 @@
+/* English | हिंदी, in the top line of every page. */
+.site-app .site-language { display: inline-flex; flex-shrink: 0; align-items: center; margin-inline: auto 20px; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; font-size: 13px; line-height: 1; }
+.site-app .site-language > * { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; color: inherit; text-decoration: none; letter-spacing: 0; }
+.site-app .site-language > [aria-current] { background: #fff; color: #17352c; font-weight: 700; }
+.site-app .site-language > a:hover { text-decoration: underline; }
+
+/* Devanagari joins letters with a top line: letter spacing breaks it, and tight lines cut the vowel signs. */
+.site-hindi, .site-hindi * { letter-spacing: 0 !important; }
+@font-face {
+  font-family: 'Poppins Hindi';
+  src: url('/fonts/Poppins-Devanagari-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+.site-app.site-hindi :is(h1, h2, h3), .site-app.site-hindi :is(h1, h2, h3) em { font-family: 'Poppins Hindi', Inter, system-ui, sans-serif; font-weight: 700; line-height: 1.4; font-style: normal; }
+.site-app.site-hindi main :is(p, li, address, summary) { line-height: 1.75; }
+.mm-home.site-app.site-hindi main h1 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.4; }
+.mm-home.site-app.site-hindi main h2 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.45; }
+.mm-home.site-app.site-hindi .site-blog-toc h2 { font-size: 16px; }
+.mm-home.site-app.site-hindi .site-footer h2 { font-size: 16px; }
+.site-app.site-hindi .site-reading p + p { margin-top: 16px; }
+.site-app.site-hindi main :is(h2 + p, h2 + ul) { margin-top: 12px; }
+.site-app.site-hindi .hindi-contact h1 { margin: 24px 0 12px; }
+.site-app.site-hindi .hindi-contact h1 em { display: block; }
+.site-app.site-hindi .hindi-contact .site-contact-grid { margin-top: 44px; }
+.site-hindi .hindi-english { display: inline; font-size: 11px; opacity: .75; white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .site-app .site-language { margin-inline: auto 4px; font-size: 12px; }
+  .site-app .site-language > * { min-height: 30px; padding: 0 9px; }
+}
+/* The smallest phones have no room for the address text beside the button; its map icon stays. */
+@media (max-width: 359px) {
+  .site-app .site-topline-mobile .site-header-address-short { display: none; }
+}

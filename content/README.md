@@ -14,6 +14,7 @@ These files hold the parts of the website that people edit without touching code
 | `services.json` | Changed text for a service page, by service id (`srv-1`…); fields left out keep the page's own text |
 | `redirects.json` | Old addresses sent to new ones, for example an article whose address changed |
 | `locations.json` | Areas the hospital serves, each with its own page at `/areas/<slug>`; the pages and footer link appear only when there is at least one |
+| `hi/` | The Hindi pages' text (`/hi`, `/hi/contact` and so on). **Not written by the CRM**: see below |
 
 They are written by the Website page of the NexMarket CRM when something is published there. They can also be edited by hand.
 
@@ -55,6 +56,10 @@ Every file is checked when the site builds (`src/data/content.ts`). A mistake st
 **`redirects.json`**: a list of `{ "from": "/old/path", "to": "/new/path" }`. A redirect can't start from a page that exists.
 
 **`locations.json`**: `slug`, `town`, `intro`, `howToReach` (required), optional `district`, `distance`, `services` (a list) and `faqs` (`question`, `answer`). The CRM refuses a location page with fewer than 120 words of its own, or one that is mostly the same as another, so the site never has thin copies.
+
+## Hindi pages
+
+`hi/*.json` holds the text of the Hindi pages, one file per page, plus `common.json` for the hours, address and doctor's details used on all of them. Their addresses, titles and Google descriptions are in `src/data/languages.ts`. The CRM can't edit these files, so when hours, the doctor's details or the kidney stone page change in English, change the Hindi too. `npm run check:hindi` warns about this (it never blocks a publish); after updating the Hindi, run `npm run check:hindi -- --update`.
 
 ## Counting clicks and enquiries per page (off by default)
 

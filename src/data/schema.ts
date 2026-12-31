@@ -11,6 +11,7 @@ import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from './additionalCareTop
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from './content';
 import { SERVICE_IMAGES } from './serviceImages';
 import { UROLOGY_AD_PATH } from './routes';
+import { HINDI_PAGES } from './languages';
 
 /**
  * Format phone number into clean E.164 international standard (+919234606330).
@@ -111,6 +112,27 @@ function areasServed() {
 export function generatePageSchema(path: string) {
   const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
   if (normalizedPath === '/health-camps') return campEvents();
+  const hindi = HINDI_PAGES.find((page) => page.path === normalizedPath);
+  if (hindi) {
+    // Same hospital and doctor entities as the English pages; only the page itself is in Hindi.
+    const pageUrl = getFullUrl(hindi.path);
+    const hospitalId = `${SITE_URL}/#hospital`;
+    const physicianId = `${SITE_URL}/#physician`;
+    const isMedical = hindi.en.startsWith('/services/');
+    return { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Hospital', '@id': hospitalId, name: HOSPITAL_NAME, url: getFullUrl('/'), telephone: formatInternationalPhone(HOSPITAL_PROFILE.phone),
+        address: { '@type': 'PostalAddress', ...HOMEPAGE_ADDRESS }, hasMap: HOSPITAL_PROFILE.googleMapsUrl },
+      { '@type': ['Physician', 'Person'], '@id': physicianId, name: DOCTOR_PROFILE.name, url: getFullUrl('/doctors/dr-md-taquedis-noori'),
+        jobTitle: DOCTOR_PROFILE.professionalTitle, medicalSpecialty: 'https://schema.org/Urologic', image: getFullUrl(DOCTOR_PORTRAIT_WHITE.src),
+        sameAs: DR_NOORI_SAME_AS, worksFor: { '@id': hospitalId } },
+      { '@type': isMedical ? 'MedicalWebPage' : 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: hindi.title, description: hindi.description,
+        inLanguage: 'hi', publisher: { '@id': hospitalId }, about: { '@id': hindi.en === '/' || hindi.en === '/contact' ? hospitalId : physicianId } },
+      ...(hindi.en === '/' ? [] : [{ '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'होम', item: getFullUrl('/hi') },
+        { '@type': 'ListItem', position: 2, name: hindi.title.split(/[|:]/)[0].trim(), item: pageUrl },
+      ] }]),
+    ] };
+  }
   const area = normalizedPath.startsWith('/areas/') ? LOCATION_CONTENT.find((l) => `/areas/${l.slug}` === normalizedPath) : undefined;
   if (area) {
     // A town's page: the doctor and the hospital, the page itself as care for people from that town, its questions and where it sits.

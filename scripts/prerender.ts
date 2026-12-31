@@ -10,6 +10,7 @@ import { SHARED_SOCIAL_IMAGE_ALT } from '../src/data/mediaDescriptions';
 import { CARE_DEPARTMENTS, careDepartmentPath } from '../src/data/careDepartments';
 import { UROLOGY_SERVICES } from '../src/data/config';
 import { DOCTOR_PORTRAIT_IMAGE } from '../src/data/pageImages';
+import { hreflangLinks, isHindiPage, pageLanguage } from '../src/data/languages';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,6 +37,10 @@ async function prerender() {
   console.log(`[SSG] Starting pre-rendering for ${prerenderRoutes.length} static routes...`);
   console.log(`[SSG] SITE_URL: ${SITE_URL}`);
   console.log(`[SSG] ALLOW_INDEXING: ${ALLOW_INDEXING}`);
+
+  // The Hindi pages' own script, so those pages can start loading it straight away.
+  const hindiScript = fs.readdirSync(path.join(distDir, 'assets')).find((file) => /^HindiSite-.+\.js$/.test(file));
+  if (!hindiScript) throw new Error('The Hindi pages must build to their own HindiSite file (see src/main.tsx).');
 
   let totalPlaceholderCount = 0;
   const pagesWithPlaceholders: { route: string; count: number }[] = [];
@@ -94,6 +99,16 @@ async function prerender() {
     } else if (seo.canonical) {
       pageHtml = pageHtml.replace('</head>', `  ${canonicalTag}\n</head>`);
     }
+
+    // 5b. Page language, and the same page in other languages (both pages name each other)
+    const language = pageLanguage(route);
+    if (language !== 'en') {
+      pageHtml = pageHtml.replace('<html lang="en">', `<html lang="${language}">`)
+        .replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/i, `$1${language}_IN$2`);
+    }
+    const alternates = hreflangLinks(route).map((item) => `  <link rel="alternate" hreflang="${item.lang}" href="${getFullUrl(item.path)}" />\n`).join('');
+    const hindiPreload = isHindiPage(route) ? `  <link rel="modulepreload" crossorigin href="/assets/${hindiScript}" />\n` : '';
+    pageHtml = pageHtml.replace('</head>', `${alternates}${hindiPreload}</head>`);
 
     // 6. OpenGraph tags
     const ogUrlTag = `<meta property="og:url" content="${seo.url}" />`;

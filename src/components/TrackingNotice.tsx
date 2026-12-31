@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { isHindiPage } from '../data/languages';
 
 const SEEN_KEY = 'site_tracking_notice_seen';
 
@@ -27,10 +28,13 @@ export function TrackingNotice() {
 
   return (
     <aside className="site-tracking-notice" aria-label="Cookies on this website">
-      <p>
+      {isHindiPage(pathname) ? <p>
+        इस वेबसाइट पर Google, Microsoft और Meta की कुकीज़ हैं। इनसे हमें पता चलता है कि कितने लोग आए और किस विज्ञापन से आए।
+        हम उन्हें आपका नाम, फ़ोन नंबर या बीमारी की जानकारी कभी नहीं भेजते। <Link to="/privacy-policy#analytics">Privacy notice (English में)</Link>
+      </p> : <p>
         We use cookies from Google, Microsoft and Meta to count visits and to see which adverts help people reach us.
         We never send them your name, phone number or health details. <Link to="/privacy-policy#analytics">Privacy notice</Link>
-      </p>
+      </p>}
       <button type="button" onClick={close}>OK</button>
     </aside>
   );
