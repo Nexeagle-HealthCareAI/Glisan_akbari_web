@@ -1,0 +1,17 @@
+{
+  "title": "पूर्णिया में सुपर स्पेशियलिटी हॉस्पिटल",
+  "intro": "ग्लिसन अकबरी पूर्णिया, बिहार का मल्टी स्पेशियलिटी हॉस्पिटल है। यह धर्मशाला रोड, लाइन बाज़ार में है। यहाँ पूर्णिया, कटिहार, अररिया और किशनगंज से मरीज़ आते हैं।",
+  "careTitle": "आपको क्या तकलीफ़ है?",
+  "careIntro": "अपनी तकलीफ़ से जुड़ा विभाग चुनें। जिस पेज पर “English में” लिखा है, वह अभी सिर्फ़ अंग्रेज़ी में है।",
+  "departments": [
+    { "id": "stone", "title": "पथरी", "text": "कौन सी जाँच होती है, कब दवा से काम चलता है और कब ऑपरेशन सोचा जाता है।", "to": "/hi/services/kidney-stone-treatment-in-purnia", "image": "srv-1" },
+    { "id": "urology", "title": "यूरोलॉजी", "text": "किडनी, पेशाब और प्रोस्टेट की तकलीफ़।", "to": "/hi/services/urologist-in-purnia", "image": "srv-2" },
+    { "id": "ent", "title": "कान, नाक और गला", "text": "सुनने में दिक्कत, साइनस और गले की तकलीफ़।", "to": "/services/ent", "image": "ent-3" },
+    { "id": "medicine", "title": "जनरल मेडिसिन", "text": "बुख़ार, शुगर, ब्लड प्रेशर और रोज़ की दूसरी बीमारियाँ।", "to": "/services/general-medicine", "image": "medicine-1" },
+    { "id": "neurology", "title": "न्यूरोलॉजी", "text": "सिरदर्द, नसों और याददाश्त से जुड़ी तकलीफ़।", "to": "/services/neurology", "image": "neurology-2" },
+    { "id": "anaesthesia", "title": "एनेस्थीसिया", "text": "ऑपरेशन से पहले की जाँच और बेहोशी से जुड़े सवाल।", "to": "/services/anesthesiology", "image": "anaesthesia-1" }
+  ],
+  "readTitle": "हिंदी में पढ़ें",
+  "visitTitle": "हॉस्पिटल कैसे आएँ",
+  "visitText": "हॉस्पिटल लाइन बाज़ार, पूर्णिया में धर्मशाला रोड पर है।"
+}

@@ -32,6 +32,8 @@ import type { CareImage } from '../data/serviceImages';
 import './SiteMotion.css';
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from '../data/content';
 import './PageHeroBackground.css';
+import { LanguageSwitch } from './LanguageSwitch';
+import { isHindiPage } from '../data/languages';
 
 const MotionContext = createContext({ paused: false });
 export const useSiteMotion = () => useContext(MotionContext);
@@ -47,7 +49,7 @@ export function SiteMotionProvider({
     <MotionContext.Provider value={{ paused: false }}>
       <div
         ref={root}
-        className="mm-home site-app"
+        className={isHindiPage(pathname) ? "mm-home site-app site-hindi" : "mm-home site-app"}
         data-motion="playing"
       >
         <div className="site-scroll-progress" aria-hidden="true" />
@@ -67,10 +69,10 @@ export const siteLinks = [
   ["/faqs", "FAQs"],
   ["/contact", "Visit us"],
 ];
-export function Brand() {
+export function Brand({ to = "/" }: { to?: string }) {
   const { pathname } = useLocation();
   return (
-    <Link to="/" className="mm-brand" aria-label={HOSPITAL_NAME + " home"}>
+    <Link to={to} className="mm-brand" aria-label={HOSPITAL_NAME + " home"}>
       <span className="site-logo">
         <img src="/media/hospital-logo-208w.webp" alt={pathname === '/' ? `${HOSPITAL_NAME} in Purnea logo` : HOSPITAL_LOGO_ALT} width="208" height="208" />
       </span>
@@ -80,7 +82,8 @@ export function Brand() {
     </Link>
   );
 }
-export function Header() {
+/** The menu button's open state: closes on a new page, Escape, or a click outside the header. */
+export function useHeaderMenu() {
   const [menu, setMenu] = useState(false);
   const header = useRef<HTMLElement>(null);
   const { pathname, search } = useLocation();
@@ -105,6 +108,11 @@ export function Header() {
       document.removeEventListener("pointerdown", closeOutside);
     };
   }, [menu]);
+  return { menu, setMenu, header };
+}
+export function Header() {
+  const { menu, setMenu, header } = useHeaderMenu();
+  const { pathname } = useLocation();
   return (
     <>
       <a href="#main-content" className="mm-skip">
@@ -117,6 +125,7 @@ export function Header() {
           <span className="site-header-address-full">{pathname === '/' ? `${HOSPITAL_NAME}, ${HOMEPAGE_LOCATION}` : HOSPITAL_PROFILE.address.fullFormatted}</span>
           <span className="site-header-address-short">Line Bazar · Purnea</span>
         </a>
+        <LanguageSwitch />
         <a href={hospitalPhone}>
           <Phone size={12} /> {HOSPITAL_PROFILE.phone}
         </a>
@@ -162,6 +171,21 @@ export function Header() {
     </>
   );
 }
+export function SocialLinks() {
+  return (
+    <nav className="site-social-links" aria-label="Dr. Md Taquedis Noori on social media">
+      <a href="https://www.instagram.com/drtaquedisnoori?dlrf=MWF2ZjVwdno4djc4YQ==" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on Instagram (opens in a new tab)" title="Instagram">
+        <Instagram size={20} aria-hidden="true" />
+      </a>
+      <a href="https://www.facebook.com/share/1CFT1RJCwq/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on Facebook (opens in a new tab)" title="Facebook">
+        <Facebook size={20} aria-hidden="true" />
+      </a>
+      <a href="https://youtube.com/@drmdtaquedisnooriurology?si=MuSIyTSW64yfLc7a" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on YouTube (opens in a new tab)" title="YouTube">
+        <Youtube size={20} aria-hidden="true" />
+      </a>
+    </nav>
+  );
+}
 export function Footer() {
   const { pathname } = useLocation();
   const address = pathname === '/' ? {
@@ -183,17 +207,7 @@ export function Footer() {
               <Phone size={15} />
               {HOSPITAL_PROFILE.phone}
             </a>
-            <nav className="site-social-links" aria-label="Dr. Md Taquedis Noori on social media">
-              <a href="https://www.instagram.com/drtaquedisnoori?dlrf=MWF2ZjVwdno4djc4YQ==" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on Instagram (opens in a new tab)" title="Instagram">
-                <Instagram size={20} aria-hidden="true" />
-              </a>
-              <a href="https://www.facebook.com/share/1CFT1RJCwq/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on Facebook (opens in a new tab)" title="Facebook">
-                <Facebook size={20} aria-hidden="true" />
-              </a>
-              <a href="https://youtube.com/@drmdtaquedisnooriurology?si=MuSIyTSW64yfLc7a" target="_blank" rel="noopener noreferrer" aria-label="Dr. Md Taquedis Noori on YouTube (opens in a new tab)" title="YouTube">
-                <Youtube size={20} aria-hidden="true" />
-              </a>
-            </nav>
+            <SocialLinks />
             <MemoCharacter pose="resting" className="site-footer-memo" />
           </div>
           <div>
@@ -330,12 +344,14 @@ export function PageHero({
   image,
   imageLayout = 'side',
   breadcrumbs,
+  home = { label: 'Home', to: '/' },
   imageCaption = "Illustration for general understanding.",
 }: {
   image?: CareImage;
   imageLayout?: 'side' | 'background';
   imageCaption?: string;
   breadcrumbs?: { label: string; to?: string }[];
+  home?: { label: string; to: string };
   label: string;
   title: string;
   accent: string;
@@ -349,7 +365,7 @@ export function PageHero({
     <section className={'site-hero' + (image && imageLayout === 'background' ? ' site-background-hero' : ' mm-wrap')}>
       <div className={image && imageLayout === 'background' ? 'site-background-hero-content mm-wrap' : undefined}>
         <nav className="site-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/">Home</Link>
+          <Link to={home.to}>{home.label}</Link>
           {(breadcrumbs || [{ label }]).map((item, index) => <React.Fragment key={index}>
             <span aria-hidden="true">/</span>
             {item.to ? <Link to={item.to}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}

@@ -36,12 +36,22 @@ import { TrackingNotice } from "./components/TrackingNotice";
 import { LOCATION_CONTENT, UPCOMING_CAMPS } from "./data/content";
 import { ROUTE_REDIRECTS, UROLOGY_AD_PATH, getRouteRedirect } from "./data/routes";
 import { CARE_DEPARTMENTS, careDepartmentPath } from "./data/careDepartments";
+import { isHindiPage } from "./data/languages";
+import type { HindiSite } from "./hindi/HindiSite";
+import "./pages/Hindi.css";
 
-export default function App() {
+/** `hindi`: the Hindi pages, loaded before the first render of a Hindi address (src/main.tsx) so English pages never download them. */
+export default function App({ hindi }: { hindi?: HindiSite }) {
   const navigate = useNavigate();
   const location = useLocation();
   // The Google ad page has its own short header and footer, without the site menu.
   const isAdPage = location.pathname.replace(/\/+$/, '') === UROLOGY_AD_PATH;
+
+  // Moving inside the site to a Hindi page that is not loaded yet: open it as a new page.
+  const isHindi = isHindiPage(location.pathname);
+  useEffect(() => {
+    if (isHindi && !hindi) window.location.reload();
+  }, [isHindi, hindi]);
 
   // Static hosts without redirect rules still support existing shared links.
   useEffect(() => {
@@ -85,6 +95,19 @@ export default function App() {
     window.addEventListener('site-preview', redraw);
     return () => window.removeEventListener('site-preview', redraw);
   }, []);
+
+  if (isHindi) return (
+    <SiteMotionProvider>
+      <PageMeta />
+      <NoticeBar />
+      {hindi && <>
+        <hindi.Header />
+        <main id="main-content" tabIndex={-1}><hindi.Page /></main>
+        <hindi.Footer />
+      </>}
+      <TrackingNotice />
+    </SiteMotionProvider>
+  );
 
   return (
     <SiteMotionProvider>

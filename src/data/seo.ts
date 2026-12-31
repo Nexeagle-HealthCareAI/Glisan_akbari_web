@@ -11,6 +11,7 @@ import { NEUROLOGY_PATH, NEUROLOGY_SEO, NEUROLOGY_TOPICS, neurologyTopicImage, n
 
 export { SITE_URL, ALLOW_INDEXING };
 import { UROLOGY_AD_PATH } from './routes';
+import { HINDI_PAGES } from './languages';
 export { ROUTE_REDIRECTS } from './routes';
 
 /**
@@ -221,6 +222,12 @@ if (LOCATION_CONTENT.length > 0) {
       canonical: getFullUrl(path), url: getFullUrl(path) };
   }
 }
+
+// Hindi versions of the main pages (text in content/hi). Each keeps its own canonical address.
+HINDI_PAGES.forEach(({ en, path, title, description }) => {
+  ROUTES_SEO[path] = { path, title, description, canonical: getFullUrl(path), url: getFullUrl(path),
+    imagePath: ROUTES_SEO[en].imagePath ?? (en === '/' ? HOMEPAGE_SEO.imagePath : undefined), imageAlt: title };
+});
 
 // Shell for the CRM's preview links: never indexed, never in the sitemap.
 ROUTES_SEO['/preview'] = { path: '/preview', title: 'Preview | Glisan Akbari', description: 'A preview of a page that is not published yet.',

@@ -8,6 +8,7 @@ import { ADDITIONAL_CARE_TOPICS, additionalTopicPath } from '../data/additionalC
 import { PUBLISHED_BLOG_POSTS, blogPath } from '../data/blogs';
 import { NEUROLOGY_TOPICS, neurologyTopicPath } from '../data/neurology';
 import { LOCATION_CONTENT } from '../data/content';
+import { HINDI_PAGES, isHindiPage } from '../data/languages';
 
 const groups = [
   { title: 'Plan your visit', links: [
@@ -26,6 +27,7 @@ const groups = [
     ...LOCATION_CONTENT.map((area) => ({ to: '/areas/' + area.slug, label: 'Urologist for patients from ' + area.town })),
   ] }] : []),
   { title: 'Health journal', links: [{ to: '/blogs', label: 'Health blog' }, ...PUBLISHED_BLOG_POSTS.map((post) => ({ to: blogPath(post.slug), label: post.title }))] },
+  { title: 'हिंदी पेज', links: HINDI_PAGES.map((page) => ({ to: page.path, label: page.title })) },
   { title: 'Website information', links: [
     { to: '/privacy-policy', label: 'Privacy policy' }, { to: '/terms', label: 'Terms & conditions' }, { to: '/sitemap', label: 'HTML sitemap' },
   ] },
@@ -41,7 +43,7 @@ export function SitemapPage() {
     </PageHero>
     <div className="site-sitemap-grid mm-wrap">{groups.map((group) => <section key={group.title}>
       <h2>{group.title}</h2>
-      <ul>{group.links.map(({ to, label }) => <li key={to}><Link to={to}>{label}<ArrowUpRight size={15} aria-hidden="true" /></Link></li>)}</ul>
+      <ul>{group.links.map(({ to, label }) => <li key={to}><Link to={to} reloadDocument={isHindiPage(to)}>{label}<ArrowUpRight size={15} aria-hidden="true" /></Link></li>)}</ul>
     </section>)}</div>
   </>;
 }
